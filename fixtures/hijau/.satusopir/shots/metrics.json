@@ -1,7 +1,7 @@
 {
   "target": "fixtures/hijau/index.html",
   "chrome": "/home/hatch/workspace/cinetic/browsers/chrome-headless-shell-linux64/chrome-headless-shell",
-  "hash": "be019e18d283b7b3",
+  "hash": "1aa99898fe808690",
   "lebar": [
     {
       "lebar": 320,

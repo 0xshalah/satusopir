@@ -49,7 +49,9 @@ const diwaive = (aturan) => waiverSah.has(aturan);
 {
   const arah = json('.satusopir/arah.json');
   const terisi = arah && ['tema', 'bentuk', 'signature'].every((k) => arah[k] && arah[k] !== 'ISI')
-    && (!['hallmark', 'taste'].includes(arah.sopir) || (arah.seed && arah.seed !== 'ISI'));
+    && (!['hallmark', 'taste'].includes(arah.sopir) || (arah.seed && arah.seed !== 'ISI'
+      && !/lokal|local|manual|karangan/i.test(String(arah.seed))
+      && arah.sumber_seed !== 'lokal'));
   const waiverArah = arah && arah.waiver && arah.waiver.alasan;
   cek('arah', !!(terisi || waiverArah || diwaive('arah')),
     arah ? (terisi ? `${arah.sopir} ${arah.tema} ${arah.bentuk}` : waiverArah ? `diwaive: ${arah.waiver.alasan}` : 'arah.json belum terisi, seed undian wajib untuk hallmark dan taste, atau waiver pengguna') : '.satusopir/arah.json tidak ada, undian bentuk dilewati diam diam?');

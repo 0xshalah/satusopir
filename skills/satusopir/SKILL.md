@@ -1,7 +1,7 @@
 ---
 name: satusopir
 description: "Design, build, redesign, audit or polish a frontend with one locked driver and three checkers: Hallmark floor and themes, taste-skill direction and copy, Impeccable audit. Use for websites, landing pages, dashboards, portfolios and generic AI-looking UI."
-version: 0.4.0
+version: 0.5.0
 argument-hint: "[landing|dashboard|portfolio|product|redesign|audit] [target]"
 ---
 
@@ -91,6 +91,12 @@ Pengguna boleh memilih sopir lain di awal. Sesudah dikunci, tidak.
 Urutan menang: perintah pengguna, DESIGN.md terkunci, lantai
 aksesibilitas dan keamanan, arah sopir, saran auditor. Detail dan
 matriks bentrok ada di references/konflik.md.
+
+## Catatan v0.5
+
+- Filter outcome hanya membuang temuan copy-story bila outcome satu-satunya beat yang hilang.
+- Seed lokal ditolak gerbang, arah.json wajib sumber_seed upstream atau waiver pengguna.
+- tes.mjs menjalankan ulang audit dan screenshot segar, plus fixture slop yang harus gagal.
 
 ## Catatan v0.4
 

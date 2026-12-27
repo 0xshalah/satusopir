@@ -1,8 +1,8 @@
 {
   "impeccable": true,
   "fail": 0,
-  "total": 4,
-  "hash": "8fd65e6bcce4496a",
+  "total": 5,
+  "hash": "73d72fe5b0380922",
   "diwaive": [],
   "berkas": [
     "index.html"
@@ -33,6 +33,15 @@
       "teks": ":30 h1 runs 8 words (\"Dua belas anak. Satu guru yang mengenal…\") | fix: Seven words or fewer, 50 characters or fewer",
       "sumber": [
         "hallmark"
+      ]
+    },
+    {
+      "kategori": "copy",
+      "severity": "WARN",
+      "kode": "copy-heading-label",
+      "teks": "a short line directly above a heading reads as a label",
+      "sumber": [
+        "taste"
       ]
     },
     {

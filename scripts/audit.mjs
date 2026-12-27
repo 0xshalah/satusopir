@@ -127,7 +127,7 @@ daftar = daftar.filter((t) => {
 try {
   const copy = readFileSync(join(folderHalaman, '.taste-skill/copy.md'), 'utf8');
   if (/Numbers:\s*(tidak ada|belum terukur|none)/i.test(copy)) {
-    daftar = daftar.filter((t) => !(t.kode === 'copy-story' && /outcome/i.test(t.teks)));
+    daftar = daftar.filter((t) => !(t.kode === 'copy-story' && /^Missing story beats for [\w-]+: outcome\b(?!.*;\s*[\w-]+ —)/.test(t.teks)));
   }
 } catch { /* copy notes tidak ada, temuan copy tetap */ }
 daftar = daftar.sort((a, b) => (SEV[b.severity] || 0) - (SEV[a.severity] || 0));

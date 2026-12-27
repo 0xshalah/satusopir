@@ -1,1 +1,10 @@
-{"sopir":"hallmark","surface":"landing","tema":"kertas-kelas","bentuk":"jadwal-besar","signature":"papan-jadwal","seed":"fixture-hijau-1","waiver":null}
+{
+  "sopir": "hallmark",
+  "surface": "landing",
+  "tema": "kertas-kelas",
+  "bentuk": "jadwal-besar",
+  "signature": "papan-jadwal",
+  "seed": "fixture-hijau-1",
+  "waiver": null,
+  "sumber_seed": "upstream"
+}
