@@ -6,5 +6,6 @@
   "signature": "papan-jadwal",
   "seed": "fixture-hijau-1",
   "waiver": null,
-  "sumber_seed": "upstream"
+  "sumber_seed": "upstream",
+  "commit_sopir": "04977e1"
 }

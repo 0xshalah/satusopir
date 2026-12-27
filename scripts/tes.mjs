@@ -22,7 +22,7 @@ if (process.env.SATU_IMPECCABLE) {
     const d = JSON.parse(a.stdout);
     lapor('audit-segar', d.impeccable && d.fail === 0, `fail=${d.fail}`);
   } catch { lapor('audit-segar', false, 'output bukan JSON'); }
-} else console.log('LEWAT audit-segar, SATU_IMPECCABLE belum diset');
+} else lapor('audit-segar', false, 'SATU_IMPECCABLE belum diset, tes tidak lengkap');
 {
   const out = mkdtempSync(join(tmpdir(), 'satu-shots-'));
   const s = jalan(process.env.SATU_PYTHON || 'python3',
@@ -39,5 +39,15 @@ const hijau = jalan(process.execPath, [join(root, 'scripts/selesai.mjs'), '--dir
 lapor('gerbang-hijau', hijau.status === 0);
 const slop = jalan(process.execPath, [join(root, 'scripts/selesai.mjs'), '--dir', join(root, 'fixtures/slop')], { SATU_LOG: log });
 lapor('gerbang-slop-gagal', slop.status !== 0);
+if (process.env.SATU_IMPECCABLE) {
+  const a = jalan(process.execPath, [join(root, 'scripts/audit.mjs'),
+    join(root, 'fixtures/slop/index.html'), join(root, 'fixtures/slop/style.css'), '--json']);
+  try {
+    const d = JSON.parse(a.stdout);
+    const kode = d.temuan.map((t) => t.kategori);
+    lapor('audit-slop-gagal', d.fail > 0 && kode.includes('eyebrow'),
+      `fail=${d.fail} kategori=${kode.slice(0, 5).join(',')}`);
+  } catch { lapor('audit-slop-gagal', false, 'output bukan JSON'); }
+} else lapor('audit-slop-gagal', false, 'SATU_IMPECCABLE belum diset');
 console.log(gagal ? `TES GAGAL: ${gagal}` : 'TES LOLOS semua');
 process.exit(gagal ? 1 : 0);

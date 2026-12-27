@@ -50,11 +50,11 @@ const diwaive = (aturan) => waiverSah.has(aturan);
   const arah = json('.satusopir/arah.json');
   const terisi = arah && ['tema', 'bentuk', 'signature'].every((k) => arah[k] && arah[k] !== 'ISI')
     && (!['hallmark', 'taste'].includes(arah.sopir) || (arah.seed && arah.seed !== 'ISI'
-      && !/lokal|local|manual|karangan/i.test(String(arah.seed))
-      && arah.sumber_seed !== 'lokal'));
+      && arah.sumber_seed === 'upstream'
+      && arah.commit_sopir && arah.commit_sopir !== 'ISI'));
   const waiverArah = arah && arah.waiver && arah.waiver.alasan;
   cek('arah', !!(terisi || waiverArah || diwaive('arah')),
-    arah ? (terisi ? `${arah.sopir} ${arah.tema} ${arah.bentuk}` : waiverArah ? `diwaive: ${arah.waiver.alasan}` : 'arah.json belum terisi, seed undian wajib untuk hallmark dan taste, atau waiver pengguna') : '.satusopir/arah.json tidak ada, undian bentuk dilewati diam diam?');
+    arah ? (terisi ? `${arah.sopir} ${arah.tema} ${arah.bentuk}` : waiverArah ? `diwaive: ${arah.waiver.alasan}` : 'arah.json belum terisi, wajib seed undian asli dengan sumber_seed upstream dan commit_sopir, atau waiver pengguna') : '.satusopir/arah.json tidak ada, undian bentuk dilewati diam diam?');
 }
 // 3. Token ada. Literal di luar token diperiksa audit.
 {
