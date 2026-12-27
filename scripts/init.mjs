@@ -37,15 +37,9 @@ tulis('brief.md', `# Brief
 
 Sopir: ${sopir} · Permukaan: ${surface}
 
-## Fakta nyata
-Material yang benar benar ada: nama, angka, foto, screenshot, kutipan.
-Yang tidak ada ditulis tidak ada. Dilarang mengarang metrik, testimoni, logo.
-
-## Audiens
-Siapa yang memakai, apa yang mereka pedulikan.
-
-## Satu aksi utama
-Satu hal yang halaman ini harus membuat pengunjung lakukan.
+Fakta: material yang benar benar ada, nama, angka, foto, screenshot, kutipan. Yang tidak ada ditulis tidak ada. Dilarang mengarang metrik, testimoni, logo.
+Siapa: siapa yang memakai, apa yang mereka pedulikan.
+Aksi utama: satu hal yang halaman ini harus membuat pengunjung lakukan.
 
 ## Tone
 Satu kata ekstrem, bukan clean and modern.

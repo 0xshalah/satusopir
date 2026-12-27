@@ -50,7 +50,8 @@ if (process.env.SATU_IMPECCABLE) {
   } catch { lapor('audit-slop-gagal', false, 'output bukan JSON'); }
 } else lapor('audit-slop-gagal', false, 'SATU_IMPECCABLE belum diset');
 // Review jahat harus ditolak gerbang.
-import { cpSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+const requireFs = () => ({ rmSync });
 const jahat = (nama, ubah) => {
   const dir = mkdtempSync(join(tmpdir(), 'satu-jahat-'));
   cpSync(join(root, 'fixtures/hijau'), dir, { recursive: true });
@@ -82,5 +83,35 @@ jahat('review-ganti-tanpa-perbaiki', (dir) => {
   writeFileSync(join(dir, '.satusopir/review-1.md'), isi.replace(/^ship/, 'fix'));
   writeFileSync(join(dir, '.satusopir/review-2.md'), isi);
 });
+jahat('waiver-review-warn-agent', (dir) => {
+  const { rmSync } = requireFs();
+  rmSync(join(dir, '.satusopir/review-1.md'));
+  writeFileSync(join(dir, '.satusopir/waiver.json'),
+    JSON.stringify([{ aturan: 'review', kelas: 'WARN', alasan: 'uji', oleh: 'agent' }]));
+});
+jahat('reviewer-kosong', (dir) => {
+  const p = join(dir, '.satusopir/review-1.md');
+  writeFileSync(p, readFileSync(p, 'utf8').replace(/reviewer:.*/, 'reviewer:'));
+});
+jahat('putaran-fix-tanpa-hash', (dir) => {
+  const isi = readFileSync(join(dir, '.satusopir/review-1.md'), 'utf8');
+  writeFileSync(join(dir, '.satusopir/review-1.md'),
+    isi.replace(/^ship/, 'fix').replace(/^hash:.*$/m, ''));
+  writeFileSync(join(dir, '.satusopir/review-2.md'), isi);
+});
+jahat('review-lima', (dir) => {
+  const isi = readFileSync(join(dir, '.satusopir/review-1.md'), 'utf8');
+  writeFileSync(join(dir, '.satusopir/review-5.md'), isi.replace(/^ship/, 'rebuild'));
+});
+{
+  const dir = mkdtempSync(join(tmpdir(), 'satu-paket-'));
+  cpSync(join(root, 'fixtures/hijau'), dir, { recursive: true });
+  const brief = readFileSync(join(dir, 'brief.md'), 'utf8')
+    + '\n## Signature\nKATAUNIKXYZ papan jadwal\n## Tone\nKATAUNIKXYZ\n';
+  writeFileSync(join(dir, 'brief.md'), brief);
+  const r = jalan(process.execPath, [join(root, 'scripts/review.mjs'), '--dir', dir]);
+  const paket = readFileSync(join(dir, '.satusopir/review-packet.md'), 'utf8');
+  lapor('paket-tanpa-signature', r.status === 0 && !paket.includes('KATAUNIKXYZ'));
+}
 console.log(gagal ? `TES GAGAL: ${gagal}` : 'TES LOLOS semua');
 process.exit(gagal ? 1 : 0);

@@ -30,7 +30,7 @@
       "kategori": "58",
       "severity": "WARN",
       "kode": "58",
-      "teks": ":30 h1 runs 8 words (\"Dua belas anak. Satu guru yang mengenal…\") | fix: Seven words or fewer, 50 characters or fewer",
+      "teks": ":30 h1 runs 8 words (\"Dua belas anak. Satu guru yang mengenal\u2026\") | fix: Seven words or fewer, 50 characters or fewer",
       "sumber": [
         "hallmark"
       ]
@@ -53,5 +53,6 @@
         "taste"
       ]
     }
-  ]
+  ],
+  "waktu": "2026-12-28T01:00:00.000Z"
 }

@@ -133,7 +133,7 @@ try {
 daftar = daftar.sort((a, b) => (SEV[b.severity] || 0) - (SEV[a.severity] || 0));
 const fail = daftar.filter((t) => t.severity === 'FAIL').length;
 if (jsonOut) {
-  console.log(JSON.stringify({ impeccable: impeccableJalan, fail, total: daftar.length, hash: hashBerkas(files), diwaive: diwaiveAudit.map((t) => t.kode), berkas: files.map((f) => f.split('/').pop()), temuan: daftar }, null, 2));
+  console.log(JSON.stringify({ impeccable: impeccableJalan, fail, total: daftar.length, hash: hashBerkas(files), waktu: new Date().toISOString(), diwaive: diwaiveAudit.map((t) => t.kode), berkas: files.map((f) => f.split('/').pop()), temuan: daftar }, null, 2));
 } else {
   console.log(`SatuSopir audit: ${daftar.length} temuan unik, ${fail} FAIL${impeccableJalan ? ', tiga pemeriksa' : ', dua pemeriksa (set SATU_IMPECCABLE untuk yang ketiga)'}`);
   for (const t of daftar) {

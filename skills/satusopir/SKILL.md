@@ -1,7 +1,7 @@
 ---
 name: satusopir
 description: "Design, build, redesign, audit or polish a frontend with one locked driver and three checkers: Hallmark floor and themes, taste-skill direction and copy, Impeccable audit. Use for websites, landing pages, dashboards, portfolios and generic AI-looking UI."
-version: 0.7.0
+version: 0.7.1
 argument-hint: "[landing|dashboard|portfolio|product|redesign|audit] [target]"
 ---
 
@@ -91,6 +91,16 @@ Pengguna boleh memilih sopir lain di awal. Sesudah dikunci, tidak.
 Urutan menang: perintah pengguna, DESIGN.md terkunci, lantai
 aksesibilitas dan keamanan, arah sopir, saran auditor. Detail dan
 matriks bentrok ada di references/konflik.md.
+
+## Catatan v0.7.1
+
+- Waiver gerbang wajib oleh pengguna apa pun label kelasnya.
+- Tiap putaran review wajib hash, nomor selain 1 sampai 3 ditolak,
+  baris reviewer kosong ditolak.
+- Urutan hero dibaca dari cap waktu di hero.json dan audit.json,
+  bukan mtime file, supaya clone dan ekstrak zip tidak mengubah hasil.
+- Riwayat review hanya file lokal, menghapus putaran lama tidak bisa
+  ditutup penuh oleh gerbang. Itu batasan yang diketahui.
 
 ## Catatan v0.7
 

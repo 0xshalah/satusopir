@@ -63,3 +63,4 @@ Gerbang mewajibkan keduanya ada dan sumber_seed bernilai upstream,
 tetapi tidak bisa membuktikan undian sopir benar benar terjadi.
 Verifikasi penuh butuh menjalankan ulang undian dari commit yang
 dicatat dan membandingkan hasilnya, itu belum dikerjakan.
+Riwayat review hanya file lokal, menghapus putaran lama tidak terdeteksi gerbang.

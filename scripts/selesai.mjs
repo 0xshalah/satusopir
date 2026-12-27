@@ -2,7 +2,7 @@
 // SatuSopir gerbang selesai: selesai artinya perintah ini lolos, bukan
 // audit 0 FAIL. Tujuh artefak diperiksa mesin, waiver dicetak apa adanya.
 // Pakai: node scripts/selesai.mjs --dir proyek [--halaman index.html]
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { hashHalaman, hashBerkas } from './hash.mjs';
@@ -32,8 +32,8 @@ for (const w of waiver) {
   const olehPengguna = /^pengguna\b/i.test(w.oleh || '');
   if (!w.aturan || !w.alasan || !w.oleh) {
     cek('waiver', false, `waiver tanpa aturan, alasan, atau oleh: ${JSON.stringify(w)}`);
-  } else if (kelasFail && !olehPengguna) {
-    cek('waiver', false, `waiver FAIL ${w.aturan} atas nama ${w.oleh} ditolak, FAIL hanya boleh di-waive pengguna`);
+  } else if (!olehPengguna) {
+    cek('waiver', false, `waiver gerbang ${w.aturan} atas nama ${w.oleh} ditolak, waiver gerbang wajib oleh pengguna apa pun label kelasnya`);
   } else waiverSah.add(w.aturan);
 }
 const hashKini = hashHalaman(dir);
@@ -99,8 +99,11 @@ const diwaive = (aturan) => waiverSah.has(aturan);
 {
   const hero = json('.satusopir/hero.json');
   const auditPath = join(dir, '.satusopir/audit.json');
-  const urut = hero && existsSync(auditPath)
-    && statSync(join(dir, '.satusopir/hero.json')).mtimeMs <= statSync(auditPath).mtimeMs;
+  const auditIsi = json('.satusopir/audit.json');
+  const urut = hero && existsSync(auditPath) && (
+    hero.waktu && auditIsi?.waktu
+      ? Date.parse(hero.waktu) <= Date.parse(auditIsi.waktu)
+      : statSync(join(dir, '.satusopir/hero.json')).mtimeMs <= statSync(auditPath).mtimeMs);
   const shotAda = hero && Array.isArray(hero.screenshot) && hero.screenshot.length >= 2
     && hero.screenshot.every((s) => existsSync(join(dir, s)));
   cek('checkpoint-hero', !!(hero && urut && shotAda) || diwaive('checkpoint-hero'),
@@ -109,14 +112,21 @@ const diwaive = (aturan) => waiverSah.has(aturan);
   // Baris pertama persis verdict, enam skor angka, minimum 6 untuk ship.
   // Hash putaran sama dengan putaran bukan ship sebelumnya ditolak.
   const putaran = [];
-  for (let n = 1; n <= 4; n++) {
-    const isi = baca(`.satusopir/review-${n}.md`);
-    if (isi !== null) putaran.push({ n, isi });
-  }
+  let nomorTerlarang = null;
+  try {
+    for (const nama of readdirSync(join(dir, '.satusopir'))) {
+      const m = nama.match(/^review-(\d+)\.md$/);
+      if (!m) continue;
+      const n = Number(m[1]);
+      if (n < 1 || n > 3) nomorTerlarang = n;
+      else putaran.push({ n, isi: baca(`.satusopir/${nama}`) });
+    }
+  } catch { /* folder belum ada */ }
+  putaran.sort((a, b) => a.n - b.n);
   let reviewOk = false;
   let reviewPesan = 'review-1.md tidak ada';
-  if (putaran.some((p) => p.n === 4)) {
-    reviewPesan = 'review-4.md ada, batas tiga putaran terlampaui';
+  if (nomorTerlarang !== null) {
+    reviewPesan = `review-${nomorTerlarang}.md ada, hanya putaran 1 sampai 3 yang sah`;
   } else if (putaran.length && putaran.some((p, i) => p.n !== i + 1)) {
     reviewPesan = 'nomor putaran review loncat';
   } else if (putaran.length) {
@@ -129,8 +139,8 @@ const diwaive = (aturan) => waiverSah.has(aturan);
         skor[k] = cocok.length === 1 ? Number(cocok[0][1]) : null;
       }
       const hash = (isi.match(/^hash:\s*([0-9a-f]{16})\s*$/im) || [])[1];
-      const reviewer = (isi.match(/^reviewer:\s*(.+)$/im) || [])[1]?.trim();
-      const pembangun = (isi.match(/^pembangun:\s*(.+)$/im) || [])[1]?.trim();
+      const reviewer = (isi.match(/^reviewer:[ \t]*(\S.*)$/im) || [])[1]?.trim();
+      const pembangun = (isi.match(/^pembangun:[ \t]*(\S.*)$/im) || [])[1]?.trim();
       return { verdict, skor, hash, reviewer, pembangun };
     };
     const hasilPutaran = putaran.map((p) => ({ ...p, ...parse(p.isi) }));
@@ -139,9 +149,10 @@ const diwaive = (aturan) => waiverSah.has(aturan);
     const skorMin = skorSah && Math.min(...Object.values(terakhir.skor)) >= 6;
     const peranSah = terakhir.reviewer && terakhir.pembangun
       && terakhir.reviewer.toLowerCase() !== terakhir.pembangun.toLowerCase();
+    const semuaHash = hasilPutaran.every((p) => p.hash);
     const hashDiulang = hasilPutaran.slice(0, -1)
       .some((p) => p.verdict !== 'ship' && p.hash && p.hash === terakhir.hash);
-    reviewOk = terakhir.verdict === 'ship' && skorSah && skorMin
+    reviewOk = terakhir.verdict === 'ship' && skorSah && skorMin && semuaHash
       && terakhir.hash === hashKini && peranSah && !hashDiulang;
     reviewPesan = `putaran ${terakhir.n} verdict=${terakhir.verdict} skor=${skorSah ? Math.min(...Object.values(terakhir.skor)) + '..' + Math.max(...Object.values(terakhir.skor)) : 'tidak sah'} hash=${terakhir.hash === hashKini ? 'cocok' : 'KEDALUWARSA'} peran=${peranSah ? 'berbeda' : 'SAMA ATAU KOSONG'}${hashDiulang ? ' hash sama dengan putaran bukan ship, ganti reviewer tanpa memperbaiki' : ''}`;
   }
