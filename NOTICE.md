@@ -1,0 +1,13 @@
+# Notice
+
+SatuSopir mengatur tiga proyek upstream. Script yang ter-vendor di
+folder vendor/ adalah karya mereka, versi terpaku, lisensi dipertahankan.
+
+- Hallmark oleh Nutlope, MIT, commit 04977e1.
+  vendor/hallmark/sloplint.mjs
+- taste-skill oleh Leonxlnx, MIT, commit 033b4aa.
+  vendor/taste/copy-lint.mjs dan dependensinya, vendor/library/stories.json
+- Impeccable oleh Paul Bakaus, Apache-2.0, commit 6e77654.
+  Tidak ter-vendor, dipakai dari checkout upstream lewat SATU_IMPECCABLE.
+
+Kode SatuSopir sendiri berlisensi MIT.

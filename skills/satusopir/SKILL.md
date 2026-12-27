@@ -1,0 +1,63 @@
+---
+name: satusopir
+description: "Design, build, redesign, audit or polish a frontend with one locked driver and three checkers: Hallmark floor and themes, taste-skill direction and copy, Impeccable audit. Use for websites, landing pages, dashboards, portfolios and generic AI-looking UI."
+version: 0.1.0
+argument-hint: "[landing|dashboard|portfolio|product|redesign|audit] [target]"
+---
+
+# SatuSopir
+
+Satu sopir, dua pemeriksa, satu gerbang. Tiga skill anti AI slop terbaik
+diatur satu konduktor supaya tidak bentrok: Hallmark, taste-skill, dan
+Impeccable. Bukti bentrok dan alasan desain ini ada di PRD.md repo.
+
+## Aturan yang tidak bisa ditawar
+
+1. Satu sopir per proyek, dipilih di awal, dicatat di
+   `.satusopir/config.json`, tidak diganti di tengah jalan. Sopir adalah
+   satu satunya yang boleh mengundi arah visual.
+2. Semua warna dan font lewat `tokens.css`. Sopir apa pun yang
+   menghasilkan literal di luar token dianggap melanggar, termasuk
+   scaffold taste-skill sendiri.
+3. `DESIGN.md` hanya ditulis konduktor. Auditor boleh mengusulkan,
+   tidak boleh mengganti sistem terkunci.
+4. Fakta tidak dikarang. Angka, testimoni, dan logo yang tidak diberikan
+   pengguna tidak muncul di halaman.
+5. Satu gerbang: `node scripts/audit.mjs <file>` harus 0 FAIL sebelum
+   selesai. WARN dijawab atau di-waive dengan alasan di DESIGN.md.
+
+## Sopir default per permukaan
+
+- Landing dan dashboard baru: **Hallmark**. Katalog tema dan lantai
+  aturannya paling galak, cocok untuk halaman yang harus terlihat
+  dirancang.
+- Portofolio dan product marketing: **taste-skill**. Mesin arah dan
+  scaffold-nya paling konkret, pemeriksa copy-nya paling dalam.
+- Redesign total dan audit saja: **Impeccable**. Dia yang paling siap
+  menilai desain existing tanpa menolaknya.
+
+Pengguna boleh memilih sopir lain di awal. Sesudah dikunci, tidak.
+
+## Pipeline
+
+1. **Fakta.** `node scripts/init.mjs --surface <jenis>` lalu isi
+   brief.md: material nyata, audiens, satu aksi, tone, signature.
+2. **Arah.** Sopir terpilih mengundi arahnya, satu kali. Hasilnya
+   dicatat di DESIGN.md dan dikunci. Dua mesin lain dilarang mengundi.
+3. **Token.** Arah diterjemahkan ke tokens.css sebelum halaman ditulis.
+4. **Build.** Hero dulu, screenshot, baru section berikutnya. Satu ide
+   per layar, bukti visual di 5 detik pertama.
+5. **Audit gabungan.** `node scripts/audit.mjs` menjalankan sloplint
+   Hallmark, copy-lint taste-skill, dan detect Impeccable, lalu
+   menduplikasi temuan kembar jadi satu laporan. Perbaiki FAIL,
+   jawab atau waive WARN.
+6. **Review segar.** Reviewer yang tidak ikut membangun menilai
+   screenshot di lebar 320, 390, 768, 1440, 1920.
+7. **Log.** Catat tema, bentuk, dan signature ke `.satusopir/log.json`.
+   Build berikutnya dilarang mengulang kombinasi yang sama.
+
+## Penengah konflik
+
+Urutan menang: perintah pengguna, DESIGN.md terkunci, lantai
+aksesibilitas dan keamanan, arah sopir, saran auditor. Detail dan
+matriks bentrok ada di references/konflik.md.
