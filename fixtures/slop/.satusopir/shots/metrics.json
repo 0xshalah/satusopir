@@ -1,0 +1,41 @@
+{
+  "target": "fixtures/slop/index.html",
+  "chrome": "/home/hatch/workspace/cinetic/browsers/chrome-headless-shell-linux64/chrome-headless-shell",
+  "lebar": [
+    {
+      "lebar": 320,
+      "screenshot": "fixtures/slop/.satusopir/shots/320.png",
+      "overflow": true,
+      "scrollWidth": 455,
+      "errorConsole": []
+    },
+    {
+      "lebar": 390,
+      "screenshot": "fixtures/slop/.satusopir/shots/390.png",
+      "overflow": true,
+      "scrollWidth": 455,
+      "errorConsole": []
+    },
+    {
+      "lebar": 768,
+      "screenshot": "fixtures/slop/.satusopir/shots/768.png",
+      "overflow": false,
+      "scrollWidth": 768,
+      "errorConsole": []
+    },
+    {
+      "lebar": 1440,
+      "screenshot": "fixtures/slop/.satusopir/shots/1440.png",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "errorConsole": []
+    },
+    {
+      "lebar": 1920,
+      "screenshot": "fixtures/slop/.satusopir/shots/1920.png",
+      "overflow": false,
+      "scrollWidth": 1920,
+      "errorConsole": []
+    }
+  ]
+}

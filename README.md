@@ -18,6 +18,12 @@ Audit menjalankan sloplint Hallmark dan copy-lint taste-skill yang
 ter-vendor. Untuk pemeriksa ketiga, arahkan SATU_IMPECCABLE ke script
 impeccable dari checkout upstream-nya.
 
+    python3 scripts/shoot.py proyekku/index.html
+    node scripts/review.mjs --dir proyekku
+
+Shoot mengambil screenshot 320 sampai 1920 dan mengukur overflow.
+Review menyusun paket untuk reviewer baru yang tidak ikut membangun.
+
 ## Sopir default
 
 Landing dan dashboard Hallmark, portofolio dan product taste-skill,
@@ -25,6 +31,7 @@ redesign dan audit Impeccable. Alasan dan buktinya di PRD.md.
 
 ## Status
 
-MVP 0.1.0: router skill, init pengunci sopir, audit gabungan
-deduplikasi, fixture slop untuk uji. Berikutnya harness screenshot
-bersama, reviewer konteks segar, benchmark 10 brief.
+Tahap 2 selesai: router skill, init pengunci sopir, audit gabungan
+deduplikasi, harness screenshot bersama lima lebar, paket reviewer
+konteks segar, fixture slop untuk uji. Berikutnya log anti kembar dan
+benchmark 10 brief.
