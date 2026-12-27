@@ -34,10 +34,11 @@ redesign dan audit Impeccable. Alasan dan buktinya di PRD.md.
 
 ## Status
 
-v0.2 gerbang selesai: router skill, init pengunci sopir, audit gabungan
+v0.3 hash pengikat: router skill, init pengunci sopir, audit gabungan
 deduplikasi, harness screenshot bersama lima lebar, paket reviewer
 konteks segar, log anti kembar, benchmark 10 brief dimenangkan run
 kedua 8,30, terpublikasi di github.com/0xshalah/satusopir. v0.2
-menambah gerbang selesai: tujuh artefak diperiksa mesin, audit gagal
-keras tanpa Impeccable, literal warna di luar tokens.css FAIL, init
-menulis template copy notes dan arah.
+menambah gerbang selesai tujuh artefak, audit gagal keras tanpa
+Impeccable, literal warna FAIL. v0.3 menambah hash pengikat audit,
+screenshot, dan verdict, waiver FAIL hanya oleh pengguna, checkpoint
+hero, seed undian wajib, dan log global lintas proyek.

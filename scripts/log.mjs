@@ -10,7 +10,7 @@ const ambil = (nama, bawaan = '') => {
   const i = args.indexOf(`--${nama}`);
   return i >= 0 ? args[i + 1] : bawaan;
 };
-const berkas = resolve(ambil('file', '.satusopir/log.json'));
+const berkas = resolve(ambil('file', process.env.SATU_LOG || `${process.env.HOME}/.satusopir/log.json`));
 const baca = () => (existsSync(berkas) ? JSON.parse(readFileSync(berkas, 'utf8')) : []);
 const sidik = (e) => [e.sopir, e.tema, e.bentuk, e.signature].join('|').toLowerCase().replace(/\s+/g, '-');
 

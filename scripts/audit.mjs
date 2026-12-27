@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hashBerkas } from './hash.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -109,7 +110,7 @@ if (!impeccableJalan) {
 const daftar = [...temuan.values()].sort((a, b) => (SEV[b.severity] || 0) - (SEV[a.severity] || 0));
 const fail = daftar.filter((t) => t.severity === 'FAIL').length;
 if (jsonOut) {
-  console.log(JSON.stringify({ impeccable: impeccableJalan, fail, total: daftar.length, temuan: daftar }, null, 2));
+  console.log(JSON.stringify({ impeccable: impeccableJalan, fail, total: daftar.length, hash: hashBerkas(files), berkas: files.map((f) => f.split('/').pop()), temuan: daftar }, null, 2));
 } else {
   console.log(`SatuSopir audit: ${daftar.length} temuan unik, ${fail} FAIL${impeccableJalan ? ', tiga pemeriksa' : ', dua pemeriksa (set SATU_IMPECCABLE untuk yang ketiga)'}`);
   for (const t of daftar) {

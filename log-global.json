@@ -1,0 +1,102 @@
+[
+  {
+    "tanggal": "2026-12-28",
+    "proyek": "benchmark-01-invoice",
+    "sopir": "hallmark",
+    "surface": "landing",
+    "tema": "benchmark-01-invoice",
+    "bentuk": "benchmark",
+    "signature": "daftar invoice dengan status bayar",
+    "sidik": "hallmark|benchmark-01-invoice|benchmark|daftar-invoice-dengan-status-bayar"
+  },
+  {
+    "tanggal": "2026-12-28",
+    "proyek": "benchmark-02-kopi",
+    "sopir": "hallmark",
+    "surface": "landing",
+    "tema": "benchmark-02-kopi",
+    "bentuk": "benchmark",
+    "signature": "foto biji dan jadwal sangrai",
+    "sidik": "hallmark|benchmark-02-kopi|benchmark|foto-biji-dan-jadwal-sangrai"
+  },
+  {
+    "tanggal": "2026-12-28",
+    "proyek": "benchmark-03-portofolio",
+    "sopir": "hallmark",
+    "surface": "portfolio",
+    "tema": "benchmark-03-portofolio",
+    "bentuk": "benchmark",
+    "signature": "tiga studi kasus",
+    "sidik": "hallmark|benchmark-03-portofolio|benchmark|tiga-studi-kasus"
+  },
+  {
+    "tanggal": "2026-12-28",
+    "proyek": "benchmark-04-dashboard",
+    "sopir": "hallmark",
+    "surface": "dashboard",
+    "tema": "benchmark-04-dashboard",
+    "bentuk": "benchmark",
+    "signature": "tabel layanan dan status",
+    "sidik": "hallmark|benchmark-04-dashboard|benchmark|tabel-layanan-dan-status"
+  },
+  {
+    "tanggal": "2026-12-28",
+    "proyek": "benchmark-05-kelas",
+    "sopir": "hallmark",
+    "surface": "landing",
+    "tema": "benchmark-05-kelas",
+    "bentuk": "benchmark",
+    "signature": "silabus dan jadwal",
+    "sidik": "hallmark|benchmark-05-kelas|benchmark|silabus-dan-jadwal"
+  },
+  {
+    "tanggal": "2026-12-28",
+    "proyek": "benchmark-06-resto",
+    "sopir": "hallmark",
+    "surface": "landing",
+    "tema": "benchmark-06-resto",
+    "bentuk": "benchmark",
+    "signature": "menu dan foto ruangan",
+    "sidik": "hallmark|benchmark-06-resto|benchmark|menu-dan-foto-ruangan"
+  },
+  {
+    "tanggal": "2026-12-28",
+    "proyek": "benchmark-07-aplikasi-lari",
+    "sopir": "hallmark",
+    "surface": "product",
+    "tema": "benchmark-07-aplikasi-lari",
+    "bentuk": "benchmark",
+    "signature": "peta rute dan catatan lari",
+    "sidik": "hallmark|benchmark-07-aplikasi-lari|benchmark|peta-rute-dan-catatan-lari"
+  },
+  {
+    "tanggal": "2026-12-28",
+    "proyek": "benchmark-08-arsip",
+    "sopir": "hallmark",
+    "surface": "product",
+    "tema": "benchmark-08-arsip",
+    "bentuk": "benchmark",
+    "signature": "daftar dokumen dan pencarian",
+    "sidik": "hallmark|benchmark-08-arsip|benchmark|daftar-dokumen-dan-pencarian"
+  },
+  {
+    "tanggal": "2026-12-28",
+    "proyek": "benchmark-09-festival",
+    "sopir": "hallmark",
+    "surface": "landing",
+    "tema": "benchmark-09-festival",
+    "bentuk": "benchmark",
+    "signature": "lineup dan jadwal panggung",
+    "sidik": "hallmark|benchmark-09-festival|benchmark|lineup-dan-jadwal-panggung"
+  },
+  {
+    "tanggal": "2026-12-28",
+    "proyek": "benchmark-10-redesign-bank",
+    "sopir": "hallmark",
+    "surface": "redesign",
+    "tema": "benchmark-10-redesign-bank",
+    "bentuk": "benchmark",
+    "signature": "isi halaman lama dipertahankan",
+    "sidik": "hallmark|benchmark-10-redesign-bank|benchmark|isi-halaman-lama-dipertahankan"
+  }
+]

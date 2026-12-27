@@ -1,7 +1,7 @@
 ---
 name: satusopir
 description: "Design, build, redesign, audit or polish a frontend with one locked driver and three checkers: Hallmark floor and themes, taste-skill direction and copy, Impeccable audit. Use for websites, landing pages, dashboards, portfolios and generic AI-looking UI."
-version: 0.2.0
+version: 0.3.0
 argument-hint: "[landing|dashboard|portfolio|product|redesign|audit] [target]"
 ---
 
@@ -61,8 +61,10 @@ Pengguna boleh memilih sopir lain di awal. Sesudah dikunci, tidak.
 2. **Arah.** Sopir terpilih mengundi arahnya, satu kali. Hasilnya
    dicatat di DESIGN.md dan dikunci. Dua mesin lain dilarang mengundi.
 3. **Token.** Arah diterjemahkan ke tokens.css sebelum halaman ditulis.
-4. **Build.** Hero dulu, screenshot, baru section berikutnya. Satu ide
-   per layar, bukti visual di 5 detik pertama. Hero memuat form aksi
+4. **Build.** Hero dulu, screenshot, catat checkpoint
+   .satusopir/hero.json, baru section berikutnya. Satu ide per layar,
+   bukti visual di 5 detik pertama. Harness screenshot SatuSopir adalah
+   pengganti sah render tier sopir. Hero memuat form aksi
    atau kontrol utama yang bisa dicoba dan signature dominan yang
    terlihat di lebar 390. Lanjut minimal tiga section bermaterial
    brief. Satu file mandiri, CSS dan token tertanam, supaya halaman
@@ -75,9 +77,13 @@ Pengguna boleh memilih sopir lain di awal. Sesudah dikunci, tidak.
 6. **Review segar.** Reviewer yang tidak ikut membangun menilai
    screenshot di lebar 320, 390, 768, 1440, 1920. Verdict fix berarti
    wajib review segar kedua sesudah perbaikan. Selesai hanya dengan
-   verdict ship, disimpan di .satusopir/review-hasil.md.
-7. **Log dan gerbang.** Catat tema, bentuk, dan signature ke
-   `.satusopir/log.json`, lalu jalankan `node scripts/selesai.mjs`.
+   verdict ship, disimpan di .satusopir/review-hasil.md beserta baris
+   hash halaman. Audit, screenshot, dan verdict terikat hash: halaman
+   berubah sesudahnya, artefak kedaluwarsa dan wajib diulang. Waiver
+   FAIL hanya boleh oleh pengguna, waiver WARN boleh oleh agent.
+7. **Log dan gerbang.** Catat tema, bentuk, dan signature ke log
+   global lintas proyek, bawaan ~/.satusopir/log.json atau SATU_LOG,
+   lalu jalankan `node scripts/selesai.mjs`.
    Build berikutnya dilarang mengulang kombinasi yang sama.
 
 ## Penengah konflik

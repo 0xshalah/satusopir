@@ -51,7 +51,13 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     chrome = cari_chrome()
 
-    hasil = {"target": args.target, "chrome": chrome, "lebar": []}
+    import hashlib, glob
+    h = hashlib.sha256()
+    folder = os.path.dirname(os.path.abspath(args.target)) if not args.target.startswith("http") else "."
+    for f in sorted(glob.glob(os.path.join(folder, "*.html")) + glob.glob(os.path.join(folder, "*.css")) + glob.glob(os.path.join(folder, "*.js"))):
+        h.update(os.path.basename(f).encode())
+        h.update(open(f, "rb").read())
+    hasil = {"target": args.target, "chrome": chrome, "hash": h.hexdigest()[:16], "lebar": []}
     with sync_playwright() as p:
         launch = {"args": ["--no-sandbox", "--no-proxy-server"]}
         if chrome:
