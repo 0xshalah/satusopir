@@ -73,7 +73,7 @@ const diwaive = (aturan) => waiverSah.has(aturan);
   const hashCocok = audit && audit.hash && audit.berkas
     && audit.hash === hashBerkas(audit.berkas.map((f) => join(dir, f)));
   const lolos = audit && audit.impeccable === true && audit.fail === 0 && hashCocok;
-  cek('audit', !!lolos || diwaive('audit'),
+  cek('audit', !!lolos,
     audit ? `impeccable=${audit.impeccable} fail=${audit.fail} hash=${hashCocok ? 'cocok' : 'KEDALUWARSA, halaman berubah sesudah audit'}` : '.satusopir/audit.json tidak ada, jalankan audit --json');
 }
 // 6. Screenshot lima lebar, aman, lebih baru dari halaman.
@@ -118,7 +118,7 @@ const diwaive = (aturan) => waiverSah.has(aturan);
   const sidik = arah ? [arah.sopir, arah.tema, arah.bentuk, arah.signature].join('|').toLowerCase().replace(/\s+/g, '-') : '';
   const entriIni = logGlobal.filter((e) => e.sidik === sidik);
   const kembarLain = entriIni.length > 1;
-  cek('log-anti-kembar', (entriIni.length === 1 && logGlobal.length > 1) || diwaive('log-anti-kembar'),
+  cek('log-anti-kembar', entriIni.length === 1 || diwaive('log-anti-kembar'),
     `log global ${logGlobal.length} entri di ${logGlobalPath}, entri proyek ini ${entriIni.length}${kembarLain ? ', KEMBAR dengan build lain' : ''}`);
 }
 

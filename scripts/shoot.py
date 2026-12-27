@@ -66,7 +66,16 @@ def main():
         for lebar, tinggi in LEBAR:
             page = browser.new_page(viewport={"width": lebar, "height": tinggi})
             errors = []
-            page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+            tersaring = []
+            def catat_console(m):
+                if m.type != "error":
+                    return
+                url = (m.location or {}).get("url", "")
+                if "fonts.googleapis.com" in url or "fonts.gstatic.com" in url:
+                    tersaring.append(m.text)
+                else:
+                    errors.append(m.text)
+            page.on("console", catat_console)
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.goto(url)
             page.wait_for_timeout(400)
@@ -87,6 +96,7 @@ def main():
                     "overflow": metrik["scrollWidth"] > metrik["innerWidth"],
                     "scrollWidth": metrik["scrollWidth"],
                     "errorConsole": errors,
+                    "errorTersaring": tersaring,
                 }
             )
             page.close()

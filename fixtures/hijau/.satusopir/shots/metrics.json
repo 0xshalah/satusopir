@@ -1,0 +1,47 @@
+{
+  "target": "fixtures/hijau/index.html",
+  "chrome": "/home/hatch/workspace/cinetic/browsers/chrome-headless-shell-linux64/chrome-headless-shell",
+  "hash": "be019e18d283b7b3",
+  "lebar": [
+    {
+      "lebar": 320,
+      "screenshot": "fixtures/hijau/.satusopir/shots/320.png",
+      "overflow": false,
+      "scrollWidth": 320,
+      "errorConsole": [],
+      "errorTersaring": []
+    },
+    {
+      "lebar": 390,
+      "screenshot": "fixtures/hijau/.satusopir/shots/390.png",
+      "overflow": false,
+      "scrollWidth": 390,
+      "errorConsole": [],
+      "errorTersaring": []
+    },
+    {
+      "lebar": 768,
+      "screenshot": "fixtures/hijau/.satusopir/shots/768.png",
+      "overflow": false,
+      "scrollWidth": 768,
+      "errorConsole": [],
+      "errorTersaring": []
+    },
+    {
+      "lebar": 1440,
+      "screenshot": "fixtures/hijau/.satusopir/shots/1440.png",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "errorConsole": [],
+      "errorTersaring": []
+    },
+    {
+      "lebar": 1920,
+      "screenshot": "fixtures/hijau/.satusopir/shots/1920.png",
+      "overflow": false,
+      "scrollWidth": 1920,
+      "errorConsole": [],
+      "errorTersaring": []
+    }
+  ]
+}

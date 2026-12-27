@@ -1,0 +1,48 @@
+{
+  "impeccable": true,
+  "fail": 0,
+  "total": 4,
+  "hash": "8fd65e6bcce4496a",
+  "diwaive": [],
+  "berkas": [
+    "index.html"
+  ],
+  "temuan": [
+    {
+      "kategori": "26b",
+      "severity": "REFLEX",
+      "kode": "26b",
+      "teks": ":1 no :disabled styling anywhere | fix: All eight states; guard: not a form control, no aria-disabled anywhere",
+      "sumber": [
+        "hallmark"
+      ]
+    },
+    {
+      "kategori": "cream-palette",
+      "severity": "REFLEX",
+      "kode": "cream-palette",
+      "teks": "cream/beige page background rgb(246, 241, 231)",
+      "sumber": [
+        "impeccable"
+      ]
+    },
+    {
+      "kategori": "58",
+      "severity": "WARN",
+      "kode": "58",
+      "teks": ":30 h1 runs 8 words (\"Dua belas anak. Satu guru yang mengenal…\") | fix: Seven words or fewer, 50 characters or fewer",
+      "sumber": [
+        "hallmark"
+      ]
+    },
+    {
+      "kategori": "ask-outcome",
+      "severity": "WARN",
+      "kode": "ask-outcome",
+      "teks": "\"daftar\" is a preview: needs the receiving form address.",
+      "sumber": [
+        "taste"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KelasKecil, kelas dua belas anak</title>
+<meta name="description" content="Kelas kecil dengan guru tetap dan laporan mingguan untuk orang tua.">
+<style>
+/* Hallmark · macrostructure: jadwal-besar · theme: kertas-kelas · tone: hangat · anchor hue: terracotta */
+:root{--kertas:#f6f1e7;--tinta:#23201a;--aksen:#b5491f;--garis:#d8cfbc;--font:"Georgia",serif}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--kertas);color:var(--tinta);font-family:var(--font);line-height:1.55}
+main{max-width:62rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{text-wrap:balance;font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;margin:.4rem 0 1rem}
+.jadwal{border:2px solid var(--tinta);padding:1rem;margin:1.5rem 0;background:var(--kertas)}
+.jadwal table{width:100%;border-collapse:collapse}
+.jadwal td,.jadwal th{border-bottom:1px solid var(--garis);padding:.5rem;text-align:left}
+form{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+input{flex:1 1 14rem;padding:.8rem;border:2px solid var(--tinta);background:var(--kertas);color:var(--tinta)}
+button:active{transform:translateY(1px)}
+button{padding:.8rem 1.2rem;border:2px solid var(--tinta);background:var(--aksen);color:var(--kertas);cursor:pointer}
+:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+section{margin-top:3rem}
+@media (prefers-reduced-motion: reduce){*{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<p>KelasKecil</p>
+<h1>Dua belas anak. Satu guru yang mengenal semuanya.</h1>
+<p>Kelas kecil untuk anak sekolah dasar, dengan laporan mingguan yang ditulis guru tetapnya, bukan template.</p>
+<div class="jadwal">
+<table>
+<tr><th>Hari</th><th>Pagi</th><th>Siang</th></tr>
+<tr><td>Senin</td><td>Membaca bersama</td><td>Proyek kebun</td></tr>
+<tr><td>Rabu</td><td>Matematika benda nyata</td><td>Musik dan gerak</td></tr>
+<tr><td>Jumat</td><td>Menulis cerita</td><td>Presentasi orang tua</td></tr>
+</table>
+<form id="daftar" action="mailto:daftar@kelaskecil.example" method="get">
+<label for="email">Email orang tua</label>
+<input id="email" name="email" type="email" required>
+<button type="submit">Email daftar tunggu</button>
+</form>
+</div>
+<section id="kenapa"><h2>Kenapa dua belas</h2><p>Guru sempat membaca tulisan tiap anak tiap hari. Tidak ada anak yang menunggu giliran bicara sampai minggu depan.</p></section>
+<section><h2>Laporan yang jujur</h2><p>Setiap Jumat orang tua menerima catatan pendek: apa yang dikerjakan anak, apa yang sulit, apa rencana minggu depan.</p></section>
+<section><h2>Datang dan lihat</h2><p>Orang tua boleh duduk di belakang kelas satu pagi penuh sebelum memutuskan. Jadwal kunjungan diatur lewat daftar tunggu di atas.</p></section>
+</main>
+</body>
+</html>

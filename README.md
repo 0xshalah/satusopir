@@ -34,7 +34,7 @@ redesign dan audit Impeccable. Alasan dan buktinya di PRD.md.
 
 ## Status
 
-v0.3 hash pengikat: router skill, init pengunci sopir, audit gabungan
+v0.4 pemeriksa jujur: router skill, init pengunci sopir, audit gabungan
 deduplikasi, harness screenshot bersama lima lebar, paket reviewer
 konteks segar, log anti kembar, benchmark 10 brief dimenangkan run
 kedua 8,30, terpublikasi di github.com/0xshalah/satusopir. v0.2

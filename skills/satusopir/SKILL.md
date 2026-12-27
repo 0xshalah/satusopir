@@ -1,7 +1,7 @@
 ---
 name: satusopir
 description: "Design, build, redesign, audit or polish a frontend with one locked driver and three checkers: Hallmark floor and themes, taste-skill direction and copy, Impeccable audit. Use for websites, landing pages, dashboards, portfolios and generic AI-looking UI."
-version: 0.3.0
+version: 0.4.0
 argument-hint: "[landing|dashboard|portfolio|product|redesign|audit] [target]"
 ---
 
@@ -91,3 +91,20 @@ Pengguna boleh memilih sopir lain di awal. Sesudah dikunci, tidak.
 Urutan menang: perintah pengguna, DESIGN.md terkunci, lantai
 aksesibilitas dan keamanan, arah sopir, saran auditor. Detail dan
 matriks bentrok ada di references/konflik.md.
+
+## Catatan v0.4
+
+- Token tertanam di blok :root satu file adalah sah. Literal warna di
+  luar :root tetap FAIL.
+- Waiver per aturan dibaca audit dari .satusopir/waiver.json. Waiver
+  bernama audit yang meloloskan semuanya tidak ada lagi.
+- Outcome cerita tanpa angka sah bila fact sheet copy notes menyatakan
+  Numbers: tidak ada. Jangan mengarang angka demi beat cerita.
+- Kolom copy.md yang wajib: fact sheet lengkap, Asks dengan pemetaan
+  tujuan, enam pertanyaan, story dengan spine, voice card, draft.
+- Repo ini hanya menyertakan pemeriksa Hallmark, bukan katalog
+  temanya. Katalog dan undian asli ada di checkout upstream
+  Nutlope/hallmark. Seed lokal bukan undian asli, arah tanpa katalog
+  dicatat waiver pengguna.
+- Fixture fixtures/hijau harus selalu lolos gerbang penuh.
+  Jalankan node scripts/tes.mjs sesudah mengubah pemeriksa.

@@ -81,7 +81,9 @@ if (html.length) {
   const pola = new RegExp(`#[0-9a-f]{3,8}\\b|\\b(?:rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color-mix)\\s*\\(|:\\s*(?:${NAMA_WARNA})\\b`, 'i');
   for (const f of files) {
     if (basename(f) === 'tokens.css' || !existsSync(f)) continue;
-    const baris = readFileSync(f, 'utf8').split('\n');
+    const baris = readFileSync(f, 'utf8')
+      .replace(/:root\b[^{}]*\{[^{}]*\}/g, (blok) => blok.replace(/--[\w-]+\s*:[^;}]*/g, ''))
+      .split('\n');
     baris.forEach((isi, i) => {
       if (pola.test(isi) && !/var\(--/.test(isi.replace(pola, ''))) {
         catat('satusopir', 'FAIL', 'literal-warna', `${f}:${i + 1} ${isi.trim().slice(0, 90)}`);
@@ -107,10 +109,31 @@ if (!impeccableJalan) {
     'pemeriksa ketiga wajib. Set SATU_IMPECCABLE ke script impeccable dari checkout upstream, atau catat waiver beralasan di .satusopir/waiver.json');
 }
 
-const daftar = [...temuan.values()].sort((a, b) => (SEV[b.severity] || 0) - (SEV[a.severity] || 0));
+// Waiver per aturan dari .satusopir/waiver.json di folder halaman.
+// FAIL hanya sah di-waive pengguna. Outcome tanpa angka sah bila fact
+// sheet menyatakan tidak ada angka, larangan mengarang menang.
+let daftar = [...temuan.values()];
+const folderHalaman = html.length ? dirname(resolve(html[0])) : process.cwd();
+let waiverAudit = [];
+try { waiverAudit = JSON.parse(readFileSync(join(folderHalaman, '.satusopir/waiver.json'), 'utf8')); } catch { /* tidak ada */ }
+const diwaiveAudit = [];
+daftar = daftar.filter((t) => {
+  const w = waiverAudit.find((x) => x.aturan === t.kode || x.aturan === t.kategori);
+  if (!w) return true;
+  const sah = t.severity !== 'FAIL' || /^pengguna\b/i.test(w.oleh || '');
+  if (sah && w.alasan) { diwaiveAudit.push({ ...t, waiver: w }); return false; }
+  return true;
+});
+try {
+  const copy = readFileSync(join(folderHalaman, '.taste-skill/copy.md'), 'utf8');
+  if (/Numbers:\s*(tidak ada|belum terukur|none)/i.test(copy)) {
+    daftar = daftar.filter((t) => !(t.kode === 'copy-story' && /outcome/i.test(t.teks)));
+  }
+} catch { /* copy notes tidak ada, temuan copy tetap */ }
+daftar = daftar.sort((a, b) => (SEV[b.severity] || 0) - (SEV[a.severity] || 0));
 const fail = daftar.filter((t) => t.severity === 'FAIL').length;
 if (jsonOut) {
-  console.log(JSON.stringify({ impeccable: impeccableJalan, fail, total: daftar.length, hash: hashBerkas(files), berkas: files.map((f) => f.split('/').pop()), temuan: daftar }, null, 2));
+  console.log(JSON.stringify({ impeccable: impeccableJalan, fail, total: daftar.length, hash: hashBerkas(files), diwaive: diwaiveAudit.map((t) => t.kode), berkas: files.map((f) => f.split('/').pop()), temuan: daftar }, null, 2));
 } else {
   console.log(`SatuSopir audit: ${daftar.length} temuan unik, ${fail} FAIL${impeccableJalan ? ', tiga pemeriksa' : ', dua pemeriksa (set SATU_IMPECCABLE untuk yang ketiga)'}`);
   for (const t of daftar) {
