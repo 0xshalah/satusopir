@@ -55,3 +55,11 @@ menambah gerbang selesai tujuh artefak, audit gagal keras tanpa
 Impeccable, literal warna FAIL. v0.3 menambah hash pengikat audit,
 screenshot, dan verdict, waiver FAIL hanya oleh pengguna, checkpoint
 hero, seed undian wajib, dan log global lintas proyek.
+
+## Keterbatasan yang diketahui
+
+sumber_seed dan commit_sopir di arah.json diisi sendiri oleh agent.
+Gerbang mewajibkan keduanya ada dan sumber_seed bernilai upstream,
+tetapi tidak bisa membuktikan undian sopir benar benar terjadi.
+Verifikasi penuh butuh menjalankan ulang undian dari commit yang
+dicatat dan membandingkan hasilnya, itu belum dikerjakan.
