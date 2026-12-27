@@ -9,6 +9,19 @@ bertumpuk. SatuSopir adalah konduktornya. Satu sopir dikunci per
 proyek, ketiganya tetap memeriksa, hasilnya satu laporan tanpa temuan
 kembar.
 
+## Untuk AI coding agent
+
+Agent apa pun, Claude Code, Codex, Cursor, Gemini, atau lainnya:
+mulai dari AGENTS.md. Itu satu halaman berisi alur wajib, aturan, dan
+pemecahan masalah. CLAUDE.md dan GEMINI.md menunjuk ke sana, llms.txt
+dan skill.json versi terbaca mesinnya.
+
+Prompt siap tempel untuk agent-mu:
+
+    Clone https://github.com/0xshalah/satusopir, baca AGENTS.md,
+    lalu bangun halaman ini mengikuti alurnya. Selesai hanya kalau
+    selesai.mjs lolos. Laporkan penyimpangan apa adanya.
+
 ## Pakai
 
     node scripts/init.mjs --surface landing --dir proyekku

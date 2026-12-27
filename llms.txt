@@ -1,0 +1,6 @@
+# SatuSopir
+> Konduktor Hallmark, taste-skill, dan Impeccable untuk UI anti AI slop. Satu sopir dikunci per proyek, tiga pemeriksa, satu gerbang selesai.
+- [AGENTS.md](AGENTS.md): pintu masuk AI coding agent, alur wajib dan aturan
+- [SKILL.md](skills/satusopir/SKILL.md): aturan lengkap skill
+- [PRD.md](PRD.md): alasan desain dan bukti benchmark
+- [fixtures/hijau](fixtures/hijau): contoh proyek lolos gerbang penuh

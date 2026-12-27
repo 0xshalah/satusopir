@@ -1,0 +1,23 @@
+{
+  "nama": "satusopir",
+  "versi": "0.4.0",
+  "deskripsi": "Satu sopir, dua pemeriksa, satu gerbang. Konduktor Hallmark, taste-skill, dan Impeccable untuk UI anti AI slop.",
+  "pintu_masuk_agent": "AGENTS.md",
+  "skill": "skills/satusopir/SKILL.md",
+  "perintah": {
+    "init": "node scripts/init.mjs --surface <landing|dashboard|portfolio|product|redesign|audit> --dir <proyek>",
+    "audit": "node scripts/audit.mjs <file.html> [--json]",
+    "shoot": "python3 scripts/shoot.py <file.html> --out <proyek>/.satusopir/shots",
+    "review": "node scripts/review.mjs --dir <proyek>",
+    "log": "node scripts/log.mjs tambah --proyek <nama> --sopir <sopir> --surface <surface> --tema <tema> --bentuk <bentuk> --signature <signature>",
+    "selesai": "node scripts/selesai.mjs --dir <proyek>",
+    "tes": "node scripts/tes.mjs"
+  },
+  "env": {
+    "SATU_IMPECCABLE": "wajib, path script impeccable dari checkout pbakaus/impeccable",
+    "SATU_LOG": "opsional, path log global, bawaan ~/.satusopir/log.json",
+    "SATU_CHROME": "opsional, path Chrome untuk shoot.py"
+  },
+  "kode_keluar": { "0": "lolos", "1": "FAIL atau artefak kurang", "2": "cara pakai salah" },
+  "definisi_selesai": "selesai.mjs keluar 0"
+}
