@@ -1,13 +1,13 @@
 {
   "brief": "03-portofolio",
   "peserta": "satusopir",
-  "verdict": null,
+  "verdict": "fix",
   "skor": {
-    "hook": null,
-    "hierarki": null,
-    "signature": null,
-    "copy": null,
-    "craft": null,
-    "responsif": null
+    "hook": 9,
+    "hierarki": 8,
+    "signature": 9,
+    "copy": 8,
+    "craft": 6,
+    "responsif": 8
   }
 }

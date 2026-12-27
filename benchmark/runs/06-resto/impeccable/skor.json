@@ -1,13 +1,13 @@
 {
   "brief": "06-resto",
   "peserta": "impeccable",
-  "verdict": null,
+  "verdict": "fix",
   "skor": {
-    "hook": null,
-    "hierarki": null,
-    "signature": null,
-    "copy": null,
-    "craft": null,
-    "responsif": null
+    "hook": 8,
+    "hierarki": 7,
+    "signature": 6,
+    "copy": 8,
+    "craft": 7,
+    "responsif": 8
   }
 }

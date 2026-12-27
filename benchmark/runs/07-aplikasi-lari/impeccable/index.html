@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aplikasi lari dengan rute komunitas dan catatan lari."><title>RuteLari, rute lari komunitas</title>
+<style>:root{--bg:#101613;--surface:#18211b;--ink:#f2f5ee;--muted:#aebbae;--accent:#c8f169;--on-accent:#14200f;--line:#2c3a30;--soft:#1d2a20;--focus:#ffd166;--radius:6px;--font:'Arial Narrow',system-ui,sans-serif;--map-bg:#1a261d;--river:#2e5f73;--street:#2a382e;--block:#223128}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;
+padding:16px 24px;border-radius:var(--radius);border:2px solid var(--accent)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(1px)}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:not-allowed} .btn{transition:transform .18s ease,background .18s ease}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0}
+.wordmark{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none}
+.navlinks{display:flex;gap:24px;align-items:center}.navlinks a{text-decoration:none}
+h1{text-wrap:balance;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 16px;overflow-wrap:break-word;min-width:0}
+h2{text-wrap:balance;font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+.lead{font-size:1.18rem;max-width:34rem;color:var(--muted)}
+section{padding:64px 0}.hero{padding-top:36px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:center}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--radius) + 8px);padding:24px}
+.map{width:100%;height:auto;display:block;border-radius:var(--radius)}
+.map-bg{fill:var(--map-bg)}.river{fill:none;stroke:var(--river);stroke-width:26;stroke-linecap:round;opacity:.55}
+.streets path{stroke:var(--street);stroke-width:10;fill:none}.blocks rect{fill:var(--block)}
+.route{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-dasharray:2 14}
+.pin-start{fill:var(--ink)}.pin-end{fill:var(--accent);stroke:var(--surface);stroke-width:4}
+.map-label{font:600 15px var(--font);fill:var(--muted)}
+.route-list{display:grid;gap:10px;margin-top:18px}
+.route-item{display:flex;justify-content:space-between;gap:14px;text-align:left;width:100%;cursor:pointer;
+background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:16px;font:inherit}
+.route-item small{display:block;color:var(--muted);margin-top:3px}
+.route-item.active{border-color:var(--accent);border-width:2px}
+.tag{font-size:.82rem;color:var(--muted);white-space:nowrap}
+.note{background:var(--soft);border-radius:var(--radius);padding:18px;margin-top:16px}
+.note p{margin:6px 0 0;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols p,.muted{color:var(--muted)}
+.search{display:flex;gap:12px;flex-wrap:wrap}.search input{flex:1 1 240px;font:inherit;padding:14px 16px;
+border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{font:inherit;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line);
+border-radius:999px;padding:7px 14px}
+.docs{list-style:none;margin:8px 0 0;padding:0}
+.doc{display:flex;align-items:center;gap:14px;padding:15px 4px;border-top:1px solid var(--line)}
+.doc small{display:block;color:var(--muted)}
+.doc-ic{width:34px;height:42px;flex:none;border:2px solid var(--accent);border-radius:4px;position:relative}
+.doc-ic::after{content:"";position:absolute;left:6px;right:6px;top:10px;height:2px;background:var(--accent);
+box-shadow:0 7px 0 var(--line),0 14px 0 var(--line)}
+.doc .tag{margin-left:auto}
+footer{padding:36px 0 48px;color:var(--muted);border-top:1px solid var(--line)}
+.cta{background:var(--ink);color:var(--bg);border-radius:calc(var(--radius) + 10px);padding:44px}
+.cta .lead{color:var(--bg);opacity:.82}
+@media(max-width:760px){.grid,.cols{grid-template-columns:minmax(0,1fr)}section{padding:44px 0}
+.navlinks a:not(.btn){display:none}.cta{padding:28px 22px}.wrap{padding:0 18px}h1{font-size:2.5rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+h1{text-transform:uppercase;letter-spacing:-.01em}.wordmark{text-transform:uppercase}.btn{text-transform:uppercase;letter-spacing:.04em}.panel{border-width:2px}</style></head><body><header class="wrap"><nav><a class="wordmark" href="#">RuteLari</a>
+<div class="navlinks"><a href="#rute">Rute</a><a href="#catatan">Catatan</a><a class="btn" href="#unduh">Unduh aplikasi</a></div></nav></header>
+<main>
+<section class="wrap hero" id="hero"><div class="grid">
+<div><h1>Lari di rute yang dikenal komunitas.</h1>
+<p class="lead">Pilih rute komunitas, baca catatan pelari lain, lalu mulai dari titik kumpul.</p>
+<p><a class="btn" href="#unduh">Unduh RuteLari</a> <a class="btn ghost" href="#rute">Lihat rute contoh</a></p>
+<p class="muted">Peta, rute, dan catatan di halaman ini contoh atau simulasi.</p></div>
+<div class="panel" id="rute"><svg viewBox="0 0 640 460" role="img" aria-label="Peta contoh rute lari komunitas" class="map">
+<rect width="640" height="460" class="map-bg"/>
+<path d="M-20 360 C140 300 220 400 380 330 S580 210 680 250" class="river"/>
+<g class="streets"><path d="M40 0 V460"/><path d="M170 0 V460"/><path d="M320 0 V460"/><path d="M470 0 V460"/><path d="M590 0 V460"/>
+<path d="M0 80 H640"/><path d="M0 190 H640"/><path d="M0 300 H640"/><path d="M0 400 H640"/>
+<path d="M0 430 L640 40"/><path d="M0 40 L520 460"/></g>
+<g class="blocks"><rect x="58" y="98" width="92" height="72" rx="10"/><rect x="340" y="98" width="108" height="72" rx="10"/>
+<rect x="188" y="318" width="108" height="62" rx="10"/><rect x="488" y="318" width="82" height="62" rx="10"/></g>
+<path id="routePath" d="M92 392 C150 300 128 250 210 218 C300 184 330 250 420 196 C490 154 500 104 566 78" class="route"/>
+<circle cx="92" cy="392" r="13" class="pin-start"/><circle cx="566" cy="78" r="13" class="pin-end"/>
+<text x="76" y="428" class="map-label">Mulai</text><text x="528" y="54" class="map-label">Selesai</text>
+<text x="352" y="352" class="map-label">Sungai contoh</text></svg>
+<div class="note" id="catatan"><strong id="noteTitle">Lingkar Taman Contoh</strong>
+<p id="noteText">Catatan contoh: mulai pelan, dua putaran taman, berhenti untuk minum di titik kumpul.</p></div>
+<div class="route-list" role="group" aria-label="Pilih rute contoh"><button type="button" class="route-item" data-route="0"><span><strong>Lingkar Taman Contoh</strong><small>Jalur datar mengelilingi taman, cocok untuk lari santai pagi.</small></span><span class="tag">Rute contoh</span></button><button type="button" class="route-item" data-route="1"><span><strong>Tepi Sungai Contoh</strong><small>Jalur lurus di tepi sungai dengan titik kumpul di jembatan contoh.</small></span><span class="tag">Rute contoh</span></button><button type="button" class="route-item" data-route="2"><span><strong>Bukit Kecil Contoh</strong><small>Tanjakan pendek berulang untuk latihan kekuatan kaki.</small></span><span class="tag">Rute contoh</span></button></div></div>
+</div></section>
+<section class="wrap"><h2>Jalur orang lain. Langkahmu sendiri.</h2>
+<p class="lead">Rute komunitas memberi titik mulai. Catatan lari menjaga ingatan tentang jalur itu tetap hidup.</p></section>
+<section class="wrap" id="unduh"><div class="cta"><h2>Unduh, pilih rute, mulai lari.</h2>
+<p class="lead">Bawa rute komunitas dan catatan larimu dalam satu aplikasi.</p>
+<p><a class="btn" href="#unduh">Unduh aplikasi</a></p></div></section>
+</main>
+<footer><div class="wrap">RuteLari. Halaman contoh benchmark. Nama rute dan catatan adalah simulasi, bukan data pengguna nyata.</div></footer><script>
+const notes=[["Lingkar Taman Contoh","Catatan contoh: mulai pelan, dua putaran taman, berhenti untuk minum di titik kumpul."],
+["Tepi Sungai Contoh","Catatan contoh: jalur lurus, angin terasa di dekat jembatan, pulang lewat jalan yang sama."],
+["Bukit Kecil Contoh","Catatan contoh: tanjakan pendek diulang, turun dengan langkah kecil dan santai."]];
+const paths=["M92 392 C150 300 128 250 210 218 C300 184 330 250 420 196 C490 154 500 104 566 78",
+"M70 410 C190 380 260 330 350 300 C450 268 520 210 580 120",
+"M100 400 C180 320 150 260 240 300 C330 340 360 210 450 240 C520 262 540 150 575 85"];
+document.querySelectorAll("[data-route]").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("[data-route]").forEach(x=>x.classList.toggle("active",x===b));
+ const i=+b.dataset.route;const p=document.getElementById("routePath");if(p)p.setAttribute("d",paths[i]);
+ const t=document.getElementById("noteTitle"),n=document.getElementById("noteText");
+ if(t)t.textContent=notes[i][0];if(n)n.textContent=notes[i][1];}));
+const first=document.querySelector("[data-route]");if(first)first.classList.add("active");
+</script></body></html>

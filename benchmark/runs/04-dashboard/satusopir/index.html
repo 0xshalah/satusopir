@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papan status server (simulasi)</title>
+<meta name="description" content="Dashboard pemantauan server contoh, papan status layanan dan insiden simulasi.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <span class="merek">Pantau<span>Server</span></span>
+  <p class="simulasi">Data simulasi, bukan server nyata.</p>
+</div></header>
+
+<main class="wrap">
+  <div class="kepala">
+    <div>
+      <h1>Papan status tim kecil</h1>
+      <p class="ringkasan">Enam layanan contoh di papan bawah. Satu terganggu dan sedang ditangani, satu dalam pemeliharaan, empat berjalan. Angka hanya menghitung baris contoh.</p>
+    </div>
+    <a class="tombol" href="#insiden">Lihat insiden</a>
+  </div>
+
+  <div class="plat">
+    <div class="plat-satu"><div class="angka">4</div><p>Layanan contoh berjalan</p></div>
+    <div class="plat-satu gelap"><div class="angka">1</div><p>Layanan contoh terganggu</p></div>
+    <div class="plat-satu"><div class="angka">1</div><p>Layanan contoh dalam pemeliharaan</p></div>
+  </div>
+
+  <section class="papan" id="layanan" aria-labelledby="judul-layanan">
+    <div class="papan-kepala">
+      <h2 id="judul-layanan">Layanan dan status contoh</h2>
+      <div class="saring" role="group" aria-label="Saring menurut status">
+        <button type="button" data-saring="semua" aria-pressed="true">Semua</button>
+        <button type="button" data-saring="berjalan" aria-pressed="false">Berjalan</button>
+        <button type="button" data-saring="terganggu" aria-pressed="false">Terganggu</button>
+        <button type="button" data-saring="pemeliharaan" aria-pressed="false">Pemeliharaan</button>
+      </div>
+    </div>
+    <div class="gulir">
+    <table>
+      <thead><tr><th scope="col">Layanan</th><th scope="col">Status</th><th scope="col">Pemeriksaan terakhir</th><th scope="col">Catatan</th></tr></thead>
+      <tbody id="badan-tabel">
+        <tr data-status="berjalan"><td class="layanan">API utama</td><td><span class="status ok">Berjalan</span></td><td>Contoh, berhasil</td><td class="catatan">Tidak ada catatan.</td></tr>
+        <tr data-status="berjalan"><td class="layanan">Situs web</td><td><span class="status ok">Berjalan</span></td><td>Contoh, berhasil</td><td class="catatan">Tidak ada catatan.</td></tr>
+        <tr data-status="terganggu"><td class="layanan">Basis data</td><td><span class="status bad">Terganggu</span></td><td>Contoh, gagal</td><td class="catatan">Koneksi lambat, sedang ditangani. Lihat insiden.</td></tr>
+        <tr data-status="berjalan"><td class="layanan">Antrean pekerjaan</td><td><span class="status ok">Berjalan</span></td><td>Contoh, berhasil</td><td class="catatan">Sebagian tugas menunggu basis data pulih.</td></tr>
+        <tr data-status="pemeliharaan"><td class="layanan">Penyimpanan berkas</td><td><span class="status warn">Pemeliharaan</span></td><td>Contoh, terjadwal</td><td class="catatan">Pemeliharaan terjadwal contoh.</td></tr>
+        <tr data-status="berjalan"><td class="layanan">Notifikasi</td><td><span class="status ok">Berjalan</span></td><td>Contoh, berhasil</td><td class="catatan">Tidak ada catatan.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="kosong" id="kosong">Tidak ada layanan contoh dengan status itu.</p>
+  </section>
+
+  <section class="insiden-panel" id="insiden" aria-labelledby="judul-insiden">
+    <div class="papan-kepala"><h2 id="judul-insiden">Insiden contoh</h2></div>
+    <ul class="insiden">
+      <li>
+        <div><h3>Basis data terganggu</h3><p>Petugas contoh memeriksa koneksi. Dampak contoh: sebagian tugas antrean menunggu.</p></div>
+        <span class="status bad">Sedang ditangani</span>
+      </li>
+      <li>
+        <div><h3>Penyimpanan berkas masuk pemeliharaan</h3><p>Terjadwal contoh. Unggahan contoh dialihkan sementara.</p></div>
+        <span class="status warn">Terjadwal</span>
+      </li>
+      <li>
+        <div><h3>Insiden contoh sebelumnya</h3><p>Ditutup sesudah pemeriksaan ulang contoh.</p></div>
+        <span class="status ok">Selesai</span>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="wrap">Halaman contoh untuk benchmark desain. Layanan, status, dan insiden simulasi, tanpa metrik server nyata.</div></footer>
+<script>
+const baris=[...document.querySelectorAll("#badan-tabel tr")];
+const kosong=document.getElementById("kosong");
+document.querySelectorAll("[data-saring]").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll("[data-saring]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    let tampil=0;
+    baris.forEach(r=>{
+      const cocok=b.dataset.saring==="semua"||r.dataset.status===b.dataset.saring;
+      r.style.display=cocok?"":"none";
+      if(cocok)tampil++;
+    });
+    kosong.style.display=tampil?"none":"block";
+  });
+});
+</script>
+</body>
+</html>

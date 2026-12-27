@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hitam Bara menyangrai biji kopinya sendiri di Batam. Pesan biji mengikuti jadwal sangrai.">
+<title>Hitam Bara, sangrai sendiri di Batam</title>
+<style>
+:root{--arang:#1d120b;--arang2:#2a1a10;--krem:#f3e7d3;--krem2:#e8d8bd;--bara:#e0703a;--redup:#d8c3a5;--tinta:#241408}
+html,body{overflow-x:clip}
+*{box-sizing:border-box}
+body{margin:0;background:var(--arang);color:var(--krem);font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;line-height:1.6}
+::selection{background:var(--bara);color:var(--tinta)}
+:focus-visible{outline:3px solid var(--bara);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.logo i{font-style:normal;color:var(--bara)}
+nav a{color:var(--krem);font-weight:600}
+.hero{padding:48px 0 80px;position:relative}
+h1{font-size:clamp(46px,8vw,104px);line-height:.96;letter-spacing:-.035em;margin:0 0 26px;max-width:9em;text-wrap:balance}
+h1 .bara{color:var(--bara)}
+.lead{font-size:20px;color:var(--redup);max-width:34em;margin:0 0 36px}
+form.pesan{display:flex;gap:12px;flex-wrap:wrap;align-items:end;background:var(--arang2);border:1px solid #4a2f1c;border-radius:18px;padding:24px;max-width:760px;box-shadow:0 24px 48px rgba(0,0,0,.4)}
+label{font-weight:600;font-size:15px}
+input,select{font:inherit;padding:15px 16px;border:2px solid #6b4a30;border-radius:12px;background:var(--arang);color:var(--krem)}
+input::placeholder{color:#b89a78}
+.btn{background:var(--bara);color:var(--tinta);padding:16px 28px;border-radius:12px;border:0;font:inherit;font-weight:800;cursor:pointer;transition:transform 180ms cubic-bezier(.16,1,.3,1)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.biji-besar{position:absolute;right:-30px;top:10px;width:min(340px,42vw);opacity:.9;pointer-events:none}
+section{padding:72px 0}
+h2{font-size:clamp(30px,4.5vw,52px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;max-width:16em;text-wrap:balance}
+p.lebar{color:var(--redup);font-size:18px;max-width:40em;margin:0}
+.papan{background:var(--krem);color:var(--tinta);border-radius:8px;padding:34px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(.6deg)}
+.papan h3{margin:0 0 4px;font-size:20px}
+.papan .sub{color:#6a5138;margin:0 0 10px;font-size:15px}
+.baris{display:flex;justify-content:space-between;gap:18px;padding:16px 0;border-top:1px dashed #c4a87e;flex-wrap:wrap}
+.baris b{font-size:19px}
+.baris span{color:#5c4630}
+.tiga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:44px}
+.tiga h3{margin:0 0 10px;font-size:20px}
+.tiga p{margin:0;color:var(--redup)}
+.tiga .nomor{font-size:15px;font-weight:800;color:var(--bara)}
+footer{padding:30px 0 48px;color:var(--redup);font-size:14px;border-top:1px solid var(--arang2)}
+@media(max-width:820px){.tiga{grid-template-columns:minmax(0,1fr);gap:28px}.biji-besar{display:none}.papan{transform:none;padding:26px 22px}form.pesan{padding:20px}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style></head>
+<body><div class="wrap">
+<nav><span class="logo">Hitam Bara<i>.</i></span><a href="#jadwal">Jadwal sangrai</a></nav>
+<main>
+<section class="hero">
+<svg class="biji-besar" viewBox="0 0 100 140" aria-hidden="true"><ellipse cx="50" cy="70" rx="44" ry="64" fill="#3a2113"/><path d="M50 10 C 28 48, 72 92, 50 130" fill="none" stroke="#e0703a" stroke-width="5"/></svg>
+<h1>Kopi yang disangrai <span class="bara">di sini,</span> di Batam.</h1>
+<p class="lead">Hitam Bara menyangrai bijinya sendiri di kedai. Kamu memesan mengikuti jadwal sangrai, bijinya berangkat sesudah turun dari mesin.</p>
+<form class="pesan" action="mailto:halo@hitambara.example" method="post" enctype="text/plain">
+<label>Nama<br><input type="text" name="nama" required autocomplete="name" placeholder="Namamu"></label>
+<label>Pilihan biji<br><select name="biji">
+<option>Biji untuk seduh manual</option>
+<option>Biji untuk espresso</option>
+<option>Biji pilihan minggu ini</option>
+</select></label>
+<button class="btn" type="submit">Pesan biji</button>
+</form>
+</section>
+<section id="jadwal">
+<h2>Jadwal sangrainya tertulis, bukan kira-kira</h2>
+<p class="lebar">Setiap biji punya hari sangrainya. Pesan sebelum penutupan, dan bijimu disangrai pada jadwal itu, bukan diambil dari stok lama.</p>
+<div class="papan" style="margin-top:40px" aria-label="Contoh papan jadwal sangrai">
+<h3>Papan jadwal sangrai</h3>
+<p class="sub">Contoh jadwal mingguan kedai</p>
+<div class="baris"><b>Selasa</b><span>Biji untuk seduh manual, pesanan ditutup Senin malam</span></div>
+<div class="baris"><b>Kamis</b><span>Biji untuk espresso, pesanan ditutup Rabu malam</span></div>
+<div class="baris"><b>Sabtu</b><span>Biji pilihan minggu ini, pesanan ditutup Jumat malam</span></div>
+</div>
+</section>
+<section>
+<h2>Dari mesin sangrai ke cangkirmu, jalannya pendek</h2>
+<div class="tiga">
+<div><span class="nomor">Langkah satu</span><h3>Kamu memesan</h3><p>Pilih biji dan hari sangrainya. Tulis nama, kami balas untuk memastikan.</p></div>
+<div><span class="nomor">Langkah dua</span><h3>Kami menyangrai</h3><p>Biji disangrai di kedai pada hari jadwalnya, lalu dikemas dengan tanggal sangrai.</p></div>
+<div><span class="nomor">Langkah tiga</span><h3>Kamu menyeduh</h3><p>Beri jeda beberapa hari, lalu seduh. Rasanya masih dekat dengan hari sangrainya.</p></div>
+</div>
+</section>
+<section>
+<h2>Mampir saja, aromanya tidak bisa dikirim lewat halaman</h2>
+<p class="lebar">Kedai kami di Batam dan mesin sangrainya bekerja di tempat yang sama dengan meja seduhnya. Datang pada hari sangrai, cium sendiri bedanya biji yang baru turun.</p>
+</section>
+</main>
+<footer><p>Hitam Bara adalah nama contoh untuk benchmark SatuSopir. Jadwal sangrai di halaman ini contoh.</p></footer>
+</div></body></html>

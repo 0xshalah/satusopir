@@ -1,0 +1,70 @@
+/* Hallmark · genre: modern-minimal · theme: wayfind (platform) · scope: app screen · SatuSopir sopir hallmark, pemeriksa taste dan impeccable · token di tokens.css */
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);
+  font-size:1rem;line-height:1.55;font-variant-numeric:tabular-nums}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px}
+::selection{background:var(--color-accent);color:var(--color-accent-ink)}
+html{scrollbar-color:var(--color-accent) var(--color-paper)}
+.tombol:active,.saring button:active{transform:translateY(1px)}
+h1,h2{text-wrap:balance}
+.wrap{max-width:var(--measure);margin-inline:auto;padding-inline:clamp(1rem,3.5vw,2.5rem)}
+header{border-bottom:var(--rule-bar) solid var(--color-ink);background:var(--color-paper-3)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.85rem;flex-wrap:wrap}
+.merek{font-weight:800;letter-spacing:-.03em;font-size:1.1rem}
+.merek span{color:var(--color-accent)}
+.simulasi{color:var(--color-muted);margin:0;font-size:.92rem}
+main{padding-block:1.6rem 3rem}
+.kepala{display:flex;justify-content:space-between;align-items:end;gap:1.4rem;flex-wrap:wrap;margin-bottom:1.4rem}
+h1{font-weight:800;letter-spacing:-.03em;line-height:1.02;font-size:clamp(1.9rem,4.5vw,3rem);
+  margin:0;max-width:18ch;overflow-wrap:break-word;min-width:0}
+.ringkasan{color:var(--color-ink-2);margin:.6rem 0 0;max-width:60ch}
+.tombol{display:inline-block;background:var(--color-accent);color:var(--color-accent-ink);font-weight:800;
+  text-decoration:none;padding:.75rem 1.25rem;border:var(--rule-bar) solid var(--color-ink);
+  transition:transform .15s ease,background-color .15s ease}
+.tombol:hover{transform:translateY(-2px)}
+.plat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-bottom:1.4rem}
+.plat-satu{border:var(--rule-bar) solid var(--color-ink);background:var(--color-paper-3);padding:1rem 1.1rem}
+.plat-satu.gelap{background:var(--color-ink);color:var(--color-paper-3)}
+.plat-satu .angka{font-weight:800;font-size:2.4rem;line-height:1;letter-spacing:-.03em}
+.plat-satu.gelap .angka{color:var(--color-accent-2)}
+.plat-satu p{margin:.45rem 0 0;color:var(--color-muted);font-size:.93rem}
+.plat-satu.gelap p{color:var(--color-paper-2)}
+.papan{background:var(--color-ink);color:var(--color-paper-3);border:var(--rule-bar) solid var(--color-ink);margin-bottom:1.4rem}
+.papan-kepala{display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:1rem 1.2rem;border-bottom:var(--rule-bar) solid var(--color-paper-3);flex-wrap:wrap}
+h2{font-weight:800;letter-spacing:-.03em;font-size:1.45rem;margin:0}
+.saring{display:flex;gap:.45rem;flex-wrap:wrap}
+.saring button{background:transparent;color:var(--color-paper-3);border:var(--rule-bar) solid var(--color-paper-3);
+  padding:.34rem .8rem;font-weight:500;transition:background-color .15s ease,color .15s ease}
+.saring button[aria-pressed="true"]{background:var(--color-accent-2);color:var(--color-ink);border-color:var(--color-accent-2);font-weight:800}
+.gulir{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:36rem}
+th,td{text-align:left;padding:.8rem 1.2rem;border-bottom:var(--rule-hair) solid var(--color-ink-rule);vertical-align:top}
+th{color:var(--color-paper-2);font-weight:500;font-size:.92rem}
+tbody tr:last-child td{border-bottom:0}
+.layanan{font-weight:800}
+.catatan{color:var(--color-paper-2)}
+.status{display:inline-block;padding:.16rem .6rem;font-weight:800;font-size:.88rem;white-space:nowrap;border:var(--rule-bar) solid currentColor}
+.ok{background:var(--color-ok-soft);color:var(--color-ok)}
+.bad{background:var(--color-accent-2);color:var(--color-ink)}
+.warn{background:var(--color-warn-soft);color:var(--color-warn)}
+.kosong{padding:1.3rem 1.2rem;color:var(--color-paper-2);display:none;margin:0}
+.insiden-panel{border:var(--rule-bar) solid var(--color-ink);background:var(--color-paper-3)}
+.insiden-panel .papan-kepala{border-bottom:var(--rule-bar) solid var(--color-ink)}
+.insiden{list-style:none;margin:0;padding:0}
+.insiden li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:start;
+  padding:1rem 1.2rem;border-bottom:var(--rule-hair) solid var(--color-rule)}
+.insiden li:last-child{border-bottom:0}
+.insiden h3{margin:0 0 .25rem;font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+.insiden p{margin:0;color:var(--color-muted);max-width:62ch}
+footer{border-top:var(--rule-bar) solid var(--color-ink);padding-block:1.2rem 2rem;color:var(--color-muted);font-size:.92rem}
+@media (max-width:52rem){
+  .plat{grid-template-columns:minmax(0,1fr)}
+  .insiden li{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.saring button:disabled{opacity:.55;cursor:not-allowed}

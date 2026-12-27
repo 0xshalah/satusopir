@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tabungan Warga contoh dari Bank Daerah Contoh. Manfaat, syarat, dan langkah buka rekening.">
+<title>Tabungan Warga, Bank Daerah Contoh</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="wrap">
+<nav><span class="wordmark">Bank Daerah Contoh</span>
+<span class="links"><a href="#manfaat">Manfaat</a><a href="#syarat">Syarat</a><a href="#langkah">Langkah</a><a class="btn" href="#buka">Buka rekening</a></span></nav>
+<main>
+<header class="hero">
+<div>
+<h1>Tabungan Warga, jelas sejak halaman pertama.</h1>
+<p class="lead">Isi lama dipertahankan, manfaat, syarat, dan langkahnya kini mudah dipindai.</p>
+<a class="btn" href="#buka">Buka rekening</a>
+</div>
+<div class="ringkasan" data-signature aria-label="Ringkasan produk contoh">
+<h2>Ringkasan produk</h2>
+<dl>
+<div><dt>Nama produk</dt><dd>Tabungan Warga (contoh)</dd></div>
+<div><dt>Untuk siapa</dt><dd>Perorangan</dd></div>
+<div><dt>Setoran awal</dt><dd>Sesuai ketentuan bank</dd></div>
+<div><dt>Bunga dan biaya</dt><dd>Lihat ketentuan resmi bank</dd></div>
+<div><dt>Cara membuka</dt><dd>Kantor bank atau kanal resmi</dd></div>
+</dl>
+</div>
+</header>
+<section id="manfaat">
+<h2>Manfaatnya</h2>
+<div class="kolom">
+<div><h3>Uang simpanan terpisah</h3><p>Tidak tercampur uang belanja harian, jadi rencana tabungan lebih mudah dijaga.</p></div>
+<div><h3>Transaksi tercatat</h3><p>Setoran dan penarikan punya catatan yang bisa ditelusuri kapan pun dibutuhkan.</p></div>
+<div><h3>Ketentuan di depan</h3><p>Bunga, biaya, dan setoran awal dijelaskan dari ketentuan resmi sebelum rekening dibuka.</p></div>
+</div>
+</section>
+<section>
+<div class="duakolom">
+<div id="syarat">
+<h2>Syaratnya</h2>
+<ul class="syarat">
+<li>Kartu identitas yang masih berlaku.</li>
+<li>Data diri sesuai kartu identitas.</li>
+<li>Nomor ponsel dan email aktif, bila diminta bank.</li>
+<li>Setoran awal sesuai ketentuan resmi bank.</li>
+</ul>
+<p class="catatan">Dokumen tambahan dapat diminta sesuai kebijakan bank dan ketentuan yang berlaku.</p>
+</div>
+<div id="langkah">
+<h2>Langkahnya</h2>
+<ol class="langkah">
+<li><strong>Siapkan dokumen</strong><span>Kartu identitas dan data diri.</span></li>
+<li><strong>Isi formulir</strong><span>Di kantor bank atau kanal resmi bank.</span></li>
+<li><strong>Verifikasi</strong><span>Petugas memeriksa identitas dan kelengkapan data.</span></li>
+<li><strong>Setoran awal</strong><span>Jumlah mengikuti ketentuan yang sudah dijelaskan.</span></li>
+<li><strong>Rekening aktif</strong><span>Kamu menerima bukti pembukaan dan penjelasan pemakaian.</span></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="buka">
+<h2>Mulai buka rekening</h2>
+<p class="catatan">Formulir contoh. Data tidak dikirim ke mana pun, nama bank dan produk contoh.</p>
+<form id="form-buka">
+<label>Nama sesuai kartu identitas<input name="nama" autocomplete="name" required></label>
+<label>Nomor ponsel<input name="ponsel" type="tel" autocomplete="tel" required></label>
+<label>Kota domisili<input name="kota" autocomplete="address-level2" required></label>
+<label class="setuju"><input type="checkbox" required><span>Saya bersedia dihubungi petugas untuk melanjutkan pembukaan rekening.</span></label>
+<button class="btn" type="submit">Kirim permintaan</button>
+<p id="status" role="status"></p>
+</form>
+</section>
+</main>
+<footer><p>Bank Daerah Contoh dan Tabungan Warga adalah nama contoh untuk benchmark SatuSopir. Ketentuan resmi mengikuti bank yang sebenarnya.</p></footer>
+</div>
+<script>
+document.getElementById("form-buka").addEventListener("submit",function(e){e.preventDefault();
+document.getElementById("status").textContent="Contoh alur selesai. Pada bank nyata, petugas akan menghubungimu untuk verifikasi.";});
+</script>
+</body></html>

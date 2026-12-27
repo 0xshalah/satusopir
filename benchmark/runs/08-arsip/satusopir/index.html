@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Arsip dokumen hukum untuk kantor kecil dengan pencarian."><title>BerkasRapi, arsip dokumen hukum</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css"></head>
+<body><header class="wrap"><nav><a class="wordmark" href="#">BerkasRapi</a>
+<div class="navlinks"><a href="#demo">Demo</a><a href="#cara">Cara kerja</a><a class="btn" href="#demo">Coba demo</a></div></nav></header>
+<main>
+<section class="wrap hero" id="hero"><div class="grid">
+<div><h1>Arsip hukum kantor, mudah dicari.</h1>
+<p class="lead">Simpan dokumen hukum kantor kecil dalam satu daftar, temukan lagi lewat pencarian.</p>
+<p><a class="btn" href="#demo">Coba demo contoh</a> <a class="btn ghost" href="#cara">Lihat cara kerja</a></p>
+<p class="muted">Daftar dokumen di halaman ini contoh atau simulasi.</p></div>
+<div class="panel" id="demo">
+<label for="cari"><strong>Cari dokumen contoh</strong></label>
+<div class="search" style="margin-top:10px"><input id="cari" type="search" placeholder="Coba ketik kontrak atau akta" autocomplete="off"></div>
+<div class="chips"><button type="button" class="chip" data-filter="kontrak">Kontrak</button>
+<button type="button" class="chip" data-filter="akta">Akta</button>
+<button type="button" class="chip" data-filter="">Semua</button></div>
+<p class="muted" id="hasil" aria-live="polite">6 dokumen contoh ditampilkan</p>
+<ul class="docs"><li class="doc" data-text="perjanjian sewa kantor kontrak"><span class="doc-ic" aria-hidden="true"></span><span><strong>Perjanjian sewa kantor</strong><small>Kontrak · Contoh dokumen</small></span><span class="tag">Tersimpan</span></li><li class="doc" data-text="akta pendirian perusahaan akta"><span class="doc-ic" aria-hidden="true"></span><span><strong>Akta pendirian perusahaan</strong><small>Akta · Contoh dokumen</small></span><span class="tag">Tersimpan</span></li><li class="doc" data-text="surat kuasa contoh surat kuasa"><span class="doc-ic" aria-hidden="true"></span><span><strong>Surat kuasa contoh</strong><small>Surat kuasa · Contoh dokumen</small></span><span class="tag">Tersimpan</span></li><li class="doc" data-text="perjanjian kerja sama contoh kontrak"><span class="doc-ic" aria-hidden="true"></span><span><strong>Perjanjian kerja sama contoh</strong><small>Kontrak · Contoh dokumen</small></span><span class="tag">Tersimpan</span></li><li class="doc" data-text="berita acara serah terima berita acara"><span class="doc-ic" aria-hidden="true"></span><span><strong>Berita acara serah terima</strong><small>Berita acara · Contoh dokumen</small></span><span class="tag">Tersimpan</span></li><li class="doc" data-text="izin usaha contoh perizinan"><span class="doc-ic" aria-hidden="true"></span><span><strong>Izin usaha contoh</strong><small>Perizinan · Contoh dokumen</small></span><span class="tag">Tersimpan</span></li></ul><p class="empty" hidden>Tidak ada dokumen contoh yang cocok. Coba kata lain.</p></div>
+</div></section>
+<div id="cara"><section class="wrap" id="cara-lama"><h2>Dulu berkas tersebar di laci dan folder</h2>
+<p class="lead">Kontrak di satu tempat, akta di tempat lain. Sekarang semuanya satu daftar yang bisa dicari.</p></section>
+<section class="wrap"><div class="cols">
+<div><h2>Sekarang berkas terkumpul di satu daftar</h2><p>Nama dan jenis dokumen terlihat tanpa membuka berkas satu per satu.</p></div>
+<div><h2>Cari dari kata ingatan</h2><p>Ketik kontrak atau akta, hasil contoh langsung tersaring.</p></div>
+<div><h2>Untuk kantor kecil</h2><p>Arsip hukum yang ringkas untuk tim yang mengerjakan banyak hal.</p></div></div></section></div>
+<section class="wrap"><div class="cta"><h2>Coba demo, cari dokumen pertamamu.</h2>
+<p class="lead">Lihat bagaimana pencarian menyaring daftar arsip contoh.</p>
+<p><a class="btn" href="#demo">Coba demo</a></p></div></section>
+</main>
+<footer><div class="wrap">BerkasRapi. Halaman contoh benchmark. Nama dokumen adalah simulasi, bukan berkas klien nyata.</div></footer><script>
+const q=document.getElementById("cari");
+if(q){q.addEventListener("input",()=>{let shown=0;const v=q.value.trim().toLowerCase();
+document.querySelectorAll(".doc").forEach(d=>{const ok=!v||d.dataset.text.includes(v);d.hidden=!ok;if(ok)shown++});
+const e=document.querySelector(".empty");if(e)e.hidden=shown>0;
+const c=document.getElementById("hasil");if(c)c.textContent=shown+" dokumen contoh ditampilkan";});}
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{
+if(q){q.value=b.dataset.filter;q.dispatchEvent(new Event("input"));}q&&q.focus();}));
+</script></body></html>

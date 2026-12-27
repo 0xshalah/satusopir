@@ -1,0 +1,22 @@
+/* Hallmark · genre: editorial · theme: taste-imprint (sopir taste, SatuSopir) · signature: tanda pena kursor · material: tiga studi kasus contoh */
+/* critique: token satu tempat, sopir taste mengundi arah, hallmark dan impeccable memeriksa */
+:root{
+  --paper:#fbfaf7;
+  --paper-2:#f1eee6;
+  --ink:#1d1b16;
+  --ink-2:#44403a;
+  --muted:#625d53;
+  --line:#ddd6c8;
+  --accent:#9a3b1e;
+  --accent-ink:#fff8f2;
+  --accent-soft:#f3e2d8;
+  --teal:#175e54;
+  --teal-soft:#e0ebe6;
+  --plum:#54477a;
+  --plum-soft:#e9e5f1;
+  --focus:#9a3b1e;
+  --font-display:"Instrument Sans","Avenir Next",ui-sans-serif,system-ui,sans-serif;
+  --font-body:"Instrument Sans","Avenir Next",ui-sans-serif,system-ui,sans-serif;
+  --radius:1.1rem;
+  --measure:74rem;
+}

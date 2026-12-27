@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Senja di Lapangan, festival musik kampus contoh. Lineup, jadwal panggung, dan beli tiket.">
+<title>Senja di Lapangan, festival musik kampus</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="wrap">
+<nav><span class="wordmark">Senja di Lapangan</span>
+<span class="links"><a href="#lineup">Lineup</a><a href="#jadwal">Jadwal</a><a class="btn" href="#beli">Beli tiket</a></span></nav>
+<main>
+<header class="hero">
+<div>
+<h1>Band kampus,<br>satu sore penuh.</h1>
+<p class="lead">Festival musik kampus contoh, dari pembuka sore sampai penutup malam.</p>
+<a class="btn" href="#beli">Beli tiket</a>
+</div>
+<div class="tiket" id="lineup" data-signature aria-label="Lineup contoh pada tiket">
+<h2>Lineup</h2>
+<p class="kecil">Semua nama penampil contoh, bukan band nyata.</p>
+<ul>
+<li><span>Sore di Kantin</span><span>Pembuka sore</span></li>
+<li><span>Teras Belakang</span><span>Menjelang senja</span></li>
+<li><span>Kala Pulang</span><span>Sesudah senja</span></li>
+<li><span>Ruang Gema</span><span>Penutup malam</span></li>
+</ul>
+</div>
+</header>
+<section id="jadwal">
+<h2>Jadwal panggung</h2>
+<p class="catatan">Urutan tampil contoh. Tanggal, jam resmi, dan harga tiket diumumkan panitia, jadi halaman ini tidak mengarang angka.</p>
+<div class="jadwal">
+<div><h3>Panggung utama</h3><ul>
+<li><span>Sore di Kantin</span><span>Pembuka</span></li>
+<li><span>Teras Belakang</span><span>Menjelang senja</span></li>
+<li><span>Kala Pulang</span><span>Sesudah senja</span></li>
+<li><span>Ruang Gema</span><span>Penutup</span></li>
+</ul></div>
+<div><h3>Panggung akustik</h3><ul>
+<li><span>Dua Kursi Plastik</span><span>Sore</span></li>
+<li><span>Catatan Kuliah</span><span>Menjelang senja</span></li>
+<li><span>Lampu Koridor</span><span>Malam</span></li>
+<li><span>Semua penampil</span><span>Penutup bersama</span></li>
+</ul></div>
+</div>
+</section>
+<section id="beli">
+<h2>Beli tiket</h2>
+<p class="catatan">Formulir contoh. Harga belum diumumkan dan data tidak dikirim ke mana pun.</p>
+<form id="form-tiket">
+<label>Nama lengkap<input name="nama" autocomplete="name" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label>Pilihan tiket<select name="pilihan"><option>Tiket reguler, harga menyusul</option><option>Tiket mahasiswa, harga menyusul</option></select></label>
+<button class="btn" type="submit">Lanjut beli tiket</button>
+<p id="status" role="status"></p>
+</form>
+</section>
+</main>
+<footer><p>Senja di Lapangan, halaman contoh untuk benchmark SatuSopir. Penampil dan jadwal contoh.</p></footer>
+</div>
+<script>
+document.getElementById("form-tiket").addEventListener("submit",function(e){e.preventDefault();
+document.getElementById("status").textContent="Contoh alur selesai. Pada acara nyata, langkah berikutnya adalah pembayaran resmi panitia.";});
+</script>
+</body></html>

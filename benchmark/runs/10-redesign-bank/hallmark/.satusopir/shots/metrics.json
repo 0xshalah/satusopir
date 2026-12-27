@@ -1,0 +1,41 @@
+{
+  "target": "benchmark/runs/10-redesign-bank/hallmark/index.html",
+  "chrome": "/home/hatch/workspace/cinetic/browsers/chrome-headless-shell-linux64/chrome-headless-shell",
+  "lebar": [
+    {
+      "lebar": 320,
+      "screenshot": "benchmark/runs/10-redesign-bank/hallmark/.satusopir/shots/320.png",
+      "overflow": false,
+      "scrollWidth": 320,
+      "errorConsole": []
+    },
+    {
+      "lebar": 390,
+      "screenshot": "benchmark/runs/10-redesign-bank/hallmark/.satusopir/shots/390.png",
+      "overflow": false,
+      "scrollWidth": 390,
+      "errorConsole": []
+    },
+    {
+      "lebar": 768,
+      "screenshot": "benchmark/runs/10-redesign-bank/hallmark/.satusopir/shots/768.png",
+      "overflow": false,
+      "scrollWidth": 768,
+      "errorConsole": []
+    },
+    {
+      "lebar": 1440,
+      "screenshot": "benchmark/runs/10-redesign-bank/hallmark/.satusopir/shots/1440.png",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "errorConsole": []
+    },
+    {
+      "lebar": 1920,
+      "screenshot": "benchmark/runs/10-redesign-bank/hallmark/.satusopir/shots/1920.png",
+      "overflow": false,
+      "scrollWidth": 1920,
+      "errorConsole": []
+    }
+  ]
+}

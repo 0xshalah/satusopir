@@ -1,0 +1,26 @@
+/* SatuSopir tokens, sopir hallmark tema wayfind (platform). Satu satunya tempat literal warna dan font. */
+:root{
+  --color-paper:oklch(95.5% .006 250);
+  --color-paper-2:oklch(91% .009 250);
+  --color-paper-3:oklch(99.5% .005 250);
+  --color-ink:oklch(16% .014 262);
+  --color-ink-2:oklch(29% .014 262);
+  --color-muted:oklch(44% .016 260);
+  --color-rule:oklch(78% .011 250);
+  --color-ink-rule:oklch(34% .014 262);
+  --color-accent:oklch(48% .22 264);
+  --color-accent-2:oklch(81% .16 82);
+  --color-accent-ink:oklch(99.5% .003 250);
+  --color-focus:oklch(48% .22 264);
+  --color-ok:oklch(42% .13 150);
+  --color-ok-soft:oklch(92% .04 150);
+  --color-bad:oklch(46% .19 25);
+  --color-bad-soft:oklch(93% .045 25);
+  --color-warn:oklch(45% .12 75);
+  --color-warn-soft:oklch(93% .06 82);
+  --font-display:"Chivo Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-body:var(--font-display);
+  --rule-hair:1px;
+  --rule-bar:2px;
+  --measure:78rem;
+}

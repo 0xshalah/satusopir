@@ -1,13 +1,13 @@
 {
   "brief": "03-portofolio",
   "peserta": "taste",
-  "verdict": null,
+  "verdict": "fix",
   "skor": {
-    "hook": null,
-    "hierarki": null,
-    "signature": null,
-    "copy": null,
-    "craft": null,
-    "responsif": null
+    "hook": 7,
+    "hierarki": 8,
+    "signature": 5,
+    "copy": 9,
+    "craft": 8,
+    "responsif": 8
   }
 }

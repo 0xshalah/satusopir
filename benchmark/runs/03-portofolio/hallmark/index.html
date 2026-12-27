@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rani Prameswari, desainer produk (contoh)</title>
+<meta name="description" content="Portofolio contoh desainer produk dengan tiga studi kasus.">
+<style>
+/* Hallmark · genre: editorial · theme: broadside (bill), dealt 1/3 · shape: poster bill, index of lots · signature: nama diset sebesar lebar kolom seperti bill cetak · material: tiga studi kasus contoh, tanpa angka, tanpa logo, tanpa testimoni */
+/* critique: hierarki dari ukuran huruf dan garis tinta, bukan kartu; satu vermilion untuk aksi dan tanda studi kasus terpilih */
+:root{
+  --color-paper:oklch(92% .028 88);--color-paper-2:oklch(88.5% .032 88);--color-ink:oklch(18% .01 50);
+  --color-ink-2:oklch(30% .012 50);--color-muted:oklch(40% .02 62);--color-rule:oklch(72% .028 82);
+  --color-accent:oklch(50% .19 33);--color-accent-ink:oklch(96% .018 88);--color-focus:oklch(50% .19 33);
+  --font-display:"Six Caps","Arial Narrow",Impact,sans-serif;--font-display-2:Bevan,Georgia,serif;
+  --font-body:"Archivo Narrow","Arial Narrow",ui-sans-serif,sans-serif;
+  --rule-hair:1px;--rule-bar:5px;--measure:72rem;--pad:clamp(1rem,4vw,3rem);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:1.0625rem;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}
+html{scrollbar-color:var(--color-accent) var(--color-paper)}
+::selection{background:var(--color-accent);color:var(--color-accent-ink)}
+.tombol:active,.tautan:active,nav a:active{transform:translateY(1px)}
+h1,h2{text-wrap:balance}
+.wrap{max-width:var(--measure);margin-inline:auto;padding-inline:var(--pad)}
+header{border-bottom:var(--rule-bar) solid var(--color-ink)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.9rem;flex-wrap:wrap}
+.wordmark{font-family:var(--font-display-2);text-transform:uppercase;letter-spacing:0}
+nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:.95rem}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{padding-block:clamp(2rem,6vw,4.5rem) clamp(1.5rem,4vw,3rem)}
+.keterangan{color:var(--color-muted);font-size:.95rem;margin:0 0 1rem}
+h1{font-family:var(--font-display);font-weight:400;text-transform:uppercase;line-height:1;letter-spacing:.02em;
+  font-size:clamp(4.2rem,15.5vw,12.5rem);margin:0;overflow-wrap:break-word;min-width:0}
+h1 .baris{display:block}
+.lede{font-family:var(--font-display-2);font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.35;max-width:34ch;margin:1.6rem 0 0}
+.aksi{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.8rem;align-items:center}
+.tombol{background:var(--color-accent);color:var(--color-accent-ink);text-decoration:none;font-weight:600;
+  padding:.85rem 1.5rem;border:2px solid var(--color-ink);transition:background-color .15s ease,transform .15s ease}
+.tombol:hover{transform:translateY(-2px)}
+.tautan{font-weight:600;text-underline-offset:4px}
+.indeks{border-top:var(--rule-bar) solid var(--color-ink);padding-block:2rem 3rem}
+h2{font-family:var(--font-display-2);text-transform:uppercase;font-weight:400;font-size:clamp(1.4rem,3vw,2rem);margin:0 0 .4rem;line-height:1.1}
+.catatan{color:var(--color-muted);margin:0 0 1.6rem;max-width:60ch}
+.lot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1rem,4vw,3rem);
+  padding-block:1.8rem;border-top:var(--rule-hair) solid var(--color-rule);align-items:start}
+.lot:first-of-type{border-top:var(--rule-bar) solid var(--color-ink)}
+.lot h3{font-family:var(--font-display-2);font-weight:400;text-transform:uppercase;font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.05;margin:.2rem 0 .7rem}
+.jenis{color:var(--color-accent);font-weight:600;font-size:.95rem;margin:0}
+.lot p{color:var(--color-ink-2);max-width:52ch;margin:0 0 .8rem}
+.lot ul{margin:0;padding-left:1.1rem;color:var(--color-ink-2)}
+.plat{border:3px solid var(--color-ink);outline:1px solid var(--color-ink);outline-offset:3px;background:var(--color-paper-2);padding:1rem}
+.plat svg{display:block;width:100%;height:auto}
+.plat figcaption{color:var(--color-muted);font-size:.9rem;margin-top:.7rem}
+figure{margin:0}
+.cara{background:var(--color-ink);color:var(--color-paper);padding-block:2.6rem}
+.cara .catatan{color:var(--color-paper-2)}
+.langkah{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,4vw,2.5rem)}
+.langkah h3{font-family:var(--font-display-2);font-weight:400;text-transform:uppercase;margin:0 0 .5rem;font-size:1.15rem}
+.langkah p{margin:0;color:var(--color-paper-2)}
+.kontak{padding-block:3rem 3.5rem;border-top:var(--rule-bar) solid var(--color-ink)}
+.kontak .besar{font-family:var(--font-display);text-transform:uppercase;line-height:.9;font-size:clamp(3rem,9vw,6.5rem);margin:0 0 1rem}
+footer{border-top:var(--rule-hair) solid var(--color-rule);padding-block:1.2rem 2rem;color:var(--color-muted);font-size:.92rem}
+@media (max-width:44rem){
+  .lot{grid-template-columns:minmax(0,1fr)}
+  .langkah{grid-template-columns:minmax(0,1fr)}
+  h1{font-size:clamp(3rem,15.5vw,4.5rem)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <span class="wordmark">Rani Prameswari</span>
+  <nav aria-label="Utama">
+    <a href="#studi-kasus">Studi kasus</a><a href="#cara-kerja">Cara kerja</a><a href="#kontak">Hubungi</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero wrap">
+  <p class="keterangan">Portofolio contoh. Nama dan proyek di halaman ini contoh, bukan klien nyata.</p>
+  <h1><span class="baris">Desainer</span><span class="baris">produk.</span></h1>
+  <p class="lede">Saya merancang alur rumit menjadi layar tenang yang mudah dipelajari.</p>
+  <div class="aksi">
+    <a class="tombol" href="#kontak">Hubungi untuk proyek</a>
+    <a class="tautan" href="#studi-kasus">Lihat tiga studi kasus</a>
+  </div>
+</section>
+
+<section class="indeks wrap" id="studi-kasus">
+  <h2>Tiga studi kasus</h2>
+  <p class="catatan">Semua studi kasus berikut contoh untuk menunjukkan cara berpikir, bukan pekerjaan untuk klien tertentu.</p>
+
+  <article class="lot">
+    <div>
+      <p class="jenis">Studi kasus contoh, aplikasi kasir</p>
+      <h3>Kasir warung yang tetap jalan saat sinyal hilang</h3>
+      <p>Masalahnya sederhana: antrean berhenti setiap koneksi putus. Rancangannya memisahkan pencatatan transaksi dari pengiriman data, jadi kasir terus melayani dan sinkronisasi menyusul diam diam.</p>
+      <ul>
+        <li>Tombol barang besar, terbaca dari jarak lengan</li>
+        <li>Keadaan tersimpan dan terkirim dibedakan dengan kata, bukan hanya warna</li>
+        <li>Struk tetap bisa dicetak sebelum data terkirim</li>
+      </ul>
+    </div>
+    <figure class="plat">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Sketsa contoh layar kasir">
+        <rect x="8" y="8" width="190" height="34" fill="none" stroke="currentColor" stroke-width="3"/>
+        <rect x="8" y="56" width="58" height="58" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="74" y="56" width="58" height="58" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="140" y="56" width="58" height="58" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="8" y="126" width="58" height="58" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="74" y="126" width="58" height="58" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="212" y="8" width="100" height="120" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="212" y="140" width="100" height="44" style="fill:var(--color-accent)"/>
+      </svg>
+      <figcaption>Sketsa contoh susunan layar kasir, bukan tangkapan layar produk.</figcaption>
+    </figure>
+  </article>
+
+  <article class="lot">
+    <div>
+      <p class="jenis">Studi kasus contoh, layanan kesehatan</p>
+      <h3>Janji temu klinik tanpa formulir panjang</h3>
+      <p>Pasien sering berhenti di tengah formulir. Alurnya dipecah menjadi satu pertanyaan per layar, dengan pilihan jam yang selalu terlihat dan jalan kembali yang tidak menghapus jawaban.</p>
+      <ul>
+        <li>Satu keputusan per layar, bahasa sehari hari</li>
+        <li>Ringkasan dibacakan ulang sebelum janji dikirim</li>
+        <li>Pembatalan sama mudahnya dengan pemesanan</li>
+      </ul>
+    </div>
+    <figure class="plat">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Sketsa contoh alur janji temu">
+        <circle cx="50" cy="100" r="34" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="160" cy="100" r="34" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="270" cy="100" r="34" style="fill:var(--color-accent)"/>
+        <path d="M84 100h42M194 100h42" stroke="currentColor" stroke-width="3"/>
+        <path d="M38 100l9 9 16-18" fill="none" stroke="currentColor" stroke-width="3"/>
+      </svg>
+      <figcaption>Sketsa contoh tiga langkah janji temu.</figcaption>
+    </figure>
+  </article>
+
+  <article class="lot">
+    <div>
+      <p class="jenis">Studi kasus contoh, operasional gudang</p>
+      <h3>Dasbor gudang yang menonjolkan pengecualian</h3>
+      <p>Petugas tidak butuh semua angka, mereka butuh tahu apa yang menyimpang. Layar utamanya daftar pengecualian yang perlu tindakan, sisanya baru muncul saat diminta.</p>
+      <ul>
+        <li>Pengecualian diurutkan menurut urgensinya bagi petugas</li>
+        <li>Setiap baris menyebut tindakan berikutnya</li>
+        <li>Detail dibuka di tempat, tanpa pindah halaman</li>
+      </ul>
+    </div>
+    <figure class="plat">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Sketsa contoh daftar pengecualian gudang">
+        <rect x="8" y="14" width="304" height="44" style="fill:var(--color-accent)"/>
+        <path d="M8 82h304M8 118h304M8 154h304M8 190h304" stroke="currentColor" stroke-width="2"/>
+        <rect x="8" y="70" width="120" height="10" fill="currentColor"/>
+        <rect x="8" y="106" width="180" height="10" fill="currentColor"/>
+        <rect x="8" y="142" width="90" height="10" fill="currentColor"/>
+      </svg>
+      <figcaption>Sketsa contoh daftar pengecualian, baris teratas yang paling mendesak.</figcaption>
+    </figure>
+  </article>
+</section>
+
+<section class="cara" id="cara-kerja"><div class="wrap">
+  <h2>Cara kerja</h2>
+  <p class="catatan">Tiga langkah yang sama di setiap proyek, apa pun industrinya.</p>
+  <div class="langkah">
+    <div><h3>Dengar dulu</h3><p>Mengamati orang yang benar benar memakai produk, sebelum menggambar apa pun.</p></div>
+    <div><h3>Uji alurnya</h3><p>Prototipe kasar diuji pada tugas nyata, bukan ditanya pendapatnya.</p></div>
+    <div><h3>Rapikan sistemnya</h3><p>Keputusan yang terbukti baik ditulis jadi pola yang bisa dipakai ulang tim.</p></div>
+  </div>
+</div></section>
+
+<section class="kontak wrap" id="kontak">
+  <p class="besar">Punya proyek?</p>
+  <p class="catatan">Ceritakan masalah yang sedang dihadapi tim Anda. Alamat berikut contoh dan tidak menerima surat.</p>
+  <a class="tombol" href="mailto:halo@contoh.id">Hubungi untuk proyek</a>
+</section>
+</main>
+
+<footer><div class="wrap">Halaman contoh untuk benchmark desain. Nama, proyek, dan alamat surat semuanya contoh.</div></footer>
+</body>
+</html>

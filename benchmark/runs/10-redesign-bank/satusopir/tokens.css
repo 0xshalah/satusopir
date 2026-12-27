@@ -1,0 +1,17 @@
+/* Kontrak token SatuSopir. Semua warna dan font lewat sini.
+   Sopir apa pun wajib membaca file ini, dilarang literal di luar token. */
+:root {
+  --paper: oklch(96% 0.015 220);
+  --ink: oklch(23% 0.035 250);
+  --accent: oklch(42% 0.11 165);
+  --accent-ink: oklch(97% 0.01 160);
+  --navy: oklch(28% 0.07 255);
+  --navy-ink: oklch(95% 0.015 230);
+  --muted: oklch(43% 0.03 240);
+  --line: oklch(84% 0.02 230);
+  --panel: oklch(99% 0.005 220);
+  --font-display: "Avenir Next", system-ui, -apple-system, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 14px;
+  --wrap: 70rem;
+}

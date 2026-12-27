@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Restoran keluarga dengan menu contoh dan ilustrasi ruangan. Reservasi meja di halaman ini.">
+<title>Warung Keluarga, restoran keluarga</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap">
+<nav><span class="brand">Warung Keluarga</span><span class="links"><a href="#menu">Menu</a><a href="#ruangan">Ruangan</a><a href="#reservasi">Reservasi meja</a></span></nav>
+<header class="hero"><div>
+<h1>Makan enak, anak anak ikut senang.</h1>
+<p>Restoran keluarga, masakan rumahan, sambal terpisah. Gambar samping ilustrasi contoh.</p>
+<a class="btn" href="#reservasi">Reservasi meja</a></div>
+<figure id="ruangan"><svg viewBox="0 0 640 400" role="img" aria-label="Ilustrasi contoh ruangan restoran dengan meja keluarga" style="width:100%;height:auto;display:block">
+<rect width="640" height="400" fill="#e8e0cc"/><rect y="300" width="640" height="100" fill="#c9a877"/>
+<rect x="40" y="50" width="150" height="170" fill="#f4ecd8" stroke="#8a6d45" stroke-width="6"/>
+<line x1="115" y1="50" x2="115" y2="220" stroke="#8a6d45" stroke-width="5"/>
+<rect x="450" y="50" width="150" height="170" fill="#f4ecd8" stroke="#8a6d45" stroke-width="6"/>
+<line x1="525" y1="50" x2="525" y2="220" stroke="#8a6d45" stroke-width="5"/>
+<circle cx="320" cy="78" r="26" fill="#e9b44c"/><line x1="320" y1="0" x2="320" y2="52" stroke="#8a6d45" stroke-width="5"/>
+<ellipse cx="320" cy="292" rx="150" ry="34" fill="#7a4a2b"/><rect x="300" y="292" width="40" height="66" fill="#5d3820"/>
+<circle cx="262" cy="282" r="24" fill="#f7f2e2"/><circle cx="320" cy="276" r="28" fill="#f7f2e2"/><circle cx="378" cy="282" r="24" fill="#f7f2e2"/>
+<circle cx="262" cy="282" r="11" fill="#b6532f"/><circle cx="320" cy="276" r="13" fill="#5c7a3a"/><circle cx="378" cy="282" r="11" fill="#e9b44c"/>
+<rect x="128" y="268" width="52" height="78" rx="10" fill="#5c7a3a"/><rect x="460" y="268" width="52" height="78" rx="10" fill="#5c7a3a"/>
+<path d="M70 340 q10-46 34-58 M86 340 q-2-40-22-54" stroke="#5c7a3a" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M570 340 q-10-46-34-58 M554 340 q2-40 22-54" stroke="#5c7a3a" stroke-width="7" fill="none" stroke-linecap="round"/></svg></figure>
+</header>
+<section id="menu"><h2 class="big">Menu contoh</h2>
+<p class="sub">Nama hidangan berikut contoh. Menu dan harga final mengikuti dapur pada hari kunjungan.</p>
+<div class="menu"><div class="cat"><h3>Pembuka</h3><div class="dish"><h4>Sup jagung manis</h4><p>Jagung, wortel, dan daun bawang dalam kuah ringan.</p></div><div class="dish"><h4>Tahu isi sayur</h4><p>Tahu goreng berisi sayuran, disajikan dengan sambal kecap.</p></div><div class="dish"><h4>Salad buah segar</h4><p>Potongan buah musiman dengan saus yoghurt.</p></div></div><div class="cat"><h3>Hidangan utama</h3><div class="dish"><h4>Ayam bakar madu</h4><p>Ayam bakar bumbu manis gurih, sambal terpisah agar anak ikut nyaman.</p></div><div class="dish"><h4>Ikan kuah kuning</h4><p>Ikan dimasak kuah kunyit dan kemangi, segar dan tidak terlalu pedas.</p></div><div class="dish"><h4>Nasi campur keluarga</h4><p>Nasi, lauk rumahan, sayur, dan kerupuk dalam satu piring besar untuk berbagi.</p></div><div class="dish"><h4>Mie goreng sayur</h4><p>Mie tumis sayuran dan telur, bisa dibuat tanpa cabai.</p></div></div><div class="cat"><h3>Penutup dan minuman</h3><div class="dish"><h4>Puding kelapa muda</h4><p>Puding lembut dengan serutan kelapa muda.</p></div><div class="dish"><h4>Es teh melati</h4><p>Teh melati diseduh segar, manisnya bisa diatur.</p></div><div class="dish"><h4>Jus alpukat</h4><p>Alpukat diblender dengan susu, tanpa tambahan pemanis bila diminta.</p></div></div></div></section>
+<section><div class="split">
+<div><h2 class="big">Datang sekeluarga</h2>
+<p class="sub">Piring berbagi untuk di tengah meja, pilihan tanpa cabai untuk anak, dan catatan reservasi untuk kebutuhan khusus. Nama Warung Keluarga adalah contoh nama restoran untuk halaman ini.</p></div>
+<div id="reservasi"><h2 class="big">Reservasi meja</h2>
+<p class="sub">Formulir contoh untuk menunjukkan alur pemesanan meja.</p>
+<form><label>Nama pemesan<input name="nama" autocomplete="name" required></label>
+<label>Nomor telepon<input name="telepon" type="tel" autocomplete="tel" required></label>
+<label>Jumlah tamu<select name="tamu"><option>2 orang</option><option>3 sampai 4 orang</option><option>5 sampai 6 orang</option><option>Lebih dari 6 orang</option></select></label>
+<label>Catatan<textarea name="catatan" rows="3" placeholder="Misalnya kursi anak atau tanpa cabai"></textarea></label>
+<button class="btn" type="submit">Kirim reservasi</button>
+<p id="pesan" hidden role="status"></p></form></div>
+</div></section>
+<footer>Warung Keluarga, contoh halaman restoran keluarga.</footer>
+</div><script>document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('pesan');m.textContent='Terima kasih. Ini contoh formulir dan belum terhubung ke reservasi sungguhan.';m.hidden=false;});</script></body></html>

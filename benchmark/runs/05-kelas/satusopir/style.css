@@ -1,0 +1,46 @@
+/* Hallmark · shape: station-sequence · genre: modern-minimal · theme: kertas hangat sinyal bata (satusopir, sopir hallmark) · job: sign up
+ * hero: split checklist · nav: edge-aligned · footer: simple line · imagery: none · signature: daftar periksa kebiasaan aman
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: H, hero dipadatkan satu kalimat */
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; }
+.brand { font-weight: 800; font-size: 1.1rem; }
+nav .links { display: flex; gap: 24px; }
+nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); padding: 12px 24px; border-radius: var(--radius); font-weight: 800; text-decoration: none; border: 0; font-size: 1rem; cursor: pointer; font-family: var(--font-body); }
+.btn:hover { background: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+h1, h2.big { text-wrap: balance; }
+.hero { padding: 44px 0 64px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 44px; align-items: center; }
+h1 { font-family: var(--font-display); font-size: clamp(2.4rem, 6vw, 4.3rem); line-height: 1.02; letter-spacing: -0.025em; margin: 0 0 16px; overflow-wrap: break-word; min-width: 0; }
+.hero p { font-size: 1.12rem; color: var(--ink-2); max-width: 42ch; margin: 0 0 28px; }
+.check { background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--radius); padding: 24px; }
+.check h2 { font-size: 1.05rem; margin: 0 0 14px; }
+.check ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.check li { display: flex; gap: 12px; align-items: flex-start; }
+.box { flex: none; width: 20px; height: 20px; border: 2px solid var(--field); border-radius: 5px; margin-top: 3px; position: relative; }
+.box.done::after { content: ""; position: absolute; left: 5px; top: 1px; width: 6px; height: 11px; border: solid var(--field); border-width: 0 3px 3px 0; transform: rotate(42deg); }
+section { padding: 56px 0; border-top: 1px solid var(--rule); }
+h2.big { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.7rem); letter-spacing: -0.02em; margin: 0 0 10px; }
+.sub { color: var(--muted); max-width: 62ch; margin: 0 0 30px; }
+ol.seq { list-style: none; margin: 0; padding: 0; }
+ol.seq li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 18px; padding: 20px 0; border-top: 1px solid var(--rule); }
+ol.seq .no { font-size: 1.7rem; font-weight: 800; color: var(--accent); line-height: 1.1; }
+ol.seq h3 { margin: 0 0 4px; font-size: 1.15rem; }
+ol.seq p { margin: 0; color: var(--ink-2); max-width: 62ch; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 13px 0; border-top: 1px solid var(--rule); }
+td:last-child { text-align: right; font-weight: 800; }
+form { display: grid; gap: 16px; }
+label { display: grid; gap: 8px; font-weight: 700; }
+input, select { font: inherit; padding: 13px 14px; border: 1.5px solid var(--ink-2); border-radius: 8px; background: var(--accent-ink); color: var(--ink); width: 100%; }
+#pesan { background: var(--paper-2); padding: 14px; border-radius: 8px; margin: 0; }
+footer { border-top: 1px solid var(--rule); padding: 26px 0 42px; color: var(--muted); font-size: .92rem; }
+@media (max-width: 760px) { .hero, .split { grid-template-columns: minmax(0, 1fr); } nav .links a:not(:last-child) { display: none; } ol.seq li { grid-template-columns: 42px minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

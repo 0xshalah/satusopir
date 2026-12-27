@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemantauan server tim kecil (simulasi)</title>
+<meta name="description" content="Dashboard pemantauan server contoh, daftar layanan di kiri dan catatan insiden di kanan.">
+<style>
+:root{
+  --paper:#fcfcfa;--panel:#ffffff;--ink:#1b1e1c;--muted:#5a605c;--line:#e2e5e0;
+  --hijau:#14684c;--hijau-soft:#e2f0e9;--merah:#a83226;--merah-soft:#f8e7e3;
+  --kuning:#8a5a00;--kuning-soft:#f7ecd2;--pilih:#eef2ee;
+  --body:Figtree,"Avenir Next",ui-sans-serif,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.55}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hijau);outline-offset:2px}
+.wrap{max-width:78rem;margin-inline:auto;padding-inline:clamp(1rem,3.5vw,2.5rem)}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.9rem;flex-wrap:wrap}
+.merek{font-weight:700;font-size:1.12rem;letter-spacing:-.01em}
+.simulasi{color:var(--muted);margin:0;font-size:.94rem}
+main{padding-block:1.5rem 3rem}
+h1{font-size:clamp(1.65rem,3.5vw,2.3rem);font-weight:560;letter-spacing:0;line-height:1.12;margin:0}
+.ringkasan{color:var(--muted);margin:.45rem 0 0;max-width:60ch}
+.kepala{display:flex;justify-content:space-between;align-items:end;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.3rem}
+.ts-button{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;
+  padding:.72rem 1.25rem;border-radius:999px;border:1px solid var(--ink);transition:background-color .15s ease}
+.ts-button:hover{background:var(--hijau)}
+.saring{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
+.saring span{color:var(--muted);margin-right:.3rem}
+.saring button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.42rem .95rem;font-weight:550}
+.saring button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.kisi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.2rem;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:1rem;overflow:hidden}
+.panel h2{font-size:1.08rem;margin:0;padding:1rem 1.2rem .4rem}
+.panel .sub{color:var(--muted);font-size:.93rem;margin:0;padding:0 1.2rem .8rem}
+.daftar{list-style:none;margin:0;padding:0}
+.daftar li{border-top:1px solid var(--line)}
+.daftar button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  background:none;border:0;text-align:left;padding:.85rem 1.2rem}
+.daftar button:hover{background:var(--pilih)}
+.daftar button[aria-current="true"]{background:var(--pilih);box-shadow:inset 3px 0 0 var(--ink)}
+.daftar .nama{font-weight:600}
+.daftar .ket{display:block;color:var(--muted);font-size:.92rem;font-weight:400}
+.status{display:inline-block;padding:.16rem .6rem;border-radius:999px;font-weight:600;font-size:.88rem;white-space:nowrap}
+.ok{background:var(--hijau-soft);color:var(--hijau)}
+.ganggu{background:var(--merah-soft);color:var(--merah)}
+.rawat{background:var(--kuning-soft);color:var(--kuning)}
+.kosong{padding:1.2rem;color:var(--muted);display:none}
+.catatan-isi{padding:.4rem 1.2rem 1.2rem}
+.catatan-isi h3{font-size:1.35rem;margin:.2rem 0 .4rem}
+.catatan-isi p{color:var(--muted);max-width:56ch}
+.fakta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.1rem 0}
+.fakta div{border-top:1px solid var(--line);padding-top:.6rem}
+.fakta dt{color:var(--muted);font-size:.92rem}
+.fakta dd{margin:.15rem 0 0;font-weight:600}
+.insiden{list-style:none;margin:0;padding:0 1.2rem 1.2rem}
+.insiden li{border-top:1px solid var(--line);padding-block:.85rem}
+.insiden h4{margin:0 0 .2rem;font-size:1rem}
+.insiden p{margin:0;color:var(--muted);font-size:.95rem}
+footer{border-top:1px solid var(--line);padding-block:1.2rem 2rem;color:var(--muted);font-size:.93rem}
+@media (max-width:52rem){
+  .kisi{grid-template-columns:minmax(0,1fr)}
+  .fakta{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <span class="merek">Pantau Server</span>
+  <p class="simulasi">Data simulasi, bukan server nyata.</p>
+</div></header>
+
+<main class="wrap">
+  <div class="kepala">
+    <div>
+      <h1>Apa yang perlu ditangani sekarang?</h1>
+      <p class="ringkasan">Enam layanan contoh. Satu terganggu dan sedang ditangani, satu dalam pemeliharaan terjadwal, empat berjalan. Pilih layanan untuk membaca catatannya.</p>
+    </div>
+    <a class="ts-button" href="#insiden">Lihat insiden</a>
+  </div>
+
+  <div class="saring" role="group" aria-label="Saring layanan menurut status">
+    <span>Tampilkan</span>
+    <button type="button" data-saring="semua" aria-pressed="true">Semua</button>
+    <button type="button" data-saring="berjalan" aria-pressed="false">Berjalan</button>
+    <button type="button" data-saring="terganggu" aria-pressed="false">Terganggu</button>
+    <button type="button" data-saring="pemeliharaan" aria-pressed="false">Pemeliharaan</button>
+  </div>
+
+  <div class="kisi">
+    <section class="panel" aria-labelledby="judul-daftar">
+      <h2 id="judul-daftar">Layanan</h2>
+      <p class="sub">Daftar contoh, status simulasi.</p>
+      <ul class="daftar" id="daftar"></ul>
+      <p class="kosong" id="kosong">Tidak ada layanan contoh dengan status itu. <button type="button" id="atur-ulang">Tampilkan semua</button></p>
+    </section>
+
+    <div>
+      <section class="panel" aria-labelledby="judul-catatan" style="margin-bottom:1.2rem">
+        <h2 id="judul-catatan">Catatan layanan terpilih</h2>
+        <div class="catatan-isi" id="catatan" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" id="insiden" aria-labelledby="judul-insiden">
+        <h2 id="judul-insiden">Insiden contoh</h2>
+        <p class="sub">Yang sedang terjadi dan yang sudah selesai, semuanya simulasi.</p>
+        <ul class="insiden">
+          <li>
+            <h4>Basis data terganggu, sedang ditangani</h4>
+            <p>Koneksi contoh lambat. Sebagian tugas antrean menunggu sampai basis data pulih.</p>
+          </li>
+          <li>
+            <h4>Penyimpanan berkas dalam pemeliharaan terjadwal</h4>
+            <p>Unggahan contoh dialihkan sementara selama pemeliharaan contoh berlangsung.</p>
+          </li>
+          <li>
+            <h4>Insiden contoh sebelumnya selesai</h4>
+            <p>Ditutup sesudah pemeriksaan ulang contoh, tanpa tindakan lanjutan.</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">Halaman contoh untuk benchmark desain. Layanan, status, dan insiden simulasi, tanpa metrik server nyata.</div></footer>
+
+<script>
+const layanan=[
+ {nama:"API utama",status:"berjalan",label:"Berjalan",kelas:"ok",ket:"Pemeriksaan contoh terakhir berhasil",catatan:"Tidak ada catatan. Layanan contoh ini menjawab pemeriksaan terakhir.",tindakan:"Tidak ada tindakan."},
+ {nama:"Situs web",status:"berjalan",label:"Berjalan",kelas:"ok",ket:"Pemeriksaan contoh terakhir berhasil",catatan:"Tidak ada catatan. Halaman contoh terlayani seperti biasa.",tindakan:"Tidak ada tindakan."},
+ {nama:"Basis data",status:"terganggu",label:"Terganggu",kelas:"ganggu",ket:"Koneksi contoh lambat, sedang ditangani",catatan:"Insiden contoh sedang berjalan. Sebagian tugas antrean menunggu basis data pulih.",tindakan:"Petugas contoh memeriksa koneksi, lalu memeriksa ulang antrean."},
+ {nama:"Antrean pekerjaan",status:"berjalan",label:"Berjalan",kelas:"ok",ket:"Sebagian tugas menunggu basis data",catatan:"Antrean contoh berjalan, tetapi tugas yang butuh basis data menunggu insiden selesai.",tindakan:"Periksa lagi sesudah basis data pulih."},
+ {nama:"Penyimpanan berkas",status:"pemeliharaan",label:"Pemeliharaan",kelas:"rawat",ket:"Pemeliharaan terjadwal contoh",catatan:"Pemeliharaan contoh yang direncanakan. Unggahan contoh dialihkan sementara.",tindakan:"Tunggu pemeliharaan contoh selesai, lalu periksa unggahan."},
+ {nama:"Notifikasi",status:"berjalan",label:"Berjalan",kelas:"ok",ket:"Pemeriksaan contoh terakhir berhasil",catatan:"Tidak ada catatan. Pengiriman contoh berjalan seperti biasa.",tindakan:"Tidak ada tindakan."}
+];
+const daftar=document.getElementById("daftar");
+const catatan=document.getElementById("catatan");
+const kosong=document.getElementById("kosong");
+let terpilih=2;
+let saringan="semua";
+function gambar(){
+  daftar.innerHTML="";
+  let tampil=0;
+  layanan.forEach((l,i)=>{
+    if(saringan!=="semua"&&l.status!==saringan)return;
+    tampil++;
+    const li=document.createElement("li");
+    const b=document.createElement("button");
+    b.type="button";
+    b.setAttribute("aria-current",i===terpilih?"true":"false");
+    b.innerHTML='<span><span class="nama"></span><span class="ket"></span></span><span class="status '+l.kelas+'"></span>';
+    b.querySelector(".nama").textContent=l.nama;
+    b.querySelector(".ket").textContent=l.ket;
+    b.querySelector(".status").textContent=l.label;
+    b.addEventListener("click",()=>{terpilih=i;gambar();});
+    li.appendChild(b);
+    daftar.appendChild(li);
+  });
+  kosong.style.display=tampil?"none":"block";
+  const l=layanan[terpilih];
+  catatan.innerHTML='<h3></h3><p class="isi"></p><dl class="fakta"><div><dt>Status contoh</dt><dd class="f-status"></dd></div><div><dt>Tindakan berikutnya</dt><dd class="f-tindakan"></dd></div></dl>';
+  catatan.querySelector("h3").textContent=l.nama;
+  catatan.querySelector(".isi").textContent=l.catatan;
+  catatan.querySelector(".f-status").textContent=l.label+" (simulasi)";
+  catatan.querySelector(".f-tindakan").textContent=l.tindakan;
+}
+document.querySelectorAll("[data-saring]").forEach(b=>{
+  b.addEventListener("click",()=>{
+    saringan=b.dataset.saring;
+    document.querySelectorAll("[data-saring]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    gambar();
+  });
+});
+document.getElementById("atur-ulang").addEventListener("click",()=>{
+  saringan="semua";
+  document.querySelectorAll("[data-saring]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.saring==="semua"?"true":"false"));
+  gambar();
+});
+gambar();
+</script>
+</body>
+</html>

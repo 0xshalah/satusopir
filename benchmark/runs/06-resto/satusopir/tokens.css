@@ -1,0 +1,15 @@
+/* Kontrak token SatuSopir. Semua warna dan font lewat sini. */
+:root {
+  --paper: oklch(95% 0.03 95);
+  --paper-2: oklch(91% 0.04 95);
+  --ink: oklch(26% 0.04 130);
+  --ink-2: oklch(38% 0.04 130);
+  --muted: oklch(44% 0.04 130);
+  --rule: oklch(80% 0.04 100);
+  --accent: oklch(50% 0.16 35);
+  --accent-ink: oklch(98% 0.01 95);
+  --leaf: oklch(42% 0.09 140);
+  --font-display: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --font-body: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --radius: 14px;
+}

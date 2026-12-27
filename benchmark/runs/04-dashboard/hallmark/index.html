@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemantauan server tim kecil (simulasi)</title>
+<meta name="description" content="Dashboard pemantauan server contoh dengan tabel layanan, status, dan insiden simulasi.">
+<style>
+/* Hallmark · genre: modern-minimal · theme: console (graphite), dealt 3/3 · scope: app screen · signature: jejak insiden, amber untuk orang, biru sejuk untuk instrumen · material: tabel layanan dan insiden simulasi, tanpa metrik nyata */
+/* critique: alat kerja dulu, bukan halaman promosi; status dibaca dari kata dan warna, bukan titik dekoratif */
+:root{
+  --color-paper:oklch(17% .008 250);--color-paper-2:oklch(21% .009 250);--color-paper-3:oklch(13.5% .007 250);
+  --color-ink:oklch(95% .005 250);--color-ink-2:oklch(83% .008 250);--color-muted:oklch(73% .01 250);
+  --color-rule:oklch(31% .01 250);--color-rule-2:oklch(44% .012 250);
+  --color-accent:oklch(82% .15 80);--color-accent-ink:oklch(18% .04 75);--color-accent-soft:oklch(29% .05 80);
+  --color-cool:oklch(77% .12 245);--color-cool-soft:oklch(29% .05 245);
+  --color-ok:oklch(78% .15 150);--color-ok-soft:oklch(24.5% .03 150);
+  --color-bad:oklch(74% .17 25);--color-bad-soft:oklch(24.5% .035 25);--color-focus:oklch(82% .15 80);
+  --font-display:"Host Grotesk",ui-sans-serif,system-ui,sans-serif;--font-body:var(--font-display);
+  --font-outlier:"Atkinson Hyperlegible Mono",ui-monospace,SFMono-Regular,monospace;
+  --radius-card:10px;--radius-pill:6px;--rule-hair:1px;--measure:78rem;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:1rem;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+html{scrollbar-color:var(--color-accent) var(--color-paper)}
+::selection{background:var(--color-accent);color:var(--color-accent-ink)}
+.tombol:active{transform:translateY(1px)}
+h1,h2{text-wrap:balance}
+.wrap{max-width:var(--measure);margin-inline:auto;padding-inline:clamp(1rem,3.5vw,2.5rem)}
+header{border-bottom:var(--rule-hair) solid var(--color-rule);background:var(--color-paper-3)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.9rem;flex-wrap:wrap}
+.merek{font-weight:600;letter-spacing:-.02em}
+.merek span{color:var(--color-accent)}
+.simulasi{color:var(--color-muted);font-size:.92rem;margin:0}
+main{padding-block:1.6rem 3rem}
+.kepala{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+h1{font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:500;letter-spacing:-.03em;line-height:1.05;margin:0;overflow-wrap:break-word;min-width:0}
+.ringkasan{color:var(--color-muted);margin:.5rem 0 0;max-width:58ch}
+.tombol{display:inline-block;background:var(--color-accent);color:var(--color-accent-ink);font-weight:600;
+  text-decoration:none;padding:.7rem 1.2rem;border-radius:var(--radius-pill);transition:background-color .15s ease,transform .15s ease}
+.tombol:hover{transform:translateY(-1px)}
+.kisi{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:1.2rem;align-items:start}
+.panel{background:var(--color-paper-2);color:var(--color-ink);border:var(--rule-hair) solid var(--color-rule);border-radius:var(--radius-card);overflow:hidden}
+.panel-kepala{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem 1.2rem;border-bottom:var(--rule-hair) solid var(--color-rule);flex-wrap:wrap}
+h2{font-size:1.12rem;font-weight:600;letter-spacing:-.02em;margin:0}
+.panel-kepala p{color:var(--color-muted);font-size:.92rem;margin:0}
+.gulir{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:34rem}
+th,td{text-align:left;padding:.8rem 1.2rem;border-bottom:var(--rule-hair) solid var(--color-rule);vertical-align:top}
+th{color:var(--color-muted);font-weight:500;font-size:.92rem}
+tbody tr:last-child td{border-bottom:0}
+.layanan{font-weight:600}
+.catatan{color:var(--color-muted);font-size:.93rem}
+.status{font-variant-numeric:tabular-nums;display:inline-block;padding:.18rem .6rem;border-radius:var(--radius-pill);font-weight:600;font-size:.9rem;white-space:nowrap}
+.ok{background:var(--color-ok-soft);color:var(--color-ok)}
+.ganggu{background:var(--color-bad-soft);color:var(--color-bad)}
+.rawat{background:var(--color-accent-soft);color:var(--color-accent)}
+.terukur{font-family:var(--font-outlier);font-size:.92rem;color:var(--color-cool);font-variant-numeric:tabular-nums;white-space:nowrap}
+.jejak{list-style:none;margin:0;padding:1rem 1.2rem 1.2rem;position:relative}
+.jejak::before{content:"";position:absolute;left:calc(1.2rem + 5px);top:1.4rem;bottom:1.4rem;width:2px;background:var(--color-rule-2)}
+.jejak li{position:relative;padding:0 0 1.2rem 1.9rem}
+.jejak li:last-child{padding-bottom:0}
+.jejak li::before{content:"";position:absolute;left:0;top:.42rem;width:12px;height:12px;border-radius:50%;
+  background:var(--color-paper-2);border:2px solid var(--color-rule-2)}
+.jejak li.aktif::before{border-color:var(--color-bad);background:var(--color-bad-soft)}
+.jejak h3{font-size:1rem;margin:0 0 .2rem;font-weight:600}
+.jejak p{color:var(--color-muted);margin:0;font-size:.95rem}
+.orang{color:var(--color-accent);font-weight:600}
+footer{border-top:var(--rule-hair) solid var(--color-rule);padding-block:1.2rem 2rem;color:var(--color-muted);font-size:.92rem}
+@media (max-width:56rem){.kisi{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <span class="merek">Pantau<span>Server</span></span>
+  <p class="simulasi">Data simulasi untuk contoh, bukan server nyata.</p>
+</div></header>
+
+<main class="wrap">
+  <div class="kepala">
+    <div>
+      <h1>Pemantauan server tim kecil</h1>
+      <p class="ringkasan">Enam layanan contoh. Satu terganggu, satu dalam pemeliharaan, sisanya berjalan. Semua status di halaman ini simulasi.</p>
+    </div>
+    <a class="tombol" href="#insiden">Lihat insiden</a>
+  </div>
+
+  <div class="kisi">
+    <section class="panel" aria-labelledby="judul-layanan">
+      <div class="panel-kepala">
+        <h2 id="judul-layanan">Layanan dan status</h2>
+        <p>Contoh, diperbarui secara simulasi</p>
+      </div>
+      <div class="gulir">
+      <table>
+        <thead><tr><th scope="col">Layanan</th><th scope="col">Status</th><th scope="col">Pemeriksaan terakhir</th><th scope="col">Catatan</th></tr></thead>
+        <tbody>
+          <tr><td class="layanan">API utama</td><td><span class="status ok">Berjalan</span></td><td class="terukur">contoh, baru saja</td><td class="catatan">Tidak ada catatan.</td></tr>
+          <tr><td class="layanan">Situs web</td><td><span class="status ok">Berjalan</span></td><td class="terukur">contoh, baru saja</td><td class="catatan">Tidak ada catatan.</td></tr>
+          <tr><td class="layanan">Basis data</td><td><span class="status ganggu">Terganggu</span></td><td class="terukur">contoh, gagal</td><td class="catatan">Koneksi lambat, sedang ditangani. Lihat insiden.</td></tr>
+          <tr><td class="layanan">Antrean pekerjaan</td><td><span class="status ok">Berjalan</span></td><td class="terukur">contoh, baru saja</td><td class="catatan">Menunggu basis data pulih untuk sebagian tugas.</td></tr>
+          <tr><td class="layanan">Penyimpanan berkas</td><td><span class="status rawat">Pemeliharaan</span></td><td class="terukur">contoh, terjadwal</td><td class="catatan">Pemeliharaan terjadwal contoh.</td></tr>
+          <tr><td class="layanan">Notifikasi</td><td><span class="status ok">Berjalan</span></td><td class="terukur">contoh, baru saja</td><td class="catatan">Tidak ada catatan.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="panel" id="insiden" aria-labelledby="judul-insiden">
+      <div class="panel-kepala">
+        <h2 id="judul-insiden">Insiden</h2>
+        <p>Contoh</p>
+      </div>
+      <ol class="jejak">
+        <li class="aktif">
+          <h3>Basis data terganggu</h3>
+          <p><span class="orang">Petugas contoh</span> sedang memeriksa koneksi. Dampak contoh: sebagian tugas antrean menunggu.</p>
+        </li>
+        <li>
+          <h3>Penyimpanan berkas masuk pemeliharaan</h3>
+          <p>Terjadwal contoh. Unggahan contoh dialihkan sementara.</p>
+        </li>
+        <li>
+          <h3>Insiden contoh sebelumnya selesai</h3>
+          <p>Ditutup sesudah pemeriksaan ulang contoh.</p>
+        </li>
+      </ol>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">Halaman contoh untuk benchmark desain. Layanan, status, dan insiden semuanya simulasi, tanpa metrik server nyata.</div></footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TagihRapi membantu pemilik usaha kecil melihat invoice mana yang sudah dibayar dan mana yang belum.">
+<title>TagihRapi, siapa belum bayar kelihatan</title>
+<style>
+/* Hallmark · shape: ledger · genre: modern-minimal · theme: kertas buku kas · job: daftar · signature: daftar invoice sebagai buku kas terbuka */
+:root{
+--paper:oklch(96% 0.015 110);--surface:oklch(99% 0.008 110);--ink:oklch(24% 0.03 150);
+--muted:oklch(42% 0.03 150);--accent:oklch(48% 0.15 32);--lunas:oklch(42% 0.13 155);
+--menunggu:oklch(46% 0.11 75);--line:oklch(82% 0.02 120);--radius:10px;
+--font-display:Georgia,"Times New Roman",serif;--font-body:system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{overflow-x:clip}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.6}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.wordmark{font-family:var(--font-display);font-size:22px;font-weight:700}
+nav a{color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:var(--surface);padding:14px 22px;border-radius:var(--radius);text-decoration:none;font-weight:700;border:0;font:inherit;cursor:pointer;transition:transform 150ms ease,opacity 150ms ease}
+.btn:hover{opacity:.92}.btn:active{transform:translateY(1px)}
+.btn-kecil{padding:9px 16px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:48px 0 72px}
+h1{font-family:var(--font-display);font-size:clamp(36px,5vw,58px);line-height:1.05;margin:0 0 18px;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+.lead{font-size:18px;color:var(--muted);max-width:32em;margin:0 0 28px}
+.buku{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 22px}
+.buku h2{font-size:16px;margin:14px 0 4px}
+.baris{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.baris:last-child{border-bottom:0}
+.baris small{display:block;color:var(--muted)}
+.lunas{color:var(--lunas)}.menunggu{color:var(--menunggu)}.belum{color:var(--accent)}
+section{padding:56px 0}
+h2.judul{font-family:var(--font-display);font-size:clamp(27px,3.5vw,40px);line-height:1.15;margin:0 0 16px;text-wrap:balance}
+.kolom{max-width:42em;color:var(--muted);font-size:17px}
+.langkah{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}
+.langkah h3{margin:0 0 8px;font-size:18px}
+.langkah p{margin:0;color:var(--muted)}
+form{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+label{font-weight:600}
+input{font:inherit;padding:13px 14px;border:1px solid var(--muted);border-radius:var(--radius);background:var(--surface);color:var(--ink);min-width:min(280px,100%)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:32px;padding:32px 0 48px}.langkah{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style></head>
+<body><div class="wrap">
+<nav><span class="wordmark">TagihRapi</span><a class="btn btn-kecil" href="#daftar">Daftar</a></nav>
+<main>
+<section class="hero">
+<div>
+<h1>Siapa belum bayar, kelihatan.</h1>
+<p class="lead">Daftar invoice usaha kecilmu, dengan status bayar yang terbaca sekali lihat.</p>
+<a class="btn" href="#daftar">Mulai catat invoice</a>
+</div>
+<div class="buku" aria-label="Contoh daftar invoice dengan status bayar">
+<h2>Invoice minggu ini</h2>
+<div class="baris"><span>Warung Sari<small>Pesanan katering</small></span><strong class="lunas">Lunas</strong></div>
+<div class="baris"><span>Bengkel Jaya<small>Servis kendaraan</small></span><strong class="menunggu">Menunggu</strong></div>
+<div class="baris"><span>Kedai Kopi Pagi<small>Biji sangrai</small></span><strong class="belum">Belum bayar</strong></div>
+<div class="baris"><span>Toko Bunga Melati<small>Rangkaian acara</small></span><strong class="lunas">Lunas</strong></div>
+</div>
+</section>
+<section>
+<h2 class="judul">Tidak perlu lagi membuka catatan satu per satu</h2>
+<p class="kolom">Pemilik usaha kecil biasanya merangkap semuanya. TagihRapi menyisakan satu pertanyaan yang gampang dijawab: invoice mana yang masih menunggu pembayaran.</p>
+<div class="langkah">
+<div><h3>Tulis invoice</h3><p>Nama pelanggan dan keterangan pekerjaannya, itu saja yang wajib.</p></div>
+<div><h3>Lihat statusnya</h3><p>Lunas, menunggu, atau belum bayar. Warnanya beda, posisinya tetap.</p></div>
+<div><h3>Ingatkan dengan sopan</h3><p>Pengingat siap kirim untuk yang belum bayar, bahasanya tetap enak dibaca.</p></div>
+</div>
+</section>
+<section>
+<h2 class="judul">Pengingat yang tidak merusak hubungan</h2>
+<p class="kolom">Pelanggan yang telat bayar sering kali cuma lupa. Pengingat dari TagihRapi menyebut invoice-nya dengan jelas dan menutup dengan terima kasih, jadi kamu tidak perlu menyusun kata sendiri tiap kali.</p>
+</section>
+<section id="daftar">
+<h2 class="judul">Mulai dari invoice berikutnya</h2>
+<p class="kolom">Daftar dengan email usaha, lalu masukkan pelanggan pertama.</p>
+<form action="mailto:halo@tagihrapi.example" method="post" enctype="text/plain">
+<label>Email usaha<br><input type="email" name="email" required autocomplete="email"></label>
+<button class="btn" type="submit">Daftar sekarang</button>
+</form>
+</section>
+</main>
+<footer><p>TagihRapi adalah nama contoh untuk benchmark SatuSopir. Daftar invoice di halaman ini contoh, bukan pelanggan nyata.</p></footer>
+</div></body></html>

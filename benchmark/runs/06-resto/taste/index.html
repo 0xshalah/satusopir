@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meja Panjang, restoran keluarga</title>
+<style>
+:root{--olive:#556b2f;--olive-d:#33421c;--butter:#f0c75e;--paper:#faf6ea;--ink:#232a1a;--muted:#4e5741;--font:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.6}
+:focus-visible{outline:3px solid var(--olive-d);outline-offset:3px}
+.opening{min-height:92vh;background:linear-gradient(90deg,var(--olive) 0 58%,var(--butter) 58% 100%);display:grid;grid-template-columns:minmax(0,58%) minmax(0,42%);align-items:center}
+.opening .plate{padding:48px 0 48px clamp(20px,5vw,64px)}
+.opening svg{width:min(92%,520px);height:auto}
+.opening .words{padding:48px clamp(20px,4vw,56px) 48px 8px}
+.opening h1{font-size:clamp(2.3rem,5.5vw,4.2rem);line-height:1.0;letter-spacing:-.03em;margin:0 0 16px;color:var(--olive-d)}
+.opening p{font-size:1.1rem;max-width:34ch;margin:0 0 26px}
+.ts-button{display:inline-block;background:var(--olive-d);color:#fff;padding:15px 28px;border-radius:999px;font-weight:800;text-decoration:none;border:0;font-size:1rem;cursor:pointer;font-family:var(--font)}
+.ts-button:hover{background:var(--ink)}
+nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:20px clamp(20px,5vw,64px);color:#fff;font-weight:800}
+nav a{color:var(--olive-d);text-decoration:none;margin-left:20px;font-weight:700}
+.band{padding:64px clamp(20px,6vw,84px)}
+.band h2{font-size:clamp(1.9rem,4.5vw,3.1rem);letter-spacing:-.025em;line-height:1.05;margin:0 0 12px;max-width:20ch}
+.band p{max-width:56ch;font-size:1.1rem;margin:0}
+.b0{background:var(--paper)}.b1{background:#eef0dd}
+.room{background:var(--olive);color:#fff}.room p{color:#e8ecd9}
+.room figure{margin:28px 0 0;max-width:860px}figcaption{font-size:.92rem;padding-top:10px;color:#e8ecd9}
+.menu{background:var(--butter)}
+.menu .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:28px}
+.cat h3{margin:0 0 8px;font-size:1.05rem;border-bottom:2px solid var(--olive-d);padding-bottom:10px}
+.dish{padding:13px 0;border-bottom:1px solid #d8ae4a}
+.dish h4{margin:0 0 3px;font-size:1.12rem}.dish p{margin:0;font-size:.96rem}
+form{display:grid;gap:16px;max-width:560px;margin-top:24px}label{display:grid;gap:6px;font-weight:700}
+input,select,textarea{font:inherit;padding:13px 14px;border:1.5px solid var(--olive-d);border-radius:10px;background:#fff;width:100%}
+#pesan{background:#eef0dd;padding:14px;border-radius:10px;margin:0}
+footer{padding:28px clamp(20px,6vw,84px);color:var(--muted)}
+@media(max-width:760px){.opening{background:linear-gradient(180deg,var(--olive) 0 46%,var(--butter) 46% 100%);grid-template-columns:minmax(0,1fr);padding-top:70px}.opening .plate{padding:10px 20px}.opening .words{padding:26px 20px 56px}.menu .grid{grid-template-columns:minmax(0,1fr)}nav a:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<section class="opening"><nav><span>Meja Panjang</span><span><a href="#menu">Menu</a><a href="#ruangan">Ruangan</a><a href="#reservasi">Reservasi</a></span></nav>
+<div class="plate"><svg viewBox="0 0 400 400" role="img" aria-label="Ilustrasi piring hidangan keluarga dilihat dari atas">
+<circle cx="200" cy="200" r="185" fill="#faf6ea"/><circle cx="200" cy="200" r="140" fill="#f3ead2"/>
+<circle cx="200" cy="200" r="58" fill="#e9b44c"/>
+<circle cx="128" cy="140" r="34" fill="#b6532f"/><circle cx="276" cy="138" r="34" fill="#7a9a4d"/>
+<circle cx="126" cy="268" r="34" fill="#7a9a4d"/><circle cx="278" cy="266" r="34" fill="#c96f3b"/>
+<circle cx="200" cy="200" r="20" fill="#b6532f"/></svg></div>
+<div class="words"><h1>Restoran keluarga, meja panjang untuk semua.</h1>
+<p>Masakan rumahan yang dimakan bersama, tanpa perlu dress code atau terburu buru.</p>
+<a class="ts-button" href="#reservasi">Reservasi meja</a></div></section>
+<section class="band b0"><h2>Meja untuk berbagi</h2><p>Piring besar di tengah meja membuat semua orang bisa mencicipi tanpa berebut menu.</p></section><section class="band b1"><h2>Pedas bisa diatur</h2><p>Sambal selalu terpisah. Yang suka pedas menambah sendiri, anak anak tetap aman.</p></section><section class="band b0"><h2>Ruangan yang terang</h2><p>Jendela besar dan tanaman di sudut membuat makan siang terasa ringan. Ilustrasi di halaman ini contoh, foto asli menyusul.</p></section><section class="band b1"><h2>Datang tanpa ribet</h2><p>Reservasi membantu dapur menyiapkan meja. Tanpa reservasi pun tamu tetap diterima selama meja tersedia.</p></section>
+<section class="band room" id="ruangan"><h2>Lihat ruangannya</h2>
+<p>Foto ruangan belum tersedia untuk halaman contoh ini. Ilustrasi berikut menempati slot foto dan akan diganti foto asli.</p>
+<figure><svg viewBox="0 0 640 400" role="img" aria-label="Ilustrasi contoh ruangan restoran dengan meja keluarga" style="width:100%;height:auto;display:block">
+<rect width="640" height="400" fill="#e8e0cc"/><rect y="300" width="640" height="100" fill="#c9a877"/>
+<rect x="40" y="50" width="150" height="170" fill="#f4ecd8" stroke="#8a6d45" stroke-width="6"/>
+<line x1="115" y1="50" x2="115" y2="220" stroke="#8a6d45" stroke-width="5"/>
+<rect x="450" y="50" width="150" height="170" fill="#f4ecd8" stroke="#8a6d45" stroke-width="6"/>
+<line x1="525" y1="50" x2="525" y2="220" stroke="#8a6d45" stroke-width="5"/>
+<circle cx="320" cy="78" r="26" fill="#e9b44c"/><line x1="320" y1="0" x2="320" y2="52" stroke="#8a6d45" stroke-width="5"/>
+<ellipse cx="320" cy="292" rx="150" ry="34" fill="#7a4a2b"/><rect x="300" y="292" width="40" height="66" fill="#5d3820"/>
+<circle cx="262" cy="282" r="24" fill="#f7f2e2"/><circle cx="320" cy="276" r="28" fill="#f7f2e2"/><circle cx="378" cy="282" r="24" fill="#f7f2e2"/>
+<circle cx="262" cy="282" r="11" fill="#b6532f"/><circle cx="320" cy="276" r="13" fill="#5c7a3a"/><circle cx="378" cy="282" r="11" fill="#e9b44c"/>
+<rect x="128" y="268" width="52" height="78" rx="10" fill="#5c7a3a"/><rect x="460" y="268" width="52" height="78" rx="10" fill="#5c7a3a"/>
+<path d="M70 340 q10-46 34-58 M86 340 q-2-40-22-54" stroke="#5c7a3a" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M570 340 q-10-46-34-58 M554 340 q2-40 22-54" stroke="#5c7a3a" stroke-width="7" fill="none" stroke-linecap="round"/></svg><figcaption>Ilustrasi contoh ruangan, bukan foto sungguhan.</figcaption></figure></section>
+<section class="band menu" id="menu"><h2>Menu contoh</h2>
+<p>Nama hidangan berikut contoh. Menu dan harga final mengikuti dapur pada hari kunjungan.</p>
+<div class="grid"><div class="cat"><h3>Pembuka</h3><div class="dish"><h4>Sup jagung manis</h4><p>Jagung, wortel, dan daun bawang dalam kuah ringan.</p></div><div class="dish"><h4>Tahu isi sayur</h4><p>Tahu goreng berisi sayuran, disajikan dengan sambal kecap.</p></div><div class="dish"><h4>Salad buah segar</h4><p>Potongan buah musiman dengan saus yoghurt.</p></div></div><div class="cat"><h3>Hidangan utama</h3><div class="dish"><h4>Ayam bakar madu</h4><p>Ayam bakar bumbu manis gurih, sambal terpisah agar anak ikut nyaman.</p></div><div class="dish"><h4>Ikan kuah kuning</h4><p>Ikan dimasak kuah kunyit dan kemangi, segar dan tidak terlalu pedas.</p></div><div class="dish"><h4>Nasi campur keluarga</h4><p>Nasi, lauk rumahan, sayur, dan kerupuk dalam satu piring besar untuk berbagi.</p></div><div class="dish"><h4>Mie goreng sayur</h4><p>Mie tumis sayuran dan telur, bisa dibuat tanpa cabai.</p></div></div><div class="cat"><h3>Penutup dan minuman</h3><div class="dish"><h4>Puding kelapa muda</h4><p>Puding lembut dengan serutan kelapa muda.</p></div><div class="dish"><h4>Es teh melati</h4><p>Teh melati diseduh segar, manisnya bisa diatur.</p></div><div class="dish"><h4>Jus alpukat</h4><p>Alpukat diblender dengan susu, tanpa tambahan pemanis bila diminta.</p></div></div></div></section>
+<section class="band" id="reservasi"><h2>Reservasi meja</h2>
+<p>Nama Meja Panjang adalah contoh. Formulir ini menunjukkan alur pemesanan dan belum terhubung ke sistem sungguhan.</p>
+<form><label>Nama pemesan<input name="nama" autocomplete="name" required></label>
+<label>Nomor telepon<input name="telepon" type="tel" autocomplete="tel" required></label>
+<label>Jumlah tamu<select name="tamu"><option>2 orang</option><option>3 sampai 4 orang</option><option>5 sampai 6 orang</option><option>Lebih dari 6 orang</option></select></label>
+<label>Catatan<textarea name="catatan" rows="3" placeholder="Misalnya kursi anak atau tanpa cabai"></textarea></label>
+<button class="ts-button" type="submit">Kirim reservasi</button>
+<p id="pesan" hidden role="status"></p></form></section>
+<footer>Meja Panjang, contoh halaman restoran keluarga.</footer>
+<script>document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('pesan');m.textContent='Terima kasih. Ini contoh formulir dan belum terhubung ke reservasi sungguhan.';m.hidden=false;});</script></body></html>

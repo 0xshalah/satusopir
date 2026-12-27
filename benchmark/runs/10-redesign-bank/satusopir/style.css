@@ -1,0 +1,56 @@
+/* Hallmark · shape: product-summary · genre: modern-minimal · theme: navy mint bank daerah · job: buka rekening · signature: panel ringkasan produk di hero (satusopir, sopir impeccable) */
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.65}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.1rem}
+.wordmark{font-family:var(--font-display);font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+nav .links{display:flex;gap:1.3rem;align-items:center}
+nav .links a:not(.btn){text-decoration:none;color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;
+padding:.85rem 1.5rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn:active,button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,5vw,4rem);
+align-items:center;background:var(--navy);color:var(--navy-ink);border-radius:24px;
+padding:clamp(2rem,6vw,4rem);margin-top:.5rem}
+h1{font-family:var(--font-display);font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;
+letter-spacing:-.02em;margin:0 0 1.1rem;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+.lead{font-size:1.12rem;max-width:32rem;margin:0 0 1.7rem}
+.ringkasan{background:var(--panel);color:var(--ink);border-radius:var(--radius);padding:clamp(1.2rem,3vw,1.8rem)}
+.ringkasan h2{font-family:var(--font-display);font-size:1.6rem;margin:0 0 .6rem;text-wrap:balance}
+.ringkasan dl{margin:0}
+.ringkasan div{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-top:1px solid var(--line)}
+.ringkasan dt{color:var(--muted)}
+.ringkasan dd{margin:0;font-weight:600;text-align:right}
+section{padding-block:clamp(2.5rem,6vw,4rem)}
+section h2{font-family:var(--font-display);font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.12;
+letter-spacing:-.01em;margin:0 0 1rem;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+.kolom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin-top:1.4rem}
+.kolom h3{margin:0 0 .4rem;font-size:1.25rem}
+.kolom p{margin:0;color:var(--muted)}
+.duakolom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,3rem)}
+ul.syarat{padding-left:1.2rem;margin:0}
+ul.syarat li{margin:.55rem 0}
+.langkah{list-style:none;margin:0;padding:0}
+.langkah li{padding:.8rem 0;border-top:1px solid var(--line)}
+.langkah strong{display:block}
+.langkah span{color:var(--muted)}
+.catatan{color:var(--muted);max-width:40rem}
+form{display:grid;gap:1rem;max-width:32rem;margin-top:1.4rem}
+label{display:grid;gap:.35rem;font-weight:600}
+input{font:inherit;padding:.8rem;border:1px solid var(--muted);border-radius:10px;
+background:var(--panel);color:var(--ink);width:100%}
+.setuju{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+.setuju input{width:auto;margin-top:.35rem}
+footer{padding-block:2.5rem;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:760px){
+.hero,.kolom,.duakolom{grid-template-columns:minmax(0,1fr)}
+nav .links a:not(.btn){display:none}
+.ringkasan div{flex-direction:column;gap:.1rem}
+.ringkasan dd{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}

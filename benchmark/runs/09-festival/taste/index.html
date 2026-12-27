@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- Taste Skill: arah tipografis terang, bahasa polos, delapan section, tanpa eyebrow dan tanpa trio kartu. -->
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Festival musik kampus contoh. Lihat siapa yang tampil, urutan panggung, dan cara beli tiket.">
+<title>Senja di Lapangan, festival musik kampus</title>
+<style>
+:root{--bg:#fbfbf8;--ink:#17251c;--hijau:#14532d;--aksen:#c2410c;--garis:#d8ddd4;--redup:#4c5a50}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+a{color:var(--hijau)}:focus-visible{outline:3px solid var(--aksen);outline-offset:3px}
+.wrap{max-width:68rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1rem}
+nav .merek{font-weight:800;font-size:1.1rem;color:var(--ink);text-decoration:none}
+nav .tautan{display:flex;gap:1.3rem;align-items:center}nav .tautan a{text-decoration:none}
+.btn{display:inline-block;background:var(--hijau);color:#fff;font-weight:700;padding:.8rem 1.4rem;
+border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:inherit}
+section{padding-block:clamp(2.2rem,6vw,4rem);border-top:1px solid var(--garis)}
+.pembuka{border-top:0;padding-top:clamp(2rem,6vw,4.5rem)}
+h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 1rem;max-width:12ch;overflow-wrap:break-word;min-width:0}
+h1 em{font-style:normal;color:var(--aksen)}
+.lead{font-size:1.2rem;max-width:36rem;margin:0 0 1.6rem}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:0 0 .8rem;letter-spacing:-.01em}
+p{max-width:40rem}.redup{color:var(--redup)}
+.lineup{list-style:none;margin:1.5rem 0 0;padding:0}
+.lineup li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.5rem;
+padding:1rem 0;border-top:1px solid var(--garis)}
+.lineup .nama{font-size:clamp(1.4rem,3.5vw,2.1rem);font-weight:800;letter-spacing:-.01em}
+.lineup .jenis{color:var(--redup)}
+table{border-collapse:collapse;width:100%;margin-top:1.2rem}
+th,td{text-align:left;padding:.75rem .6rem;border-bottom:1px solid var(--garis);vertical-align:top}
+th{font-weight:700}
+.langkah{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin-top:1.5rem}
+.langkah h3{margin:0 0 .4rem;font-size:1.1rem}.langkah p{margin:0;color:var(--redup)}
+.duakolom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem}
+details{border-top:1px solid var(--garis);padding:.9rem 0}
+summary{cursor:pointer;font-weight:700}
+form{display:grid;gap:1rem;max-width:30rem;margin-top:1.4rem}
+label{display:grid;gap:.35rem;font-weight:600}
+input,select{font:inherit;padding:.75rem;border:1px solid var(--redup);border-radius:10px;background:#fff;width:100%}
+.penutup{background:var(--hijau);color:#fff;border-top:0}
+.penutup .btn{background:#fff;color:var(--hijau)}
+footer{padding-block:2rem;color:var(--redup)}
+@media(max-width:700px){.langkah,.duakolom{grid-template-columns:minmax(0,1fr)}
+nav .tautan a:not(.btn){display:none}th:nth-child(3),td:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none}}
+</style></head>
+<body>
+<div class="wrap">
+<nav><a class="merek" href="#">Senja di Lapangan</a>
+<span class="tautan"><a href="#lineup">Lineup</a><a href="#jadwal">Jadwal</a><a href="#tanya">Tanya jawab</a><a class="btn" href="#beli">Beli tiket</a></span></nav>
+<main>
+<section class="pembuka">
+<h1>Festival musik <em>di lapangan kampus.</em></h1>
+<p class="lead">Datang sore, dengarkan band kampus sampai malam, pulang dengan lagu yang masih terngiang. Nama acara dan penampil di sini contoh.</p>
+<a class="btn" href="#beli">Beli tiket</a>
+</section>
+<section>
+<h2>Kenapa datang</h2>
+<p>Festival ini dibuat mahasiswa untuk mahasiswa. Panggung utama untuk band penuh, panggung akustik untuk lagu yang lebih pelan. Kamu bisa pindah panggung kapan saja, tidak ada jadwal yang mengunci.</p>
+</section>
+<section id="lineup">
+<h2>Siapa yang tampil</h2>
+<p class="redup">Semua nama penampil berikut contoh untuk halaman benchmark, bukan band nyata.</p>
+<ul class="lineup">
+<li><span class="nama">Ruang Gema</span><span class="jenis">Rock kampus, penutup malam</span></li>
+<li><span class="nama">Kala Pulang</span><span class="jenis">Pop indie, sesudah senja</span></li>
+<li><span class="nama">Teras Belakang</span><span class="jenis">Folk, menjelang senja</span></li>
+<li><span class="nama">Sore di Kantin</span><span class="jenis">Akustik, pembuka sore</span></li>
+<li><span class="nama">Lampu Koridor</span><span class="jenis">Akustik malam</span></li>
+</ul>
+</section>
+<section id="jadwal">
+<h2>Urutan panggung</h2>
+<p class="redup">Jam resmi menyusul dari panitia. Urutan tampil contohnya seperti ini.</p>
+<table>
+<thead><tr><th>Waktu</th><th>Panggung utama</th><th>Panggung akustik</th></tr></thead>
+<tbody>
+<tr><td>Sore</td><td>Sore di Kantin</td><td>Dua Kursi Plastik</td></tr>
+<tr><td>Menjelang senja</td><td>Teras Belakang</td><td>Catatan Kuliah</td></tr>
+<tr><td>Sesudah senja</td><td>Kala Pulang</td><td>Lampu Koridor</td></tr>
+<tr><td>Malam</td><td>Ruang Gema</td><td>Penutup bersama</td></tr>
+</tbody></table>
+</section>
+<section>
+<h2>Cara beli tiket</h2>
+<div class="langkah">
+<div><h3>Pilih tiket</h3><p>Reguler atau mahasiswa. Harga diumumkan panitia sebelum penjualan dibuka.</p></div>
+<div><h3>Isi data</h3><p>Nama dan email yang aktif, karena tiket dikirim ke email itu.</p></div>
+<div><h3>Tunjukkan di gerbang</h3><p>Petugas memindai tiket dari ponselmu. Tidak perlu dicetak.</p></div>
+</div>
+</section>
+<section>
+<div class="duakolom">
+<div><h2>Di lokasi</h2><p>Lapangan kampus contoh. Ada stan makanan mahasiswa, area duduk lesehan, dan pos kesehatan dekat gerbang masuk.</p></div>
+<div><h2>Akses untuk semua</h2><p>Jalur masuk tanpa tangga, area menonton yang lapang, dan petugas yang bisa dimintai bantuan sejak gerbang.</p></div>
+</div>
+</section>
+<section id="tanya">
+<h2>Tanya jawab</h2>
+<details><summary>Harga tiketnya berapa?</summary><p>Belum diumumkan. Halaman ini tidak menulis harga karangan, tunggu pengumuman resmi panitia.</p></details>
+<details><summary>Boleh bawa makanan dari luar?</summary><p>Aturan resmi menyusul. Di lokasi ada stan makanan mahasiswa.</p></details>
+<details><summary>Kalau hujan bagaimana?</summary><p>Keputusan panitia diumumkan lewat email pembeli tiket dan papan pengumuman kampus.</p></details>
+</section>
+<section id="beli">
+<h2>Beli tiket sekarang</h2>
+<p class="redup">Formulir contoh. Data yang kamu isi tidak dikirim ke mana pun.</p>
+<form id="form-tiket">
+<label>Nama lengkap<input name="nama" autocomplete="name" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label>Pilihan tiket<select name="pilihan"><option>Tiket reguler, harga menyusul</option><option>Tiket mahasiswa, harga menyusul</option></select></label>
+<button class="btn" type="submit">Lanjut beli tiket</button>
+<p id="status" role="status"></p>
+</form>
+</section>
+</main>
+</div>
+<section class="penutup"><div class="wrap">
+<h2>Sampai jumpa di lapangan.</h2>
+<p>Bawa teman, datang lebih awal, pilih tempat duduk yang enak.</p>
+<a class="btn" href="#beli">Beli tiket</a>
+</div></section>
+<div class="wrap"><footer><p>Senja di Lapangan adalah nama contoh untuk benchmark. Penampil, jadwal, dan lokasi juga contoh.</p></footer></div>
+<script>
+document.getElementById("form-tiket").addEventListener("submit",function(e){e.preventDefault();
+document.getElementById("status").textContent="Contoh alur selesai. Pada acara nyata, langkah berikutnya adalah pembayaran resmi panitia.";});
+</script>
+</body></html>

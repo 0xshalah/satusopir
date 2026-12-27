@@ -1,13 +1,13 @@
 {
   "brief": "02-kopi",
   "peserta": "hallmark",
-  "verdict": null,
+  "verdict": "fix",
   "skor": {
-    "hook": null,
-    "hierarki": null,
-    "signature": null,
-    "copy": null,
-    "craft": null,
-    "responsif": null
+    "hook": 8,
+    "hierarki": 8,
+    "signature": 6,
+    "copy": 8,
+    "craft": 8,
+    "responsif": 7
   }
 }

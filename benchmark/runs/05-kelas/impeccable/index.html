@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang Latih, kelas keamanan siber untuk pemula</title>
+<style>
+:root{--field:#0d3b2e;--field2:#082a20;--paper:#edf2e4;--sun:#f2b63c;--ink:#14201a;--muted:#42544a;--font:"Gill Sans","Gill Sans MT",Calibri,system-ui,sans-serif;--serif:"Iowan Old Style",Palatino,Georgia,serif}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.6}
+::selection{background:var(--sun);color:var(--ink)}:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hero{background:var(--field);color:var(--paper);padding:26px clamp(20px,5vw,64px) 72px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1180px;margin:0 auto 72px}
+.brand{font-family:var(--serif);font-size:1.35rem;font-weight:700}nav a{color:var(--paper);text-decoration:none;font-weight:700;margin-left:22px}
+.hero .inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:end}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.7rem,7vw,5.4rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
+.hero p{font-size:1.18rem;max-width:44ch;margin:0 0 30px;color:#e6e2cd}
+.btn{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;padding:15px 28px;border-radius:6px;text-decoration:none;border:0;font-size:1rem;cursor:pointer;font-family:var(--font)}
+.btn:hover{background:var(--paper)}
+.lock{width:100%;max-width:340px;justify-self:end}
+section{padding:72px clamp(20px,5vw,64px)}
+.inner{max-width:1180px;margin:0 auto}
+h2{font-family:var(--serif);font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.08;letter-spacing:-.015em;margin:0 0 14px}
+.lead{max-width:62ch;font-size:1.1rem;color:var(--muted);margin:0 0 40px}
+.log article{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;padding:26px 0;border-top:2px solid var(--field)}
+.log h3{font-size:1.45rem;margin:0;line-height:1.2}.log p{margin:0;font-size:1.05rem;max-width:56ch}
+.band{background:var(--sun);color:var(--ink)}
+.band .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.band table{width:100%;border-collapse:collapse;font-size:1.08rem}
+.band td{padding:13px 0;border-top:2px solid var(--ink)}
+.band td:last-child{text-align:right;font-weight:800}
+form{display:grid;gap:16px;max-width:560px}label{display:grid;gap:6px;font-weight:700}
+input,select{font:inherit;padding:13px 14px;border:2px solid var(--field);border-radius:6px;background:#fff;width:100%;caret-color:var(--field)}
+#pesan{background:#e4ecd9;padding:14px;border-radius:6px;margin:0}
+footer{background:var(--field2);color:#cfd8c9;padding:30px clamp(20px,5vw,64px)}
+@media(max-width:820px){.hero .inner,.band .inner{grid-template-columns:minmax(0,1fr)}.lock{justify-self:start;max-width:220px}.log article{grid-template-columns:minmax(0,1fr);gap:8px}nav a:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header class="hero"><nav><span class="brand">Ruang Latih</span><span><a href="#silabus">Silabus</a><a href="#jadwal">Jadwal</a><a href="#daftar">Daftar kelas</a></span></nav>
+<div class="inner"><div><h1>Belajar menjaga akunmu, tanpa rasa takut.</h1>
+<p>Kelas keamanan siber untuk pemula. Kita mulai dari kebiasaan kecil yang paling sering jadi pintu masuk penipuan.</p>
+<a class="btn" href="#daftar">Daftar kelas</a></div>
+<svg class="lock" viewBox="0 0 200 240" role="img" aria-label="Ilustrasi gembok terbuka"><path d="M55 105V70a45 45 0 0 1 88-14" fill="none" stroke="#f2b63c" stroke-width="16" stroke-linecap="round"/><rect x="32" y="102" width="136" height="112" rx="14" fill="#f7f3e3"/><circle cx="100" cy="146" r="17" fill="#0d3b2e"/><rect x="93" y="152" width="14" height="34" rx="7" fill="#0d3b2e"/></svg>
+</div></header>
+<section id="silabus"><div class="inner"><h2>Silabus contoh</h2>
+<p class="lead">Urutan belajarnya mengikuti risiko yang paling dekat dengan hidup sehari hari. Materi final dapat disesuaikan dengan kebutuhan peserta.</p>
+<div class="log"><article><h3>Kata sandi yang kuat</h3><p>Membuat kata sandi panjang, memakai pengelola kata sandi, dan menyalakan verifikasi dua langkah.</p></article><article><h3>Mengenali phishing</h3><p>Membaca tanda pesan palsu, memeriksa alamat pengirim, dan berhenti sebelum mengeklik tautan.</p></article><article><h3>Perangkat dan wifi</h3><p>Memperbarui perangkat, mengunci layar, dan berhati hati di jaringan wifi umum.</p></article><article><h3>Privasi akun</h3><p>Meninjau izin aplikasi, membatasi data yang dibagikan, dan mencadangkan data penting.</p></article><article><h3>Praktik di lab aman</h3><p>Berlatih di lingkungan contoh yang aman, bukan di akun atau sistem milik orang lain.</p></article></div></div></section>
+<section class="band" id="jadwal"><div class="inner">
+<div><h2>Contoh jadwal</h2><p style="max-width:46ch;font-size:1.08rem">Pilih ritme yang masuk akal untukmu. Hari dan jam final diumumkan sebelum kelas dibuka, jadi jadwal ini belum janji.</p></div>
+<table><tr><td>Malam hari kerja</td><td>Senin</td></tr>
+<tr><td>Malam hari kerja</td><td>Rabu</td></tr>
+<tr><td>Pagi akhir pekan</td><td>Sabtu</td></tr></table>
+</div></section>
+<section id="daftar"><div class="inner"><h2>Daftar kelas</h2>
+<p class="lead">Nama Ruang Latih adalah contoh. Formulir ini menunjukkan alur pendaftaran dan belum terhubung ke sistem sungguhan.</p>
+<form><label>Nama lengkap<input name="nama" autocomplete="name" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Pilihan jadwal contoh<select name="jadwal"><option>Senin malam</option><option>Rabu malam</option><option>Sabtu pagi</option></select></label>
+<button class="btn" type="submit">Kirim pendaftaran</button>
+<p id="pesan" hidden role="status"></p></form></div></section>
+<footer>Ruang Latih, contoh halaman kelas keamanan siber untuk pemula.</footer>
+<script>document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('pesan');m.textContent='Terima kasih. Ini contoh formulir dan belum terhubung ke pendaftaran sungguhan.';m.hidden=false;});</script></body></html>

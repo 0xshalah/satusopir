@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aplikasi lari dengan rute komunitas dan catatan lari."><title>RuteLari, rute lari komunitas</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css"></head>
+<body><header class="wrap"><nav><a class="wordmark" href="#">RuteLari</a>
+<div class="navlinks"><a href="#rute">Rute</a><a href="#catatan">Catatan</a><a class="btn" href="#unduh">Unduh aplikasi</a></div></nav></header>
+<main>
+<section class="wrap hero" id="hero"><div class="grid">
+<div><h1>Lari di rute yang dikenal komunitas.</h1>
+<p class="lead">Pilih rute komunitas, baca catatan pelari lain, lalu mulai dari titik kumpul.</p>
+<p><a class="btn" href="#unduh">Unduh RuteLari</a> <a class="btn ghost" href="#rute">Lihat rute contoh</a></p>
+<p class="muted">Peta, rute, dan catatan di halaman ini contoh atau simulasi.</p></div>
+<div class="panel" id="rute"><svg viewBox="0 0 640 460" role="img" aria-label="Peta contoh rute lari komunitas" class="map">
+<rect width="640" height="460" class="map-bg"/>
+<path d="M-20 360 C140 300 220 400 380 330 S580 210 680 250" class="river"/>
+<g class="streets"><path d="M40 0 V460"/><path d="M170 0 V460"/><path d="M320 0 V460"/><path d="M470 0 V460"/><path d="M590 0 V460"/>
+<path d="M0 80 H640"/><path d="M0 190 H640"/><path d="M0 300 H640"/><path d="M0 400 H640"/>
+<path d="M0 430 L640 40"/><path d="M0 40 L520 460"/></g>
+<g class="blocks"><rect x="58" y="98" width="92" height="72" rx="10"/><rect x="340" y="98" width="108" height="72" rx="10"/>
+<rect x="188" y="318" width="108" height="62" rx="10"/><rect x="488" y="318" width="82" height="62" rx="10"/></g>
+<path id="routePath" d="M92 392 C150 300 128 250 210 218 C300 184 330 250 420 196 C490 154 500 104 566 78" class="route"/>
+<circle cx="92" cy="392" r="13" class="pin-start"/><circle cx="566" cy="78" r="13" class="pin-end"/>
+<text x="76" y="428" class="map-label">Mulai</text><text x="528" y="54" class="map-label">Selesai</text>
+<text x="352" y="352" class="map-label">Sungai contoh</text></svg>
+<div class="note" id="catatan"><strong id="noteTitle">Lingkar Taman Contoh</strong>
+<p id="noteText">Catatan contoh: mulai pelan, dua putaran taman, berhenti untuk minum di titik kumpul.</p></div>
+<div class="route-list" role="group" aria-label="Pilih rute contoh"><button type="button" class="route-item" data-route="0"><span><strong>Lingkar Taman Contoh</strong><small>Jalur datar mengelilingi taman, cocok untuk lari santai pagi.</small></span><span class="tag">Rute contoh</span></button><button type="button" class="route-item" data-route="1"><span><strong>Tepi Sungai Contoh</strong><small>Jalur lurus di tepi sungai dengan titik kumpul di jembatan contoh.</small></span><span class="tag">Rute contoh</span></button><button type="button" class="route-item" data-route="2"><span><strong>Bukit Kecil Contoh</strong><small>Tanjakan pendek berulang untuk latihan kekuatan kaki.</small></span><span class="tag">Rute contoh</span></button></div></div>
+</div></section>
+<section class="wrap" id="cara-lama"><h2>Dulu rute ditanya satu satu</h2>
+<p class="lead">Jalur yang enak hanya diketahui orang yang pernah melewatinya. Sekarang rute dan catatannya terkumpul.</p></section>
+<section class="wrap"><div class="cols">
+<div><h2>Sekarang rute terkumpul di satu peta</h2><p>Pelari membagikan jalur yang mereka kenal beserta titik kumpulnya.</p></div>
+<div><h2>Catatan sesudah lari</h2><p>Tulis keadaan jalan supaya pilihan rute berikutnya lebih gampang.</p></div>
+<div><h2>Peta yang terbaca</h2><p>Garis rute, titik mulai, dan titik selesai terlihat dalam sekali lihat.</p></div></div></section>
+<section class="wrap" id="unduh"><div class="cta"><h2>Unduh, pilih rute, mulai lari.</h2>
+<p class="lead">Bawa rute komunitas dan catatan larimu dalam satu aplikasi.</p>
+<p><a class="btn" href="#unduh">Unduh aplikasi</a></p></div></section>
+</main>
+<footer><div class="wrap">RuteLari. Halaman contoh benchmark. Nama rute dan catatan adalah simulasi, bukan data pengguna nyata.</div></footer><script>
+const notes=[["Lingkar Taman Contoh","Catatan contoh: mulai pelan, dua putaran taman, berhenti untuk minum di titik kumpul."],
+["Tepi Sungai Contoh","Catatan contoh: jalur lurus, angin terasa di dekat jembatan, pulang lewat jalan yang sama."],
+["Bukit Kecil Contoh","Catatan contoh: tanjakan pendek diulang, turun dengan langkah kecil dan santai."]];
+const paths=["M92 392 C150 300 128 250 210 218 C300 184 330 250 420 196 C490 154 500 104 566 78",
+"M70 410 C190 380 260 330 350 300 C450 268 520 210 580 120",
+"M100 400 C180 320 150 260 240 300 C330 340 360 210 450 240 C520 262 540 150 575 85"];
+document.querySelectorAll("[data-route]").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("[data-route]").forEach(x=>x.classList.toggle("active",x===b));
+ const i=+b.dataset.route;const p=document.getElementById("routePath");if(p)p.setAttribute("d",paths[i]);
+ const t=document.getElementById("noteTitle"),n=document.getElementById("noteText");
+ if(t)t.textContent=notes[i][0];if(n)n.textContent=notes[i][1];}));
+const first=document.querySelector("[data-route]");if(first)first.classList.add("active");
+</script></body></html>

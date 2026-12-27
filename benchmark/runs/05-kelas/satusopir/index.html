@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Kelas keamanan siber untuk pemula dengan silabus dan jadwal contoh. Daftar kelas di halaman ini.">
+<title>Siaga Akun, kelas keamanan siber untuk pemula</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap">
+<nav><span class="brand">Siaga Akun</span><span class="links"><a href="#silabus">Silabus</a><a href="#jadwal">Jadwal</a><a href="#daftar">Daftar kelas</a></span></nav>
+<header class="hero"><div>
+<h1>Akun aman itu kebiasaan, bukan bakat.</h1>
+<p>Kelas keamanan siber untuk pemula, mulai dari kebiasaan harian.</p>
+<a class="btn" href="#daftar">Daftar kelas</a></div>
+<div class="check"><h2>Yang akan kamu bereskan</h2><ul>
+<li><span class="box done"></span><span>Kata sandi panjang dan verifikasi dua langkah</span></li>
+<li><span class="box"></span><span>Cara membaca pesan phishing sebelum mengeklik</span></li>
+<li><span class="box"></span><span>Izin aplikasi dan cadangan data penting</span></li>
+<li><span class="box"></span><span>Praktik di lab contoh yang aman</span></li>
+</ul></div></header>
+<section id="silabus"><h2 class="big">Silabus contoh</h2>
+<p class="sub">Lima topik berurutan dari yang paling sering dipakai. Materi final dapat berubah mengikuti kebutuhan peserta.</p>
+<ol class="seq"><li><span class="no">1</span><div><h3>Kata sandi yang kuat</h3><p>Membuat kata sandi panjang, memakai pengelola kata sandi, dan menyalakan verifikasi dua langkah.</p></div></li><li><span class="no">2</span><div><h3>Mengenali phishing</h3><p>Membaca tanda pesan palsu, memeriksa alamat pengirim, dan berhenti sebelum mengeklik tautan.</p></div></li><li><span class="no">3</span><div><h3>Perangkat dan wifi</h3><p>Memperbarui perangkat, mengunci layar, dan berhati hati di jaringan wifi umum.</p></div></li><li><span class="no">4</span><div><h3>Privasi akun</h3><p>Meninjau izin aplikasi, membatasi data yang dibagikan, dan mencadangkan data penting.</p></div></li><li><span class="no">5</span><div><h3>Praktik di lab aman</h3><p>Berlatih di lingkungan contoh yang aman, bukan di akun atau sistem milik orang lain.</p></div></li></ol></section>
+<section><div class="split">
+<div id="jadwal"><h2 class="big">Contoh jadwal</h2>
+<p class="sub">Hari dan jam final diumumkan sebelum kelas dibuka.</p>
+<table><tr><td>Malam hari kerja</td><td>Senin</td></tr>
+<tr><td>Malam hari kerja</td><td>Rabu</td></tr>
+<tr><td>Pagi akhir pekan</td><td>Sabtu</td></tr></table></div>
+<div id="daftar"><h2 class="big">Daftar kelas</h2>
+<p class="sub">Nama Siaga Akun adalah contoh. Formulir ini menunjukkan alur pendaftaran dan belum terhubung ke sistem sungguhan.</p>
+<form><label>Nama lengkap<input name="nama" autocomplete="name" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Pilihan jadwal contoh<select name="jadwal"><option>Senin malam</option><option>Rabu malam</option><option>Sabtu pagi</option></select></label>
+<button class="btn" type="submit">Kirim pendaftaran</button>
+<p id="pesan" hidden role="status"></p></form></div>
+</div></section>
+<footer>Siaga Akun, contoh halaman kelas keamanan siber untuk pemula.</footer>
+</div><script>document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('pesan');m.textContent='Terima kasih. Ini contoh formulir dan belum terhubung ke pendaftaran sungguhan.';m.hidden=false;});</script></body></html>

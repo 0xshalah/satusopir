@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- Impeccable, mode Persuade: dunia visual poster biru ultramarin dan kuning sinyal, lineup sebagai dinding nama. -->
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Festival musik kampus contoh dengan lineup dan jadwal panggung. Beli tiket di halaman ini.">
+<title>Senja di Lapangan, festival musik kampus</title>
+<style>
+:root{--biru:#1d2fb8;--biru-tua:#131f7d;--kuning:#ffd21f;--putih:#ffffff;--ink:#10131f;--garis:rgba(255,255,255,.35)}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:var(--biru);color:var(--putih);font-family:"Avenir Next",system-ui,-apple-system,sans-serif;line-height:1.55}
+a{color:inherit}:focus-visible{outline:3px solid var(--kuning);outline-offset:3px}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.1rem}
+.merek{font-weight:900;letter-spacing:-.01em;font-size:1.15rem}
+nav .tautan{display:flex;gap:1.3rem;align-items:center}nav .tautan a{text-decoration:none;font-weight:600}
+.btn{display:inline-block;background:var(--kuning);color:var(--ink);font-weight:800;padding:.85rem 1.6rem;
+border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:inherit}
+.btn:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+.hero{padding-block:clamp(2rem,6vw,4rem)}
+h1{font-size:clamp(3rem,10vw,7.5rem);line-height:.95;letter-spacing:-.03em;margin:0 0 1.1rem;overflow-wrap:break-word;min-width:0}
+h1 .kuning{color:var(--kuning)}
+.lead{font-size:clamp(1.05rem,2vw,1.3rem);max-width:34rem;margin:0 0 1.7rem}
+.dinding{border-top:3px solid var(--putih);margin-top:clamp(2rem,5vw,3rem)}
+.dinding p{margin:0;padding:.55rem 0;border-bottom:1px solid var(--garis);
+font-size:clamp(2rem,6.5vw,4.6rem);font-weight:900;letter-spacing:-.03em;line-height:1.05;text-transform:uppercase}
+.dinding p:nth-child(even){color:var(--kuning)}
+.dinding small{display:block;font-size:1rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--putih);margin-top:.2rem}
+section{padding-block:clamp(2.5rem,6vw,4.5rem)}
+h2{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.02em;line-height:1.05;margin:0 0 1rem;overflow-wrap:break-word;min-width:0}
+.jadwal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,3rem);margin-top:1.5rem}
+.panggung{background:var(--biru-tua);border-radius:18px;padding:clamp(1.2rem,3vw,2rem)}
+.panggung h3{margin:0 0 1rem;font-size:1.35rem;color:var(--kuning)}
+.panggung ol{list-style:none;margin:0;padding:0}
+.panggung li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid var(--garis)}
+.panggung li span:last-child{white-space:nowrap;opacity:.85}
+.beli{background:var(--putih);color:var(--ink)}
+.beli .btn{background:var(--biru);color:var(--putih)}
+form{display:grid;gap:1rem;max-width:32rem;margin-top:1.4rem}
+label{display:grid;gap:.35rem;font-weight:700}
+input,select{font:inherit;padding:.8rem;border:2px solid var(--ink);border-radius:12px;width:100%;background:var(--putih)}
+footer{padding-block:2.5rem;border-top:1px solid var(--garis)}
+@media(max-width:700px){.jadwal{grid-template-columns:minmax(0,1fr)}nav .tautan a:not(.btn){display:none}
+.panggung li{flex-direction:column;gap:.1rem}.panggung li span:last-child{white-space:normal}}
+</style></head>
+<body>
+<div class="wrap">
+<nav><span class="merek">Senja di Lapangan</span>
+<span class="tautan"><a href="#lineup">Lineup</a><a href="#jadwal">Jadwal</a><a class="btn" href="#beli">Beli tiket</a></span></nav>
+<main>
+<header class="hero">
+<h1>Satu lapangan. <span class="kuning">Semua lagu.</span></h1>
+<p class="lead">Festival musik kampus contoh. Dua panggung, dari sore sampai malam, tanpa perlu pindah tempat.</p>
+<a class="btn" href="#beli">Beli tiket</a>
+<div class="dinding" id="lineup" aria-label="Lineup contoh">
+<p>Ruang Gema<small>Penutup malam di panggung utama</small></p>
+<p>Kala Pulang<small>Sesudah senja di panggung utama</small></p>
+<p>Teras Belakang<small>Menjelang senja di panggung utama</small></p>
+<p>Sore di Kantin<small>Pembuka sore di panggung utama</small></p>
+</div>
+<p>Nama acara dan semua penampil di atas contoh, bukan band nyata.</p>
+</header>
+<section id="jadwal">
+<h2>Jadwal panggung</h2>
+<p>Urutan tampil contoh. Tanggal, jam resmi, dan harga tiket diumumkan panitia, jadi tidak ditulis di sini.</p>
+<div class="jadwal">
+<div class="panggung"><h3>Panggung utama</h3><ol>
+<li><span>Sore di Kantin</span><span>Pembuka sore</span></li>
+<li><span>Teras Belakang</span><span>Menjelang senja</span></li>
+<li><span>Kala Pulang</span><span>Sesudah senja</span></li>
+<li><span>Ruang Gema</span><span>Penutup malam</span></li>
+</ol></div>
+<div class="panggung"><h3>Panggung akustik</h3><ol>
+<li><span>Dua Kursi Plastik</span><span>Sore</span></li>
+<li><span>Catatan Kuliah</span><span>Menjelang senja</span></li>
+<li><span>Lampu Koridor</span><span>Malam</span></li>
+<li><span>Semua penampil</span><span>Penutup bersama</span></li>
+</ol></div>
+</div>
+</section>
+</main>
+</div>
+<section class="beli" id="beli"><div class="wrap">
+<h2>Tiketmu menunggu.</h2>
+<p>Isi formulir contoh ini. Harga belum diumumkan dan data tidak dikirim ke mana pun.</p>
+<form id="form-tiket">
+<label>Nama lengkap<input name="nama" autocomplete="name" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label>Pilihan tiket<select name="pilihan"><option>Tiket reguler, harga menyusul</option><option>Tiket mahasiswa, harga menyusul</option></select></label>
+<button class="btn" type="submit">Lanjut beli tiket</button>
+<p id="status" role="status"></p>
+</form>
+</div></section>
+<div class="wrap"><footer>
+<p><strong>Senja di Lapangan</strong>, halaman contoh untuk benchmark. Penampil dan jadwal contoh.</p>
+</footer></div>
+<script>
+document.getElementById("form-tiket").addEventListener("submit",function(e){e.preventDefault();
+document.getElementById("status").textContent="Contoh alur selesai. Pada acara nyata, langkah berikutnya adalah pembayaran resmi panitia.";});
+</script>
+</body></html>
