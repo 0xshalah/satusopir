@@ -105,14 +105,47 @@ const diwaive = (aturan) => waiverSah.has(aturan);
     && hero.screenshot.every((s) => existsSync(join(dir, s)));
   cek('checkpoint-hero', !!(hero && urut && shotAda) || diwaive('checkpoint-hero'),
     hero ? `urut=${!!urut} screenshot=${!!shotAda}` : '.satusopir/hero.json tidak ada, hero tidak dicek duluan');
-  const review = baca('.satusopir/review-hasil.md') || '';
-  const ship = /^\s*ship\b/im.test(review);
-  const skor = ['hook', 'hierarki', 'signature', 'copy', 'craft', 'responsif']
-    .filter((k) => new RegExp(k, 'i').test(review)).length;
-  const hashReview = (review.match(/hash:\s*([0-9a-f]{16})/i) || [])[1];
-  const hashCocok = hashReview === hashKini;
-  cek('review', (ship && skor >= 4 && hashCocok) || diwaive('review'),
-    review ? (ship ? `ship, ${skor} kriteria, hash=${hashCocok ? 'cocok' : 'KEDALUWARSA, halaman berubah sesudah ship'}` : 'verdict bukan ship, wajib review ulang sesudah perbaikan') : 'review-hasil.md tidak ada');
+  // Review bernomor review-1..3. Ada review-4 gagal, nomor loncat gagal.
+  // Baris pertama persis verdict, enam skor angka, minimum 6 untuk ship.
+  // Hash putaran sama dengan putaran bukan ship sebelumnya ditolak.
+  const putaran = [];
+  for (let n = 1; n <= 4; n++) {
+    const isi = baca(`.satusopir/review-${n}.md`);
+    if (isi !== null) putaran.push({ n, isi });
+  }
+  let reviewOk = false;
+  let reviewPesan = 'review-1.md tidak ada';
+  if (putaran.some((p) => p.n === 4)) {
+    reviewPesan = 'review-4.md ada, batas tiga putaran terlampaui';
+  } else if (putaran.length && putaran.some((p, i) => p.n !== i + 1)) {
+    reviewPesan = 'nomor putaran review loncat';
+  } else if (putaran.length) {
+    const parse = (isi) => {
+      const baris = isi.replace(/\r\n/g, '\n').split('\n');
+      const verdict = (baris[0] || '').trim().toLowerCase();
+      const skor = {};
+      for (const k of ['hook', 'hierarki', 'signature', 'copy', 'craft', 'responsif']) {
+        const cocok = [...isi.matchAll(new RegExp(`^${k}:\\s*(\\d{1,2})\\s*$`, 'gim'))];
+        skor[k] = cocok.length === 1 ? Number(cocok[0][1]) : null;
+      }
+      const hash = (isi.match(/^hash:\s*([0-9a-f]{16})\s*$/im) || [])[1];
+      const reviewer = (isi.match(/^reviewer:\s*(.+)$/im) || [])[1]?.trim();
+      const pembangun = (isi.match(/^pembangun:\s*(.+)$/im) || [])[1]?.trim();
+      return { verdict, skor, hash, reviewer, pembangun };
+    };
+    const hasilPutaran = putaran.map((p) => ({ ...p, ...parse(p.isi) }));
+    const terakhir = hasilPutaran[hasilPutaran.length - 1];
+    const skorSah = Object.values(terakhir.skor).every((v) => v !== null && v >= 1 && v <= 10);
+    const skorMin = skorSah && Math.min(...Object.values(terakhir.skor)) >= 6;
+    const peranSah = terakhir.reviewer && terakhir.pembangun
+      && terakhir.reviewer.toLowerCase() !== terakhir.pembangun.toLowerCase();
+    const hashDiulang = hasilPutaran.slice(0, -1)
+      .some((p) => p.verdict !== 'ship' && p.hash && p.hash === terakhir.hash);
+    reviewOk = terakhir.verdict === 'ship' && skorSah && skorMin
+      && terakhir.hash === hashKini && peranSah && !hashDiulang;
+    reviewPesan = `putaran ${terakhir.n} verdict=${terakhir.verdict} skor=${skorSah ? Math.min(...Object.values(terakhir.skor)) + '..' + Math.max(...Object.values(terakhir.skor)) : 'tidak sah'} hash=${terakhir.hash === hashKini ? 'cocok' : 'KEDALUWARSA'} peran=${peranSah ? 'berbeda' : 'SAMA ATAU KOSONG'}${hashDiulang ? ' hash sama dengan putaran bukan ship, ganti reviewer tanpa memperbaiki' : ''}`;
+  }
+  cek('review', reviewOk || diwaive('review'), reviewPesan);
   const logGlobalPath = process.env.SATU_LOG || join(homedir(), '.satusopir', 'log.json');
   let logGlobal = [];
   try { logGlobal = JSON.parse(readFileSync(logGlobalPath, 'utf8')); } catch { /* belum ada */ }

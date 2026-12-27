@@ -1,6 +1,6 @@
 {
   "nama": "satusopir",
-  "versi": "0.6.0",
+  "versi": "0.7.0",
   "deskripsi": "Satu sopir, dua pemeriksa, satu gerbang. Konduktor Hallmark, taste-skill, dan Impeccable untuk UI anti AI slop.",
   "pintu_masuk_agent": "AGENTS.md",
   "skill": "skills/satusopir/SKILL.md",

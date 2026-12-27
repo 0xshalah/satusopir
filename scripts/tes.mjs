@@ -49,5 +49,38 @@ if (process.env.SATU_IMPECCABLE) {
       `fail=${d.fail} kategori=${kode.slice(0, 5).join(',')}`);
   } catch { lapor('audit-slop-gagal', false, 'output bukan JSON'); }
 } else lapor('audit-slop-gagal', false, 'SATU_IMPECCABLE belum diset');
+// Review jahat harus ditolak gerbang.
+import { cpSync, readFileSync, writeFileSync } from 'node:fs';
+const jahat = (nama, ubah) => {
+  const dir = mkdtempSync(join(tmpdir(), 'satu-jahat-'));
+  cpSync(join(root, 'fixtures/hijau'), dir, { recursive: true });
+  ubah(dir);
+  const r = jalan(process.execPath, [join(root, 'scripts/selesai.mjs'), '--dir', dir], { SATU_LOG: log });
+  const barisReview = (r.stdout || '').split('\n').find((b) => b.includes('review')) || '';
+  lapor(nama, barisReview.startsWith('GAGAL'), barisReview.trim().slice(0, 90));
+};
+jahat('review-fix-nyempil-ship', (dir) => {
+  const p = join(dir, '.satusopir/review-1.md');
+  writeFileSync(p, readFileSync(p, 'utf8').replace(/^ship/, 'fix\nship'));
+});
+jahat('review-skor-rendah', (dir) => {
+  const p = join(dir, '.satusopir/review-1.md');
+  writeFileSync(p, readFileSync(p, 'utf8').replace('hook: 8', 'hook: 5'));
+});
+jahat('review-putaran-empat', (dir) => {
+  const isi = readFileSync(join(dir, '.satusopir/review-1.md'), 'utf8');
+  writeFileSync(join(dir, '.satusopir/review-2.md'), isi.replace(/^ship/, 'fix'));
+  writeFileSync(join(dir, '.satusopir/review-3.md'), isi.replace(/^ship/, 'fix'));
+  writeFileSync(join(dir, '.satusopir/review-4.md'), isi);
+});
+jahat('review-nama-sama', (dir) => {
+  const p = join(dir, '.satusopir/review-1.md');
+  writeFileSync(p, readFileSync(p, 'utf8').replace(/reviewer:.*/, 'reviewer: agent pembangun-fixture'));
+});
+jahat('review-ganti-tanpa-perbaiki', (dir) => {
+  const isi = readFileSync(join(dir, '.satusopir/review-1.md'), 'utf8');
+  writeFileSync(join(dir, '.satusopir/review-1.md'), isi.replace(/^ship/, 'fix'));
+  writeFileSync(join(dir, '.satusopir/review-2.md'), isi);
+});
 console.log(gagal ? `TES GAGAL: ${gagal}` : 'TES LOLOS semua');
 process.exit(gagal ? 1 : 0);

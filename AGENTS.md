@@ -43,7 +43,7 @@ menentukan selesai. Selesai artinya `selesai.mjs` lolos, bukan audit
        python3 scripts/shoot.py proyekku/index.html --out proyekku/.satusopir/shots
 
 6. Review oleh agent atau sesi yang tidak ikut membangun. Verdict
-   ship, fix, atau rebuild, disimpan di `.satusopir/review-hasil.md`
+   ship, fix, atau rebuild, disimpan di `.satusopir/review-1.md sampai review-3.md`
    beserta baris `hash: <hash dari metrics.json>`. Fix berarti review
    ulang sesudah perbaikan.
 
@@ -51,6 +51,22 @@ menentukan selesai. Selesai artinya `selesai.mjs` lolos, bukan audit
 
        node scripts/log.mjs tambah --proyek namaproyek --sopir hallmark --surface landing --tema T --bentuk B --signature S
        node scripts/selesai.mjs --dir proyekku
+
+## Deteksi peran review
+
+Sebelum membangun, nyatakan kemampuanmu: punya subagent, multi
+agent, atau tidak ada. Ada subagent atau agent lain yang tidak ikut
+membangun, wajib dipakai sebagai reviewer konteks segar, hanya
+menerima paket review dan screenshot. Tidak ada, berhenti di gerbang
+review, serahkan paket dan prompt siap tempel ke pengguna, dilarang
+menilai sendiri. Halaman yang menggantung selalu disertai paket dan
+prompt siap tempel.
+
+Reviewer menulis review-N.md sendiri bila bisa, prompt yang dikirim
+disimpan di .satusopir/review-prompt.md. Baris reviewer dan pembangun
+wajib berbeda, itu pengakuan yang mencegah kelalaian, bukan bukti
+kemerdekaan. Subagent model sama titik butanya mirip, untuk halaman
+penting seperti submission hackathon tetap sarankan mata manusia.
 
 ## Aturan yang tidak bisa ditawar
 

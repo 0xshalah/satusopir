@@ -1,7 +1,7 @@
 ---
 name: satusopir
 description: "Design, build, redesign, audit or polish a frontend with one locked driver and three checkers: Hallmark floor and themes, taste-skill direction and copy, Impeccable audit. Use for websites, landing pages, dashboards, portfolios and generic AI-looking UI."
-version: 0.6.0
+version: 0.7.0
 argument-hint: "[landing|dashboard|portfolio|product|redesign|audit] [target]"
 ---
 
@@ -91,6 +91,18 @@ Pengguna boleh memilih sopir lain di awal. Sesudah dikunci, tidak.
 Urutan menang: perintah pengguna, DESIGN.md terkunci, lantai
 aksesibilitas dan keamanan, arah sopir, saran auditor. Detail dan
 matriks bentrok ada di references/konflik.md.
+
+## Catatan v0.7
+
+- Verdict baris pertama persis, enam skor angka format hook: 8,
+  minimum 6 untuk ship, review bernomor 1 sampai 3, review-4 gagal,
+  nomor loncat gagal, hash sama dengan putaran bukan ship ditolak.
+- Paket review hanya fakta, audiens, aksi utama, tanpa Tone dan
+  Signature pembangun. Brief tanpa Fakta membuat review.mjs berhenti.
+- Deteksi peran di AGENTS.md: subagent wajib jadi reviewer, tanpa
+  subagent berhenti dan serahkan paket, dilarang menilai sendiri.
+- Verdict yang ambigu ditolak gerbang, pemalsuan sengaja tetap
+  bergantung pada kejujuran agent.
 
 ## Catatan v0.6
 

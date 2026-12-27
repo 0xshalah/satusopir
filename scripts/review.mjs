@@ -21,13 +21,27 @@ const metrics = baca(metricsPath);
 const audit = baca(auditPath);
 const brief = baca(briefPath);
 
+// Paket hanya fakta, audiens, aksi utama. Tone dan Signature pembangun
+// dibuang, reviewer menemukan signature sendiri dari screenshot.
+// Bagian tidak ditemukan berarti berhenti, jangan sertakan brief utuh.
+if (!brief) { console.error('brief.md tidak ada, paket review tidak dibuat'); process.exit(1); }
+const barisDiizinkan = brief.split('\n').filter((b) =>
+  /^(#|Surface:|Sopir:|Material:|Siapa:|Fakta:|Angka:|Audiens:|Aksi utama:)/.test(b.trim()));
+if (!barisDiizinkan.some((b) => /^Fakta:/.test(b.trim()))) {
+  console.error('brief.md tanpa baris Fakta:, paket review tidak dibuat');
+  process.exit(1);
+}
+const fakta = barisDiizinkan.join('\n');
 mkdirSync(join(dir, '.satusopir'), { recursive: true });
 const paket = `# Paket review SatuSopir
 
 Kamu reviewer konteks segar. Kamu tidak ikut membangun halaman ini.
 Nilai dari bukti di paket ini saja, bukan dari niat pembuatnya.
 Jawaban pertama harus satu kata: ship, fix, atau rebuild.
-Lalu skor 1 sampai 10 per kriteria dan tiga perbaikan terpenting.
+Lalu skor format persis hook: 8 untuk hook, hierarki, signature,
+copy, craft, responsif. Baris hash dari metrics, baris reviewer dan
+pembangun wajib berbeda. Tulis hasilmu sendiri ke review-N.md
+berikutnya, jangan timpa putaran lama.
 
 ## Rubrik
 
@@ -38,8 +52,8 @@ Lalu skor 1 sampai 10 per kriteria dan tiga perbaikan terpenting.
 5. Craft: token konsisten, focus terlihat, gerak sopan, kontras lolos?
 6. Responsif: aman di 320 sampai 1920, tanpa overflow?
 
-## Brief
-${brief || '(brief.md tidak ada, itu sendiri temuan)'}
+## Fakta untuk reviewer
+${fakta}
 
 ## Metrik screenshot
 ${metrics ? '```json\n' + metrics + '\n```' : '(belum ada, jalankan scripts/shoot.py dulu)'}
