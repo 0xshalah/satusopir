@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="InvoiceKu membantu usaha kecil melihat siapa sudah bayar dan siapa perlu diingatkan.">
+<title>InvoiceKu, tahu siapa sudah bayar</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="nav"><span class="wordmark">InvoiceKu</span><a class="btn btn-kecil" href="#daftar">Daftar</a></header>
+<main>
+<section class="hero" id="hero">
+<div>
+<h1>Tahu siapa sudah bayar.</h1>
+<p class="lead">Kirim invoice, lihat status bayar, kirim pengingat sopan satu ketukan.</p>
+<a class="btn" href="#daftar">Mulai catat invoice</a>
+</div>
+<div class="daftar-invoice" data-signature aria-label="Contoh daftar invoice">
+<div class="baris"><span>Warung Sari, katering</span><strong class="lunas">Lunas</strong></div>
+<div class="baris"><span>Bengkel Jaya, servis armada</span><strong class="menunggu">Menunggu</strong></div>
+<div class="baris"><span>Kopi Pagi, biji sangrai</span><strong class="telat">Telat 3 hari</strong></div>
+<div class="baris aksi"><span>Pengingat untuk Kopi Pagi siap dikirim</span><button type="button">Kirim pengingat</button></div>
+</div>
+</section>
+<section class="fitur" id="fitur">
+<h2>Dibuat untuk pemilik usaha yang mengerjakan semuanya sendiri</h2>
+<p>Status pembayaran terbaca dalam hitungan detik. Pengingat memakai bahasa yang sopan, bukan menagih dengan kasar. Catatan tersimpan rapi untuk laporan akhir bulan.</p>
+</section>
+<section id="daftar" class="daftar">
+<h2>Mulai dari invoice berikutnya</h2>
+<p>Buat akun, masukkan pelanggan pertama, kirim invoice pertama hari ini juga.</p>
+<form action="mailto:halo@invoiceku.example" method="post" enctype="text/plain"><label>Email usaha <input type="email" name="email" required></label> <button class="btn" type="submit">Email undangan saya</button></form>
+</section>
+</main>
+<footer><p>InvoiceKu, contoh halaman benchmark SatuSopir. Nama dan daftar di atas contoh, bukan pelanggan nyata.</p></footer>
+</body></html>

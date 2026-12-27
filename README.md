@@ -31,7 +31,7 @@ redesign dan audit Impeccable. Alasan dan buktinya di PRD.md.
 
 ## Status
 
-Tahap 2 selesai: router skill, init pengunci sopir, audit gabungan
+Tahap 3 selesai: router skill, init pengunci sopir, audit gabungan
 deduplikasi, harness screenshot bersama lima lebar, paket reviewer
-konteks segar, fixture slop untuk uji. Berikutnya log anti kembar dan
-benchmark 10 brief.
+konteks segar, log anti kembar, benchmark 10 brief dengan pilot brief
+01 terbangun. Berikutnya menjalankan benchmark penuh dan publikasi.

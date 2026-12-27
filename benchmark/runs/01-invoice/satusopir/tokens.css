@@ -1,0 +1,13 @@
+/* Kontrak token SatuSopir. Semua warna dan font lewat sini.
+   Sopir apa pun wajib membaca file ini, dilarang literal di luar token. */
+:root {
+  --paper: oklch(97% 0.01 90);
+  --ink: oklch(22% 0.02 90);
+  --accent: oklch(55% 0.16 35);
+  --font-display: "Figtree", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+  --radius: 14px;
+  --space: 8px;
+  --lunas: oklch(45% 0.14 150);
+  --menunggu: oklch(50% 0.12 80);
+}

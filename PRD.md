@@ -32,7 +32,7 @@ bentrok workflow.
 1. MVP: router, init pengunci, audit deduplikasi, fixture uji. Selesai.
 2. Harness screenshot bersama 320 sampai 1920, reviewer konteks segar. Selesai.
 3. Log anti kembar antar build, benchmark 10 brief tetap dibandingkan
-   buta melawan tiap skill sendirian.
+   buta melawan tiap skill sendirian. Infra dan pilot selesai, run penuh berikutnya.
 4. Sinkronisasi upstream terjadwal, rilis publik.
 
 ## Ukuran berhasil

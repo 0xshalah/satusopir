@@ -1,0 +1,12 @@
+[
+  {"id":"01-invoice","surface":"landing","brief":"Aplikasi invoice untuk usaha kecil, pemilik mengecek siapa sudah bayar, aksi daftar","material":"daftar invoice dengan status bayar"},
+  {"id":"02-kopi","surface":"landing","brief":"Kedai kopi sangrai sendiri di Batam, aksi pesan biji kopi","material":"foto biji dan jadwal sangrai"},
+  {"id":"03-portofolio","surface":"portfolio","brief":"Portofolio desainer produk, aksi hubungi untuk proyek","material":"tiga studi kasus"},
+  {"id":"04-dashboard","surface":"dashboard","brief":"Dashboard pemantauan server untuk tim kecil, aksi lihat insiden","material":"tabel layanan dan status"},
+  {"id":"05-kelas","surface":"landing","brief":"Kelas keamanan siber untuk pemula, aksi daftar kelas","material":"silabus dan jadwal"},
+  {"id":"06-resto","surface":"landing","brief":"Restoran keluarga, aksi reservasi meja","material":"menu dan foto ruangan"},
+  {"id":"07-aplikasi-lari","surface":"product","brief":"Aplikasi lari dengan rute komunitas, aksi unduh","material":"peta rute dan catatan lari"},
+  {"id":"08-arsip","surface":"product","brief":"Arsip dokumen hukum untuk kantor kecil, aksi coba demo","material":"daftar dokumen dan pencarian"},
+  {"id":"09-festival","surface":"landing","brief":"Festival musik kampus, aksi beli tiket","material":"lineup dan jadwal panggung"},
+  {"id":"10-redesign-bank","surface":"redesign","brief":"Redesign halaman produk tabungan bank daerah, aksi buka rekening","material":"isi halaman lama dipertahankan"}
+]
