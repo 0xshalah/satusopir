@@ -113,5 +113,22 @@ jahat('review-lima', (dir) => {
   const paket = readFileSync(join(dir, '.satusopir/review-packet.md'), 'utf8');
   lapor('paket-tanpa-signature', r.status === 0 && !paket.includes('KATAUNIKXYZ'));
 }
+{
+  const dir = mkdtempSync(join(tmpdir(), 'satu-init-'));
+  jalan(process.execPath, [join(root, 'scripts/init.mjs'), '--surface', 'landing', '--dir', dir]);
+  const r = jalan(process.execPath, [join(root, 'scripts/selesai.mjs'), '--dir', dir], { SATU_LOG: log });
+  const barisBrief = (r.stdout || '').split('\n').find((b) => b.includes('brief')) || '';
+  lapor('brief-template-ditolak', barisBrief.startsWith('GAGAL'), barisBrief.trim().slice(0, 80));
+}
+{
+  const dir = mkdtempSync(join(tmpdir(), 'satu-fakta-'));
+  cpSync(join(root, 'fixtures/hijau'), dir, { recursive: true });
+  const brief = readFileSync(join(dir, 'brief.md'), 'utf8')
+    .replace(/^Fakta:.*$/m, 'Fakta: baris pertama\n- rincian kedua KATAFAKTA\n- rincian ketiga');
+  writeFileSync(join(dir, 'brief.md'), brief);
+  const r = jalan(process.execPath, [join(root, 'scripts/review.mjs'), '--dir', dir]);
+  const paket = readFileSync(join(dir, '.satusopir/review-packet.md'), 'utf8');
+  lapor('paket-fakta-multibaris', r.status === 0 && paket.includes('KATAFAKTA'));
+}
 console.log(gagal ? `TES GAGAL: ${gagal}` : 'TES LOLOS semua');
 process.exit(gagal ? 1 : 0);

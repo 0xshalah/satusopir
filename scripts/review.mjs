@@ -25,8 +25,18 @@ const brief = baca(briefPath);
 // dibuang, reviewer menemukan signature sendiri dari screenshot.
 // Bagian tidak ditemukan berarti berhenti, jangan sertakan brief utuh.
 if (!brief) { console.error('brief.md tidak ada, paket review tidak dibuat'); process.exit(1); }
-const barisDiizinkan = brief.split('\n').filter((b) =>
-  /^(#|Surface:|Sopir:|Material:|Siapa:|Fakta:|Angka:|Audiens:|Aksi utama:)/.test(b.trim()));
+const barisDiizinkan = [];
+let dalamFakta = false;
+for (const b of brief.split('\n')) {
+  const bersih = b.trim();
+  if (/^Fakta:/.test(bersih)) { dalamFakta = true; barisDiizinkan.push(b); continue; }
+  if (/^(#|Surface:|Sopir:|Material:|Siapa:|Angka:|Audiens:|Aksi utama:|Tone|Signature)/.test(bersih)) {
+    dalamFakta = false;
+    if (!/^(Tone|Signature)/.test(bersih)) barisDiizinkan.push(b);
+    continue;
+  }
+  if (dalamFakta && bersih) barisDiizinkan.push(b);
+}
 if (!barisDiizinkan.some((b) => /^Fakta:/.test(b.trim()))) {
   console.error('brief.md tanpa baris Fakta:, paket review tidak dibuat');
   process.exit(1);

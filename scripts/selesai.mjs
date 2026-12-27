@@ -42,7 +42,7 @@ const diwaive = (aturan) => waiverSah.has(aturan);
 // 1. Brief terisi, bukan template.
 {
   const brief = baca('brief.md');
-  const placeholder = brief && /(ISI_|Material yang benar benar ada|Siapa yang memakai, apa yang mereka pedulikan)/.test(brief);
+  const placeholder = brief && /(ISI_|material yang benar benar ada|siapa yang memakai, apa yang mereka pedulikan|satu hal yang halaman ini harus membuat)/i.test(brief);
   cek('brief', !!brief && !placeholder, brief ? (placeholder ? 'brief.md masih template' : 'brief terisi') : 'brief.md tidak ada');
 }
 // 2. Undian arah atau waiver tercatat.
