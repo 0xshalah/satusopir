@@ -3,8 +3,8 @@
 // Hallmark sloplint + taste-skill copy-lint ter-vendor. Impeccable detect
 // dipakai bila env SATU_IMPECCABLE menunjuk ke script impeccable-nya.
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -41,7 +41,7 @@ const SEV = { FAIL: 3, REFLEX: 2, WARN: 1, warning: 2, advisory: 1 };
 const temuan = new Map();
 function catat(sumber, sev, kode, teks) {
   const kat = kategori(kode, teks);
-  const kunci = `${kat}`;
+  const kunci = kode === 'literal-warna' ? `${kat}:${teks.split(' ')[0]}` : `${kat}`;
   const lama = temuan.get(kunci);
   const baru = { kategori: kat, severity: sev, kode, teks: teks.trim(), sumber: [sumber] };
   if (!lama) return temuan.set(kunci, baru);
@@ -73,7 +73,23 @@ if (html.length) {
     if (m) catat('taste', m[1], m[2], m[3]);
   }
 }
-// 3. Impeccable detect (opsional, dari checkout upstream)
+// 3. Literal warna di luar tokens.css. Warna baru boleh, asal masuk token
+// dulu. Menyelundupkan literal di CSS halaman adalah FAIL.
+{
+  const NAMA_WARNA = 'yellow|gold|crimson|tomato|orange|coral|salmon|khaki|beige|ivory|lavender|violet|indigo|magenta|fuchsia|pink|brown|maroon|olive|lime|teal|aqua|cyan|navy|silver|gray|grey|black|white|red|green|blue|purple';
+  const pola = new RegExp(`#[0-9a-f]{3,8}\\b|\\b(?:rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color-mix)\\s*\\(|:\\s*(?:${NAMA_WARNA})\\b`, 'i');
+  for (const f of files) {
+    if (basename(f) === 'tokens.css' || !existsSync(f)) continue;
+    const baris = readFileSync(f, 'utf8').split('\n');
+    baris.forEach((isi, i) => {
+      if (pola.test(isi) && !/var\(--/.test(isi.replace(pola, ''))) {
+        catat('satusopir', 'FAIL', 'literal-warna', `${f}:${i + 1} ${isi.trim().slice(0, 90)}`);
+      }
+    });
+  }
+}
+// 4. Impeccable detect. Wajib jalan: audit gagal keras kalau pemeriksa
+// ketiga tidak ada, bukan diam diam turun jadi dua pemeriksa.
 const imp = process.env.SATU_IMPECCABLE;
 let impeccableJalan = false;
 if (imp && existsSync(imp)) {
@@ -83,7 +99,11 @@ if (imp && existsSync(imp)) {
       catat('impeccable', t.severity === 'advisory' ? 'WARN' : 'REFLEX', t.antipattern, t.snippet || t.name);
     }
     impeccableJalan = true;
-  } catch { /* output bukan JSON, abaikan */ }
+  } catch { /* output bukan JSON, dianggap tidak jalan */ }
+}
+if (!impeccableJalan) {
+  catat('satusopir', 'FAIL', 'impeccable-tidak-jalan',
+    'pemeriksa ketiga wajib. Set SATU_IMPECCABLE ke script impeccable dari checkout upstream, atau catat waiver beralasan di .satusopir/waiver.json');
 }
 
 const daftar = [...temuan.values()].sort((a, b) => (SEV[b.severity] || 0) - (SEV[a.severity] || 0));

@@ -1,7 +1,7 @@
 ---
 name: satusopir
 description: "Design, build, redesign, audit or polish a frontend with one locked driver and three checkers: Hallmark floor and themes, taste-skill direction and copy, Impeccable audit. Use for websites, landing pages, dashboards, portfolios and generic AI-looking UI."
-version: 0.1.0
+version: 0.2.0
 argument-hint: "[landing|dashboard|portfolio|product|redesign|audit] [target]"
 ---
 
@@ -23,8 +23,12 @@ Impeccable. Bukti bentrok dan alasan desain ini ada di PRD.md repo.
    tidak boleh mengganti sistem terkunci.
 4. Fakta tidak dikarang. Angka, testimoni, dan logo yang tidak diberikan
    pengguna tidak muncul di halaman.
-5. Satu gerbang: `node scripts/audit.mjs <file>` harus 0 FAIL sebelum
-   selesai. WARN dijawab atau di-waive dengan alasan di DESIGN.md.
+5. Selesai artinya gerbang lolos: `node scripts/selesai.mjs --dir <proyek>`
+   memeriksa tujuh artefak, brief, arah, token, copy notes, audit tiga
+   pemeriksa, screenshot lima lebar, verdict ship, dan log anti kembar.
+   Audit 0 FAIL saja bukan garis finis. Waiver dicatat di
+   .satusopir/waiver.json dengan aturan, alasan, dan oleh siapa, lalu
+   dicetak gerbang apa adanya.
    FAIL yang menuntut fakta yang tidak ada di brief tidak diselesaikan
    dengan mengarang, tapi di-waive beralasan di DESIGN.md.
 6. Hero wajib bisa dicoba. Bila brief punya aksi, form aksi atau
@@ -64,12 +68,16 @@ Pengguna boleh memilih sopir lain di awal. Sesudah dikunci, tidak.
    brief. Satu file mandiri, CSS dan token tertanam, supaya halaman
    utuh di mana pun dibuka dan dinilai.
 5. **Audit gabungan.** `node scripts/audit.mjs` menjalankan sloplint
-   Hallmark, copy-lint taste-skill, dan detect Impeccable, lalu
-   menduplikasi temuan kembar jadi satu laporan. Perbaiki FAIL,
-   jawab atau waive WARN.
+   Hallmark, copy-lint taste-skill, pemeriksa literal warna di luar
+   tokens.css, dan detect Impeccable. Impeccable wajib jalan, audit
+   gagal keras tanpanya. Simpan hasilnya ke .satusopir/audit.json
+   dengan --json. Perbaiki FAIL, jawab atau waive WARN.
 6. **Review segar.** Reviewer yang tidak ikut membangun menilai
-   screenshot di lebar 320, 390, 768, 1440, 1920.
-7. **Log.** Catat tema, bentuk, dan signature ke `.satusopir/log.json`.
+   screenshot di lebar 320, 390, 768, 1440, 1920. Verdict fix berarti
+   wajib review segar kedua sesudah perbaikan. Selesai hanya dengan
+   verdict ship, disimpan di .satusopir/review-hasil.md.
+7. **Log dan gerbang.** Catat tema, bentuk, dan signature ke
+   `.satusopir/log.json`, lalu jalankan `node scripts/selesai.mjs`.
    Build berikutnya dilarang mengulang kombinasi yang sama.
 
 ## Penengah konflik

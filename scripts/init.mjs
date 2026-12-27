@@ -76,4 +76,65 @@ Diisi sesudah sopir mengundi arahnya. Satu arah, dicatat di sini, dikunci.
 ## Waiver
 Setiap WARN yang dipertahankan dicatat di sini dengan alasannya.
 `);
+
+mkdirSync(join(target, '.taste-skill'), { recursive: true });
+tulis('.taste-skill/copy.md', `# Copy notes: ISI_NAMA_BRAND
+
+## Fact sheet
+What it is: ISI
+Category: ISI
+For whom: ISI  Not for: ISI
+Instead today: ISI
+True difference: ISI
+Numbers: ISI
+People: ISI
+Odd true details: ISI
+Offer: ISI
+Products: ISI
+Assumed: ISI
+
+Asks:
+- ISI -> #ISI : go
+
+## Six questions, answered from the brief
+1. Who switched to them from what, and why? ISI
+2. The one number they would bet the business on? ISI
+3. The objection buyers raise most? ISI
+4. What are they bad at, or not for? ISI
+5. A strange true detail of how they work? ISI
+6. Three real customer messages? ISI
+
+## Story
+Shape: ISI
+Thread: ISI
+Turn: ISI
+Bookend: ISI
+Spine:
+- H1: ISI | beat: ISI | section: #ISI
+
+## Voice card
+Register: ISI
+Hero form: ISI
+Admission: ISI
+Enemy: ISI
+Customer words: ISI
+Pairs: ISI
+Person: ISI
+Humour: ISI
+House words: ISI
+Never: ISI
+Five seconds: ISI
+
+## Draft
+H1: ISI
+Lead: ISI
+Button: ISI
+Signature: ISI
+`);
+tulis('.satusopir/arah.json', JSON.stringify({
+  sopir, surface, tema: 'ISI', bentuk: 'ISI', signature: 'ISI',
+  seed: null, waiver: null,
+}, null, 2) + '\n');
+tulis('.satusopir/waiver.json', '[]\n');
+
 console.log(`SatuSopir siap. Sopir ${sopir} untuk ${surface}. Berikutnya: isi brief.md, lalu sopir mengundi arah.`);
