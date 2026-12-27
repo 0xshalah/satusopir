@@ -4,10 +4,10 @@
   "verdict": "fix",
   "skor": {
     "hook": 7,
-    "hierarki": 8,
+    "hierarki": 7,
     "signature": 8,
     "copy": 8,
-    "craft": 6,
-    "responsif": 7
+    "craft": 8,
+    "responsif": 8
   }
 }

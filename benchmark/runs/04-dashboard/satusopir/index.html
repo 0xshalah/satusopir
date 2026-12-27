@@ -3,93 +3,369 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Papan status server (simulasi)</title>
-<meta name="description" content="Dashboard pemantauan server contoh, papan status layanan dan insiden simulasi.">
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="style.css">
+<title>PantauServer, papan status tim kecil (simulasi)</title>
+<meta name="description" content="Dashboard pemantauan server simulasi untuk tim kecil, tabel layanan contoh dan daftar insiden contoh.">
+<style>
+/* Hallmark · genre: modern-minimal · theme: papan keberangkatan tinta hijau (sopir Hallmark, SatuSopir) · signature: tabel status raksasa di atas bidang tinta · material: tabel layanan dan status simulasi */
+:root{
+  --color-paper:#e9ede6;
+  --color-paper-2:#d7ded2;
+  --color-sheet:#f7f9f3;
+  --color-ink:#15211b;
+  --color-ink-2:#37463d;
+  --color-muted:#4f6055;
+  --color-line:#b9c6b6;
+  --color-panel:#14231c;
+  --color-panel-2:#1d3328;
+  --color-panel-line:#385244;
+  --color-panel-ink:#eef4e9;
+  --color-panel-muted:#b7c8b4;
+  --color-accent:#9c5200;
+  --color-accent-ink:#fff6e8;
+  --color-amber:#f0ad45;
+  --color-ok:#176b45;
+  --color-ok-terang:#63d69b;
+  --color-warn:#8f4d00;
+  --color-bad:#a52f22;
+  --color-bad-terang:#ff9a84;
+  --color-focus:#9c5200;
+  --font-display:"Avenir Next","Trebuchet MS",Verdana,sans-serif;
+  --font-body:"Avenir Next","Trebuchet MS",Verdana,sans-serif;
+  --font-mono:"SF Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--color-paper);color:var(--color-ink);
+  font-family:var(--font-body);font-size:1.0625rem;line-height:1.6;
+  scrollbar-color:var(--color-muted) var(--color-paper);
+  caret-color:var(--color-accent);
+}
+.wrap{width:min(78rem,100% - 2.5rem);margin-inline:auto}
+a{color:var(--color-accent);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px;border-radius:.25rem}
+::selection{background:var(--color-amber);color:var(--color-ink)}
+h1,h2,h3{font-family:var(--font-display);line-height:1.08;overflow-wrap:break-word;margin:0;text-wrap:balance}
+
+header{background:var(--color-panel);color:var(--color-panel-ink)}
+.bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 2rem;padding-block:1rem}
+.nama{font-family:var(--font-mono);font-size:1.25rem;font-weight:800;color:var(--color-panel-ink);text-decoration:none}
+.nama span{color:var(--color-amber)}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+nav a{color:var(--color-panel-muted);font-weight:700;text-decoration:none;padding-block:.25rem}
+nav a:hover{color:var(--color-amber);text-decoration:underline}
+
+.hero{padding-block:2.5rem 3.5rem}
+.simulasi{margin:0 0 1rem;color:var(--color-muted);font-weight:700}
+h1{font-size:clamp(2.625rem,6vw,4.25rem);letter-spacing:-.02em;max-width:20ch}
+.lede{font-size:1.25rem;line-height:1.5;color:var(--color-ink-2);max-width:40ch;margin:1.25rem 0 0}
+.kontrol{display:flex;flex-wrap:wrap;align-items:end;gap:1.25rem 2rem;margin-top:2rem}
+.saring p{margin:0 0 .625rem;font-weight:800}
+.tombol-saring{display:flex;flex-wrap:wrap;gap:.5rem}
+.tombol-saring button{
+  font:inherit;font-weight:700;white-space:nowrap;cursor:pointer;
+  padding:.6875rem 1.125rem;border:2px solid var(--color-ink);border-radius:999px;
+  background:transparent;color:var(--color-ink);
+  transition:background-color .18s ease-out,color .18s ease-out,transform .18s ease-out;
+}
+.tombol-saring button:hover{transform:translateY(-2px)}
+.tombol-saring button:active{transform:translateY(0)}
+.tombol-saring button[aria-pressed="true"]{box-shadow:inset 0 -.5rem 0 var(--color-paper-2);text-decoration:underline;text-decoration-color:var(--color-accent);text-decoration-thickness:3px;text-underline-offset:.3em}
+.tombol-saring button:disabled{cursor:not-allowed;background:var(--color-paper-2);color:var(--color-muted);border-color:var(--color-line)}
+.lihat-insiden{
+  display:inline-block;font-weight:800;white-space:nowrap;text-decoration:none;
+  background:var(--color-accent);color:var(--color-accent-ink);
+  border:2px solid var(--color-accent);border-radius:999px;padding:.875rem 1.75rem;
+  transition:transform .18s ease-out;
+}
+.lihat-insiden:hover{transform:translateY(-2px)}
+.lihat-insiden:active{transform:translateY(0)}
+
+/* Signature: tabel status layanan yang hidup, dominan di atas bidang tinta. */
+.papan{
+  margin-top:2.5rem;background:var(--color-panel);color:var(--color-panel-ink);
+  border:3px solid var(--color-panel);border-radius:1rem;
+  box-shadow:.75rem .75rem 0 var(--color-paper-2);
+  padding:1.5rem;
+}
+.papan-kepala{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 2rem}
+.papan-kepala h2{font-size:clamp(1.625rem,4.5vw,2.375rem)}
+.ringkasan{margin:0;font-family:var(--font-mono);color:var(--color-amber);font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:1.25rem}
+caption{text-align:left;color:var(--color-panel-muted);padding-bottom:.75rem}
+th,td{text-align:left;padding:1rem .75rem;border-top:2px solid var(--color-panel-line);vertical-align:baseline}
+thead th{font-family:var(--font-body);font-size:.9375rem;color:var(--color-panel-muted);border-top:0}
+tbody th{font-size:1.25rem;font-weight:800}
+td.catatan{color:var(--color-panel-muted);max-width:44ch}
+.status{font-family:var(--font-mono);font-weight:800;white-space:nowrap;font-size:1.0625rem}
+.status::before{content:"";display:inline-block;width:.75rem;height:.75rem;margin-right:.625rem;background:currentColor}
+.status.berjalan{color:var(--color-ok-terang)}
+.status.berjalan::before{border-radius:50%}
+.status.perhatian{color:var(--color-amber)}
+.status.perhatian::before{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.status.terganggu{color:var(--color-bad-terang)}
+.status.terganggu::before{border-radius:.125rem}
+tr[hidden]{display:none}
+
+section.blok{padding-block:3.5rem;border-top:2px solid var(--color-line)}
+.blok h2{font-size:clamp(2rem,5.5vw,3.125rem);max-width:22ch}
+.pengantar{color:var(--color-ink-2);max-width:62ch;margin:1rem 0 0;font-size:1.125rem}
+.banding{display:grid;gap:1.5rem;margin-top:2.5rem}
+.banding article{padding:1.75rem;border:2px solid var(--color-ink);background:var(--color-sheet)}
+.banding article.sekarang{background:var(--color-panel);color:var(--color-panel-ink)}
+.banding h3{font-size:1.5rem}
+.banding ul{margin:1rem 0 0;padding-left:1.25rem}
+.banding li{margin-top:.5rem}
+.banding .sekarang li{color:var(--color-panel-muted)}
+
+.insiden-panel{margin-top:2.5rem;border:3px solid var(--color-bad);background:var(--color-sheet);padding:1.75rem}
+.insiden-panel h3{font-size:1.625rem}
+.fakta{display:grid;gap:1.5rem;margin-top:1.5rem}
+.fakta h4{margin:0;font-size:1.0625rem}
+.fakta p{margin:.5rem 0 0;color:var(--color-ink-2);max-width:52ch}
+.tandai{
+  font:inherit;font-weight:800;white-space:nowrap;cursor:pointer;margin-top:1.75rem;
+  background:transparent;color:var(--color-bad);
+  border:2px solid var(--color-bad);border-radius:999px;padding:.75rem 1.5rem;
+  transition:background-color .18s ease-out,color .18s ease-out,transform .18s ease-out;
+}
+.tandai:hover{transform:translateY(-2px)}
+.tandai:active{transform:translateY(0)}
+.tandai:disabled{cursor:not-allowed;background:var(--color-paper-2);color:var(--color-muted);border-color:var(--color-line);transform:none}
+.status-baca{margin:1rem 0 0;font-weight:700;color:var(--color-ok);min-height:1.6em}
+
+.ceklist{list-style:none;margin:2.5rem 0 0;padding:0;max-width:46rem}
+.ceklist li{border-top:2px solid var(--color-line)}
+.ceklist label{display:flex;gap:1rem;align-items:flex-start;padding-block:1.125rem;cursor:pointer;font-weight:600}
+.ceklist input{width:1.5rem;height:1.5rem;margin-top:.1875rem;accent-color:var(--color-ok);flex:none}
+.ceklist small{display:block;color:var(--color-muted);font-weight:400;margin-top:.25rem}
+.progres{font-family:var(--font-mono);font-weight:800;color:var(--color-accent);margin:1.5rem 0 0}
+
+.penutup{background:var(--color-panel);color:var(--color-panel-ink);border-top:0}
+.penutup .pengantar{color:var(--color-panel-muted)}
+.penutup .lihat-insiden{margin-top:2rem;background:var(--color-amber);border-color:var(--color-amber);color:var(--color-ink)}
+footer{padding-block:2rem 3rem;color:var(--color-panel-muted);background:var(--color-panel)}
+footer p{margin:0;max-width:62ch;color:var(--color-panel-muted)}
+
+@media (max-width:55.99rem){
+  .bar{padding-block:.75rem;gap:.25rem 1rem}
+  nav a{padding-block:0}
+  .hero{padding-block:1.5rem 2.5rem}
+  h1{font-size:2.25rem}
+  .lede{margin-top:.875rem;font-size:1.125rem}
+  .kontrol{margin-top:1.25rem;gap:1rem}
+  .tombol-saring button{padding:.5625rem .875rem}
+  .lihat-insiden{padding:.75rem 1.375rem}
+  .papan{margin-top:1.5rem;padding:1.25rem 1rem}
+  caption{display:block;width:100%}
+  thead{display:none}
+  table,tbody,tr,th,td{display:block}
+  tbody tr{padding-block:1rem;border-top:2px solid var(--color-panel-line)}
+  tbody tr[hidden]{display:none}
+  th,td{border-top:0;padding:.1875rem 0}
+  tbody th{font-size:1.375rem}
+  .status{font-size:1.1875rem}
+}
+@media (min-width:56rem){
+  .banding{grid-template-columns:.85fr 1.15fr}
+  .fakta{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none}
+  .tombol-saring button:hover,.lihat-insiden:hover,.tandai:hover{transform:none}
+}
+</style>
 </head>
 <body>
-<header><div class="wrap bar">
-  <span class="merek">Pantau<span>Server</span></span>
-  <p class="simulasi">Data simulasi, bukan server nyata.</p>
-</div></header>
-
-<main class="wrap">
-  <div class="kepala">
-    <div>
-      <h1>Papan status tim kecil</h1>
-      <p class="ringkasan">Enam layanan contoh di papan bawah. Satu terganggu dan sedang ditangani, satu dalam pemeliharaan, empat berjalan. Angka hanya menghitung baris contoh.</p>
-    </div>
-    <a class="tombol" href="#insiden">Lihat insiden</a>
+<header>
+  <div class="wrap bar">
+    <a class="nama" href="#atas">PantauServer<span>.</span></a>
+    <nav aria-label="Utama">
+      <a href="#layanan">Layanan</a>
+      <a href="#insiden">Insiden</a>
+      <a href="#tindakan">Tindakan</a>
+    </nav>
   </div>
+</header>
 
-  <div class="plat">
-    <div class="plat-satu"><div class="angka">4</div><p>Layanan contoh berjalan</p></div>
-    <div class="plat-satu gelap"><div class="angka">1</div><p>Layanan contoh terganggu</p></div>
-    <div class="plat-satu"><div class="angka">1</div><p>Layanan contoh dalam pemeliharaan</p></div>
-  </div>
+<main id="atas">
+  <section class="wrap hero" id="hero" aria-labelledby="judul">
+    <p class="simulasi">Simulasi, semua layanannya contoh.</p>
+    <h1 id="judul">Satu layanan terganggu, sisanya terlihat.</h1>
+    <p class="lede">Papan status contoh untuk tim kecil yang menjaga layanan.</p>
 
-  <section class="papan" id="layanan" aria-labelledby="judul-layanan">
-    <div class="papan-kepala">
-      <h2 id="judul-layanan">Layanan dan status contoh</h2>
-      <div class="saring" role="group" aria-label="Saring menurut status">
-        <button type="button" data-saring="semua" aria-pressed="true">Semua</button>
-        <button type="button" data-saring="berjalan" aria-pressed="false">Berjalan</button>
-        <button type="button" data-saring="terganggu" aria-pressed="false">Terganggu</button>
-        <button type="button" data-saring="pemeliharaan" aria-pressed="false">Pemeliharaan</button>
+    <div class="kontrol">
+      <div class="saring">
+        <p id="label-saring">Saring status layanan contoh</p>
+        <div class="tombol-saring" role="group" aria-labelledby="label-saring">
+          <button type="button" data-saring="semua" aria-pressed="true">Semua</button>
+          <button type="button" data-saring="berjalan" aria-pressed="false">Berjalan</button>
+          <button type="button" data-saring="perhatian" aria-pressed="false">Perlu perhatian</button>
+          <button type="button" data-saring="terganggu" aria-pressed="false">Terganggu</button>
+        </div>
       </div>
+      <a class="lihat-insiden" href="#insiden">Lihat insiden</a>
     </div>
-    <div class="gulir">
-    <table>
-      <thead><tr><th scope="col">Layanan</th><th scope="col">Status</th><th scope="col">Pemeriksaan terakhir</th><th scope="col">Catatan</th></tr></thead>
-      <tbody id="badan-tabel">
-        <tr data-status="berjalan"><td class="layanan">API utama</td><td><span class="status ok">Berjalan</span></td><td>Contoh, berhasil</td><td class="catatan">Tidak ada catatan.</td></tr>
-        <tr data-status="berjalan"><td class="layanan">Situs web</td><td><span class="status ok">Berjalan</span></td><td>Contoh, berhasil</td><td class="catatan">Tidak ada catatan.</td></tr>
-        <tr data-status="terganggu"><td class="layanan">Basis data</td><td><span class="status bad">Terganggu</span></td><td>Contoh, gagal</td><td class="catatan">Koneksi lambat, sedang ditangani. Lihat insiden.</td></tr>
-        <tr data-status="berjalan"><td class="layanan">Antrean pekerjaan</td><td><span class="status ok">Berjalan</span></td><td>Contoh, berhasil</td><td class="catatan">Sebagian tugas menunggu basis data pulih.</td></tr>
-        <tr data-status="pemeliharaan"><td class="layanan">Penyimpanan berkas</td><td><span class="status warn">Pemeliharaan</span></td><td>Contoh, terjadwal</td><td class="catatan">Pemeliharaan terjadwal contoh.</td></tr>
-        <tr data-status="berjalan"><td class="layanan">Notifikasi</td><td><span class="status ok">Berjalan</span></td><td>Contoh, berhasil</td><td class="catatan">Tidak ada catatan.</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p class="kosong" id="kosong">Tidak ada layanan contoh dengan status itu.</p>
+
+    <section class="papan" id="layanan" aria-label="Tabel layanan contoh">
+      <div class="papan-kepala">
+        <h2>Enam baris status dalam satu papan</h2>
+        <p class="ringkasan" id="ringkasan" aria-live="polite">6 layanan contoh, 1 terganggu</p>
+      </div>
+      <table>
+        <caption>Status ditulis dengan kata dan bentuk, bukan warna saja.</caption>
+        <thead>
+          <tr><th scope="col">Layanan contoh</th><th scope="col">Status</th><th scope="col">Catatan contoh</th></tr>
+        </thead>
+        <tbody id="isi-tabel">
+          <tr data-status="berjalan">
+            <th scope="row">Situs utama</th>
+            <td class="status berjalan">Berjalan</td>
+            <td class="catatan">Halaman contoh terbuka seperti biasa.</td>
+          </tr>
+          <tr data-status="berjalan">
+            <th scope="row">API masuk</th>
+            <td class="status berjalan">Berjalan</td>
+            <td class="catatan">Permintaan contoh diterima dan dijawab.</td>
+          </tr>
+          <tr data-status="terganggu">
+            <th scope="row">Basis data</th>
+            <td class="status terganggu">Terganggu</td>
+            <td class="catatan">Koneksi contoh terputus, petugas contoh sedang memeriksa.</td>
+          </tr>
+          <tr data-status="perhatian">
+            <th scope="row">Antrean email</th>
+            <td class="status perhatian">Perlu perhatian</td>
+            <td class="catatan">Antrean contoh menumpuk selagi basis data terganggu.</td>
+          </tr>
+          <tr data-status="berjalan">
+            <th scope="row">Penyimpanan berkas</th>
+            <td class="status berjalan">Berjalan</td>
+            <td class="catatan">Berkas contoh bisa dibuka dan disimpan.</td>
+          </tr>
+          <tr data-status="berjalan">
+            <th scope="row">Pekerja latar</th>
+            <td class="status berjalan">Berjalan</td>
+            <td class="catatan">Tugas contoh selesai tanpa menunggu basis data.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
   </section>
 
-  <section class="insiden-panel" id="insiden" aria-labelledby="judul-insiden">
-    <div class="papan-kepala"><h2 id="judul-insiden">Insiden contoh</h2></div>
-    <ul class="insiden">
-      <li>
-        <div><h3>Basis data terganggu</h3><p>Petugas contoh memeriksa koneksi. Dampak contoh: sebagian tugas antrean menunggu.</p></div>
-        <span class="status bad">Sedang ditangani</span>
-      </li>
-      <li>
-        <div><h3>Penyimpanan berkas masuk pemeliharaan</h3><p>Terjadwal contoh. Unggahan contoh dialihkan sementara.</p></div>
-        <span class="status warn">Terjadwal</span>
-      </li>
-      <li>
-        <div><h3>Insiden contoh sebelumnya</h3><p>Ditutup sesudah pemeriksaan ulang contoh.</p></div>
-        <span class="status ok">Selesai</span>
-      </li>
-    </ul>
+  <section class="blok" id="cara-lama" aria-labelledby="judul-lama">
+    <div class="wrap">
+      <h2 id="judul-lama">Dulu diperiksa bergantian, satu satu</h2>
+      <p class="pengantar">Tanpa papan bersama, tim kecil contoh ini membuka tiap layanan bergantian dan menebak mana yang lebih dulu bermasalah.</p>
+      <div class="banding">
+        <article>
+          <h3>Cara lama contoh</h3>
+          <ul>
+            <li>Status tersebar di tempat yang berbeda beda.</li>
+            <li>Yang terganggu ketahuan paling akhir.</li>
+            <li>Catatan tindakan hilang di percakapan.</li>
+          </ul>
+        </article>
+        <article class="sekarang">
+          <h3>Dengan papan ini</h3>
+          <ul>
+            <li>Enam layanan contoh terlihat dalam satu pandangan.</li>
+            <li>Yang terganggu ditulis paling tegas, bukan paling kecil.</li>
+            <li>Insiden dan tindakan berikutnya menempel pada statusnya.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok" id="insiden" aria-labelledby="judul-insiden">
+    <div class="wrap">
+      <h2 id="judul-insiden">Insiden basis data contoh sedang ditangani</h2>
+      <p class="pengantar">Ini satu satunya insiden aktif pada simulasi ini. Yang belum diketahui ditulis apa adanya, tidak ditutup tebakan.</p>
+      <div class="insiden-panel">
+        <h3>Basis data contoh terganggu</h3>
+        <div class="fakta">
+          <div>
+            <h4>Yang diketahui</h4>
+            <p>Koneksi contoh terputus dan antrean email contoh ikut menumpuk. Layanan contoh lain tetap berjalan.</p>
+          </div>
+          <div>
+            <h4>Yang belum diketahui</h4>
+            <p>Penyebab putusnya koneksi contoh belum ditemukan. Papan ini tidak mengarang sebab atau waktu pulih.</p>
+          </div>
+          <div>
+            <h4>Tindakan berikutnya</h4>
+            <p>Petugas contoh memeriksa koneksi basis data, lalu memperbarui catatan insiden ini untuk timnya.</p>
+          </div>
+        </div>
+        <button class="tandai" id="tandai-baca" type="button">Tandai sudah dibaca</button>
+        <p class="status-baca" id="status-baca" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok" id="tindakan" aria-labelledby="judul-tindakan">
+    <div class="wrap">
+      <h2 id="judul-tindakan">Sesudah ini, antrean email yang diawasi</h2>
+      <p class="pengantar">Daftar tindakan contoh untuk petugas jaga. Centang yang sudah dikerjakan, kemajuannya terhitung di halaman ini saja.</p>
+      <ul class="ceklist" id="ceklist">
+        <li><label><input type="checkbox"> Periksa koneksi basis data contoh
+          <small>Catat hasilnya pada insiden, termasuk bila belum ketemu sebabnya.</small></label></li>
+        <li><label><input type="checkbox"> Awasi antrean email contoh
+          <small>Pastikan antrean menyusut sesudah basis data contoh pulih.</small></label></li>
+        <li><label><input type="checkbox"> Kabari tim kecil contoh
+          <small>Satu kabar singkat: apa yang terganggu, apa tindakan berikutnya.</small></label></li>
+      </ul>
+      <p class="progres" id="progres" aria-live="polite">0 dari 3 tindakan contoh selesai</p>
+    </div>
+  </section>
+
+  <section class="blok penutup" id="penutup" aria-labelledby="judul-penutup">
+    <div class="wrap">
+      <h2 id="judul-penutup">Simulasi ini bukan server nyata</h2>
+      <p class="pengantar">Semua layanan, status, dan insiden di halaman ini simulasi untuk menunjukkan bentuk papannya. Tidak ada metrik, waktu aktif, atau latensi karangan di sini.</p>
+      <a class="lihat-insiden" href="#insiden">Lihat insiden</a>
+    </div>
   </section>
 </main>
 
-<footer><div class="wrap">Halaman contoh untuk benchmark desain. Layanan, status, dan insiden simulasi, tanpa metrik server nyata.</div></footer>
+<footer>
+  <div class="wrap">
+    <p>PantauServer adalah nama contoh. Dashboard simulasi ini dibuat untuk tim kecil yang ingin melihat status layanannya dalam satu pandangan.</p>
+  </div>
+</footer>
+
 <script>
-const baris=[...document.querySelectorAll("#badan-tabel tr")];
-const kosong=document.getElementById("kosong");
-document.querySelectorAll("[data-saring]").forEach(b=>{
-  b.addEventListener("click",()=>{
-    document.querySelectorAll("[data-saring]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
-    let tampil=0;
-    baris.forEach(r=>{
-      const cocok=b.dataset.saring==="semua"||r.dataset.status===b.dataset.saring;
-      r.style.display=cocok?"":"none";
-      if(cocok)tampil++;
+const baris = [...document.querySelectorAll("#isi-tabel tr")];
+const ringkasan = document.getElementById("ringkasan");
+document.querySelectorAll("[data-saring]").forEach((tombol) => {
+  tombol.addEventListener("click", () => {
+    const pilihan = tombol.dataset.saring;
+    document.querySelectorAll("[data-saring]").forEach((b) => b.setAttribute("aria-pressed", String(b === tombol)));
+    let tampil = 0;
+    baris.forEach((tr) => {
+      const cocok = pilihan === "semua" || tr.dataset.status === pilihan;
+      tr.hidden = !cocok;
+      if (cocok) tampil += 1;
     });
-    kosong.style.display=tampil?"none":"block";
+    ringkasan.textContent = pilihan === "semua"
+      ? "6 layanan contoh, 1 terganggu"
+      : "Menampilkan " + tampil + " dari 6 layanan contoh";
   });
 });
+document.getElementById("tandai-baca").addEventListener("click", (e) => {
+  e.target.disabled = true;
+  e.target.textContent = "Sudah dibaca";
+  document.getElementById("status-baca").textContent = "Insiden contoh ditandai sudah dibaca di halaman ini.";
+});
+const kotak = [...document.querySelectorAll("#ceklist input")];
+kotak.forEach((input) => input.addEventListener("change", () => {
+  const selesai = kotak.filter((k) => k.checked).length;
+  document.getElementById("progres").textContent =
+    selesai + " dari 3 tindakan contoh selesai";
+}));
 </script>
 </body>
 </html>

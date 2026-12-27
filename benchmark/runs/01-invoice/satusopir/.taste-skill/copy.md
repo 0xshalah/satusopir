@@ -11,7 +11,8 @@ People: tidak ada
 Odd true details: pemilik mengecek chat satu satu untuk tahu siapa sudah bayar
 Offer: daftar dan mulai catat invoice
 Products: invoice, pengingat pembayaran, catatan akhir bulan
-Assumed: nama InvoiceKu dan daftar contoh, diberi label contoh di footer
+Assumed: nama InvoiceKu dan daftar contoh, diberi label contoh di halaman
+Client must supply: alamat email penerima form pendaftaran yang nyata (endpoint form), sekarang memakai halo@invoiceku.example
 
 Asks:
 - daftar -> #daftar : send
@@ -30,11 +31,11 @@ Thread: daftar invoice Warung Sari, Bengkel Jaya, Kopi Pagi
 Turn: #daftar | aksi | pengunjung mulai mencatat | axis: ragu -> mulai
 Bookend: penutup membawa kembali invoice berikutnya
 Spine:
-- H1: Tahu siapa sudah bayar. | beat: pain | section: #hero
-- Cara lama mengecek chat | beat: old-way | section: #fitur | joins the previous by: but
-- Dibuat untuk pemilik usaha yang mengerjakan semuanya sendiri | beat: turn | section: #fitur | joins the previous by: then
-- Status terbaca seketika | beat: outcome | section: #fitur | joins the previous by: so
-- Close: Mulai dari invoice berikutnya | beat: close | section: #daftar
+- H1: Siapa sudah bayar, terlihat jelas | beat: pain | section: #hero
+- Chat lama bikin status kabur | beat: old-way | section: #cara-lama | joins the previous by: but
+- Satu daftar, tiga status | beat: turn | section: #status | joins the previous by: then
+- Pengingat sopan untuk yang telat | beat: outcome | section: #pengingat | joins the previous by: so
+- Close: Mulai dari invoice berikutnya | beat: close | section: #mulai
 
 ## Voice card
 Register: 1 plain spoken, bahasa pemilik usaha
@@ -50,7 +51,10 @@ Never: eyebrow, klaim angka karangan, gradasi ungu
 Five seconds: aplikasi invoice untuk usaha kecil
 
 ## Draft
-H1: Tahu siapa sudah bayar.
-Lead: Kirim invoice, lihat status bayar, kirim pengingat sopan satu ketukan.
-Button: Mulai catat invoice
-Signature: #daftar-invoice | daftar invoice mengejar pembayaran telat | baris status dengan satu aksi pengingat
+H1: Siapa sudah bayar, terlihat jelas
+Lead: Aplikasi invoice untuk usaha kecil, pemilik tahu siapa sudah bayar dari satu daftar.
+Button: Daftar lewat email, form daftar langsung di hero
+Signature: daftar invoice besar di hero | status lunas menunggu telat bisa disaring | baris contoh dilabeli fiktif
+
+## Client must supply
+- alamat email penerima form pendaftaran yang nyata (endpoint form), sekarang halo@invoiceku.example

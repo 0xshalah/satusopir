@@ -28,14 +28,15 @@ Asks:
 
 ## Story
 Shape: claim-proofs
-Thread: tiket sobek berisi lineup contoh
+Thread: poster lineup contoh di hero dan form beli tiket
 Turn: #beli | aksi | pengunjung lanjut beli tiket | axis: melihat lineup -> membeli
 Bookend: penutup membawa kembali label contoh penampil dan jadwal
 Spine:
-- H1: Band kampus, satu sore penuh. | beat: pain | section: #hero
-- Lineup contoh tampil di tiket hero | beat: proof | section: #lineup | joins the previous by: so
-- Jadwal dua panggung menunjukkan urutan tampil | beat: proof | section: #jadwal | joins the previous by: then
-- Close: Beli tiket, harga menyusul dari panitia. | beat: close | section: #beli
+- H1: Senja di Lapangan | beat: claim | section: #hero
+- Jadwal panggung | beat: mechanism | section: #jadwal | joins the previous by: then
+- Cara beli dan masuk | beat: proof | section: #cara | joins the previous by: so
+- Info pengunjung | beat: objection | section: #siap | joins the previous by: but
+- Close: Sudah pilih harimu? | beat: ask | section: #tutup
 
 ## Voice card
 Register: 1 plain spoken, bahasa poster kampus
@@ -51,7 +52,7 @@ Never: eyebrow, tanggal karangan, jam karangan, harga karangan, band nyata dikla
 Five seconds: festival musik kampus, lineup dan jadwal, beli tiket
 
 ## Draft
-H1: Band kampus, satu sore penuh.
+H1: Senja di Lapangan
 Lead: Festival musik kampus contoh, dari pembuka sore sampai penutup malam.
 Button: Beli tiket
-Signature: #lineup | tiket sobek berisi lineup contoh | urutan tampil terbaca sebelum membeli
+Signature: #lineup | poster lineup contoh dominan di hero | urutan tampil terbaca sebelum membeli

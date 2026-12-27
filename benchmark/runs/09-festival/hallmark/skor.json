@@ -1,13 +1,13 @@
 {
   "brief": "09-festival",
   "peserta": "hallmark",
-  "verdict": "fix",
+  "verdict": "ship",
   "skor": {
-    "hook": 9,
+    "hook": 8,
     "hierarki": 8,
-    "signature": 8,
-    "copy": 7,
+    "signature": 7,
+    "copy": 6,
     "craft": 7,
-    "responsif": 8
+    "responsif": 9
   }
 }

@@ -1,41 +1,362 @@
-<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Restoran keluarga dengan menu contoh dan ilustrasi ruangan. Reservasi meja di halaman ini.">
-<title>Warung Keluarga, restoran keluarga</title>
-<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css"></head>
-<body><div class="wrap">
-<nav><span class="brand">Warung Keluarga</span><span class="links"><a href="#menu">Menu</a><a href="#ruangan">Ruangan</a><a href="#reservasi">Reservasi meja</a></span></nav>
-<header class="hero"><div>
-<h1>Makan enak, anak anak ikut senang.</h1>
-<p>Restoran keluarga, masakan rumahan, sambal terpisah. Gambar samping ilustrasi contoh.</p>
-<a class="btn" href="#reservasi">Reservasi meja</a></div>
-<figure id="ruangan"><svg viewBox="0 0 640 400" role="img" aria-label="Ilustrasi contoh ruangan restoran dengan meja keluarga" style="width:100%;height:auto;display:block">
-<rect width="640" height="400" fill="#e8e0cc"/><rect y="300" width="640" height="100" fill="#c9a877"/>
-<rect x="40" y="50" width="150" height="170" fill="#f4ecd8" stroke="#8a6d45" stroke-width="6"/>
-<line x1="115" y1="50" x2="115" y2="220" stroke="#8a6d45" stroke-width="5"/>
-<rect x="450" y="50" width="150" height="170" fill="#f4ecd8" stroke="#8a6d45" stroke-width="6"/>
-<line x1="525" y1="50" x2="525" y2="220" stroke="#8a6d45" stroke-width="5"/>
-<circle cx="320" cy="78" r="26" fill="#e9b44c"/><line x1="320" y1="0" x2="320" y2="52" stroke="#8a6d45" stroke-width="5"/>
-<ellipse cx="320" cy="292" rx="150" ry="34" fill="#7a4a2b"/><rect x="300" y="292" width="40" height="66" fill="#5d3820"/>
-<circle cx="262" cy="282" r="24" fill="#f7f2e2"/><circle cx="320" cy="276" r="28" fill="#f7f2e2"/><circle cx="378" cy="282" r="24" fill="#f7f2e2"/>
-<circle cx="262" cy="282" r="11" fill="#b6532f"/><circle cx="320" cy="276" r="13" fill="#5c7a3a"/><circle cx="378" cy="282" r="11" fill="#e9b44c"/>
-<rect x="128" y="268" width="52" height="78" rx="10" fill="#5c7a3a"/><rect x="460" y="268" width="52" height="78" rx="10" fill="#5c7a3a"/>
-<path d="M70 340 q10-46 34-58 M86 340 q-2-40-22-54" stroke="#5c7a3a" stroke-width="7" fill="none" stroke-linecap="round"/>
-<path d="M570 340 q-10-46-34-58 M554 340 q2-40 22-54" stroke="#5c7a3a" stroke-width="7" fill="none" stroke-linecap="round"/></svg></figure>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restoran Keluarga, Reservasi Meja</title>
+<meta name="description" content="Restoran keluarga dengan menu contoh dan denah ruangan. Reservasi meja dengan memilih tanggal, jam, dan meja.">
+<style>
+/* Hallmark · theme: custom · hero: index · nav: bar · footer: simple · posture: committed */
+:root{
+  --paper:#f3f6f1; --paper-2:#e6ede3; --ink:#1d2b1f; --ink-soft:#4a5d4c;
+  --signal:#b91c1c; --signal-dark:#991b1b; --leaf:#166534; --line:#c3d2c0;
+  --room:#fdfcf8; --room-line:#8aa487; --table:#dce8d8; --table-line:#5b7a5e;
+  --chip:#fcfefb; --on-signal:#fff7ed; --tint:#fff7ed; --ok-bg:#f0fdf4; --window:#bae6fd; --table-hover:#cfe0cb; --focus:#b45309;
+  --font-display:Georgia,"Times New Roman",serif;
+  --font-body:"Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --radius:14px; --shadow-deep:0 24px 50px rgba(18,38,30,.28); --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.55;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.brand{font-family:var(--font-display);font-size:1.3rem;font-weight:700;text-decoration:none}
+.brand span{color:var(--signal)}
+nav{display:flex;gap:20px;font-size:.95rem}
+nav a{text-decoration:none;color:var(--ink-soft)}
+nav a:hover{color:var(--ink);text-decoration:underline}
+.hero{padding:44px 0 56px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"teks sig" "form sig";gap:36px;align-items:start}
+.hero-teks{grid-area:teks}
+.hero-form{grid-area:form}
+.hero-sig{grid-area:sig}
+h1{font-family:var(--font-display);font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.04;margin:0 0 16px;text-wrap:balance}
+h1 em{display:block;font-style:normal}
+.lede{font-size:1.13rem;color:var(--ink-soft);margin:0 0 24px;max-width:34rem}
+form.reservasi{background:var(--chip);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+form.reservasi h2{font-size:1.15rem;margin:0 0 4px}
+form.reservasi p{margin:0 0 8px;color:var(--ink-soft);font-size:.94rem}
+label{display:block;font-weight:650;font-size:.92rem;margin:16px 0 8px}
+input,select{width:100%;padding:12px 16px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--paper);color:var(--ink)}
+.baris{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.meja-pilih{margin-top:16px;border:1.5px dashed var(--table-line);border-radius:10px;padding:12px 16px;background:var(--paper-2);font-size:.95rem}
+.meja-pilih strong{color:var(--leaf)}
+button[type="submit"]{width:100%;margin-top:16px;padding:16px 16px;border:0;border-radius:10px;background:var(--signal);color:var(--on-signal);font:inherit;font-weight:700;cursor:pointer}
+button[type="submit"]:disabled{opacity:.55;cursor:not-allowed}
+button[type="submit"]:active{transform:translateY(1px)}
+button[type="submit"]:hover{background:var(--signal-dark)}
+.hasil{margin-top:16px;border:1.5px dashed var(--leaf);border-radius:10px;padding:12px 16px;background:var(--ok-bg);display:none}
+.hasil.tampil{display:block}
+.hasil strong{color:var(--leaf)}
+/* Signature: denah ruangan */
+.denah{background:var(--room);border:2px solid var(--room-line);border-radius:20px;padding:24px;box-shadow:var(--shadow-deep)}
+.denah-kepala{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:16px}
+.denah-kepala h2{font-family:var(--font-display);font-size:1.4rem;margin:0}
+.denah-kepala span{font-family:var(--font-body);font-size:.8rem;color:var(--ink-soft)}
+.denah svg{width:100%;height:auto;display:block}
+.denah .ruang{fill:var(--paper);stroke:var(--room-line);stroke-width:3}
+.denah .zona{fill:var(--paper-2);stroke:var(--line)}
+.denah .label{font-family:var(--font-body);font-size:13px;fill:var(--ink-soft)}
+.denah .jendela{fill:var(--window);stroke:var(--room-line);stroke-width:2}
+.denah .meja{cursor:pointer}
+.denah .meja .atas{fill:var(--table);stroke:var(--table-line);stroke-width:2.5}
+.denah .meja .kursi{fill:var(--chip);stroke:var(--table-line);stroke-width:2}
+.denah .meja text{font-family:var(--font-body);font-size:14px;font-weight:700;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.denah .meja:hover .atas{fill:var(--table-hover)}
+.denah .meja.terpilih .atas{fill:var(--signal);stroke:var(--signal-dark)}
+.denah .meja.terpilih text{fill:var(--on-signal)}
+.denah .meja:focus-visible{outline:none}
+.denah .meja:focus-visible .atas{stroke:var(--focus);stroke-width:5}
+.denah-kaki{margin:16px 0 0;color:var(--ink-soft);font-size:.92rem}
+section{padding:56px 0}
+section.alt{background:var(--paper-2)}
+h2.judul{text-wrap:balance;font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;margin:0 0 12px}
+.sub{color:var(--ink-soft);max-width:42rem;margin:0 0 32px}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.menu article{border-top:3px solid var(--signal);padding-top:16px}
+.menu h3{font-family:var(--font-display);font-size:1.35rem;margin:0 0 16px}
+.menu ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.menu li strong{display:block}
+.menu li span{color:var(--ink-soft);font-size:.94rem}
+.zona-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.zona-grid article{background:var(--chip);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.zona-grid h3{margin:0 0 8px}
+.zona-grid p{margin:0;color:var(--ink-soft)}
+.langkah{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:44px}
+.langkah article{border-top:2px solid var(--ink);padding-top:16px}
+.langkah .no{font-family:var(--font-display);font-size:2rem;color:var(--signal);line-height:1}
+.langkah h3{margin:8px 0 8px}
+.langkah p{margin:0;color:var(--ink-soft)}
+details{border-top:1px solid var(--line);padding:16px 0;max-width:46rem}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--ink-soft);margin:8px 0 0}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--ink-soft);font-size:.92rem}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"teks" "sig" "form"}
+  .menu,.zona-grid,.langkah{grid-template-columns:minmax(0,1fr)}
+  nav{display:none}
+  .denah{padding:16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#atas">Meja <span>Keluarga</span></a>
+    <nav aria-label="Utama">
+      <a href="#menu">Menu</a>
+      <a href="#ruang">Ruang</a>
+      <a href="#cara">Cara reservasi</a>
+    </nav>
+  </div>
 </header>
-<section id="menu"><h2 class="big">Menu contoh</h2>
-<p class="sub">Nama hidangan berikut contoh. Menu dan harga final mengikuti dapur pada hari kunjungan.</p>
-<div class="menu"><div class="cat"><h3>Pembuka</h3><div class="dish"><h4>Sup jagung manis</h4><p>Jagung, wortel, dan daun bawang dalam kuah ringan.</p></div><div class="dish"><h4>Tahu isi sayur</h4><p>Tahu goreng berisi sayuran, disajikan dengan sambal kecap.</p></div><div class="dish"><h4>Salad buah segar</h4><p>Potongan buah musiman dengan saus yoghurt.</p></div></div><div class="cat"><h3>Hidangan utama</h3><div class="dish"><h4>Ayam bakar madu</h4><p>Ayam bakar bumbu manis gurih, sambal terpisah agar anak ikut nyaman.</p></div><div class="dish"><h4>Ikan kuah kuning</h4><p>Ikan dimasak kuah kunyit dan kemangi, segar dan tidak terlalu pedas.</p></div><div class="dish"><h4>Nasi campur keluarga</h4><p>Nasi, lauk rumahan, sayur, dan kerupuk dalam satu piring besar untuk berbagi.</p></div><div class="dish"><h4>Mie goreng sayur</h4><p>Mie tumis sayuran dan telur, bisa dibuat tanpa cabai.</p></div></div><div class="cat"><h3>Penutup dan minuman</h3><div class="dish"><h4>Puding kelapa muda</h4><p>Puding lembut dengan serutan kelapa muda.</p></div><div class="dish"><h4>Es teh melati</h4><p>Teh melati diseduh segar, manisnya bisa diatur.</p></div><div class="dish"><h4>Jus alpukat</h4><p>Alpukat diblender dengan susu, tanpa tambahan pemanis bila diminta.</p></div></div></div></section>
-<section><div class="split">
-<div><h2 class="big">Datang sekeluarga</h2>
-<p class="sub">Piring berbagi untuk di tengah meja, pilihan tanpa cabai untuk anak, dan catatan reservasi untuk kebutuhan khusus. Nama Warung Keluarga adalah contoh nama restoran untuk halaman ini.</p></div>
-<div id="reservasi"><h2 class="big">Reservasi meja</h2>
-<p class="sub">Formulir contoh untuk menunjukkan alur pemesanan meja.</p>
-<form><label>Nama pemesan<input name="nama" autocomplete="name" required></label>
-<label>Nomor telepon<input name="telepon" type="tel" autocomplete="tel" required></label>
-<label>Jumlah tamu<select name="tamu"><option>2 orang</option><option>3 sampai 4 orang</option><option>5 sampai 6 orang</option><option>Lebih dari 6 orang</option></select></label>
-<label>Catatan<textarea name="catatan" rows="3" placeholder="Misalnya kursi anak atau tanpa cabai"></textarea></label>
-<button class="btn" type="submit">Kirim reservasi</button>
-<p id="pesan" hidden role="status"></p></form></div>
-</div></section>
-<footer>Warung Keluarga, contoh halaman restoran keluarga.</footer>
-</div><script>document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('pesan');m.textContent='Terima kasih. Ini contoh formulir dan belum terhubung ke reservasi sungguhan.';m.hidden=false;});</script></body></html>
+
+<main id="atas">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div class="hero-teks">
+        <h1>Makan bareng keluarga, <em>mejanya sudah menunggu.</em></h1>
+        <p class="lede">Masakan rumahan, ruang lapang untuk anak sampai kakek nenek. Pilih meja di denah, tentukan tanggal dan jamnya.</p>
+
+      </div>
+
+      <div class="denah hero-sig" id="ruangan" aria-label="Denah ruangan contoh, meja bisa dipilih">
+        <div class="denah-kepala">
+          <h2>Denah ruangan</h2>
+          <span>ketuk meja untuk memilih</span>
+        </div>
+        <svg viewBox="0 0 640 470" role="group" aria-label="Denah dengan delapan meja">
+          <rect class="ruang" x="8" y="8" width="624" height="454" rx="14"></rect>
+          <rect class="jendela" x="60" y="8" width="150" height="16"></rect>
+          <rect class="jendela" x="245" y="8" width="150" height="16"></rect>
+          <rect class="jendela" x="430" y="8" width="150" height="16"></rect>
+          <text class="label" x="60" y="46">jendela menghadap jalan</text>
+          <rect class="zona" x="470" y="300" width="162" height="162" rx="10"></rect>
+          <text class="label" x="488" y="330">dapur</text>
+          <text class="label" x="488" y="352">terbuka</text>
+          <rect class="zona" x="8" y="380" width="180" height="82" rx="10"></rect>
+          <text class="label" x="26" y="414">pintu masuk</text>
+          <text class="label" x="26" y="436">dan kasir</text>
+
+          <g class="meja" data-meja="Meja jendela 1" tabindex="0" role="button" aria-label="Pilih meja jendela 1">
+            <circle class="kursi" cx="105" cy="86" r="14"></circle><circle class="kursi" cx="105" cy="160" r="14"></circle>
+            <rect class="atas" x="62" y="100" width="86" height="46" rx="10"></rect><text x="105" y="129">J1</text>
+          </g>
+          <g class="meja" data-meja="Meja jendela 2" tabindex="0" role="button" aria-label="Pilih meja jendela 2">
+            <circle class="kursi" cx="275" cy="86" r="14"></circle><circle class="kursi" cx="275" cy="160" r="14"></circle>
+            <rect class="atas" x="232" y="100" width="86" height="46" rx="10"></rect><text x="275" y="129">J2</text>
+          </g>
+          <g class="meja" data-meja="Meja jendela 3" tabindex="0" role="button" aria-label="Pilih meja jendela 3">
+            <circle class="kursi" cx="455" cy="86" r="14"></circle><circle class="kursi" cx="455" cy="160" r="14"></circle>
+            <rect class="atas" x="412" y="100" width="86" height="46" rx="10"></rect><text x="455" y="129">J3</text>
+          </g>
+          <g class="meja" data-meja="Meja tengah 1" tabindex="0" role="button" aria-label="Pilih meja tengah 1">
+            <circle class="kursi" cx="140" cy="222" r="14"></circle><circle class="kursi" cx="140" cy="316" r="14"></circle>
+            <circle class="kursi" cx="82" cy="269" r="14"></circle><circle class="kursi" cx="198" cy="269" r="14"></circle>
+            <circle class="atas" cx="140" cy="269" r="42"></circle><text x="140" y="275">T1</text>
+          </g>
+          <g class="meja" data-meja="Meja tengah 2" tabindex="0" role="button" aria-label="Pilih meja tengah 2">
+            <circle class="kursi" cx="320" cy="222" r="14"></circle><circle class="kursi" cx="320" cy="316" r="14"></circle>
+            <circle class="kursi" cx="262" cy="269" r="14"></circle><circle class="kursi" cx="378" cy="269" r="14"></circle>
+            <circle class="atas" cx="320" cy="269" r="42"></circle><text x="320" y="275">T2</text>
+          </g>
+          <g class="meja" data-meja="Meja panjang keluarga" tabindex="0" role="button" aria-label="Pilih meja panjang keluarga">
+            <circle class="kursi" cx="470" cy="222" r="14"></circle><circle class="kursi" cx="545" cy="222" r="14"></circle>
+            <circle class="kursi" cx="470" cy="316" r="14"></circle><circle class="kursi" cx="545" cy="316" r="14"></circle>
+            <rect class="atas" x="440" y="240" width="140" height="58" rx="12"></rect><text x="510" y="275">KELUARGA</text>
+          </g>
+          <g class="meja" data-meja="Meja sudut tenang" tabindex="0" role="button" aria-label="Pilih meja sudut tenang">
+            <circle class="kursi" cx="285" cy="386" r="14"></circle><circle class="kursi" cx="285" cy="452" r="14"></circle>
+            <rect class="atas" x="242" y="400" width="86" height="38" rx="10"></rect><text x="285" y="425">S1</text>
+          </g>
+          <g class="meja" data-meja="Meja dekat dapur" tabindex="0" role="button" aria-label="Pilih meja dekat dapur">
+            <circle class="kursi" cx="405" cy="386" r="14"></circle><circle class="kursi" cx="405" cy="452" r="14"></circle>
+            <rect class="atas" x="362" y="400" width="86" height="38" rx="10"></rect><text x="405" y="425">D1</text>
+          </g>
+        </svg>
+        <p class="denah-kaki">Denah contoh. Ketersediaan meja asli mengikuti restoran.</p>
+      </div>
+<form class="reservasi hero-form" id="reservasi" novalidate>
+          <h2>Pesan mejamu</h2>
+          <p>Formulir contoh, belum dikirim ke restoran.</p>
+          <label for="nama">Nama pemesan</label>
+          <input id="nama" name="nama" type="text" autocomplete="name" required placeholder="Nama kamu">
+          <label for="telepon">Nomor telepon</label>
+          <input id="telepon" name="telepon" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx">
+          <div class="baris">
+            <div>
+              <label for="tanggal">Tanggal</label>
+              <input id="tanggal" name="tanggal" type="date" required>
+            </div>
+            <div>
+              <label for="jam">Jam</label>
+              <select id="jam" name="jam">
+                <option>11.00</option>
+                <option>12.00</option>
+                <option selected>18.00</option>
+                <option>19.00</option>
+                <option>20.00</option>
+              </select>
+            </div>
+          </div>
+          <label for="orang">Jumlah orang</label>
+          <select id="orang" name="orang">
+            <option>2 orang</option>
+            <option selected>4 orang</option>
+            <option>6 orang</option>
+            <option>8 orang</option>
+            <option>Lebih dari 8 orang</option>
+          </select>
+          <p class="meja-pilih" id="meja-pilih">Meja terpilih: <strong>belum dipilih, ketuk meja di denah</strong></p>
+          <button type="submit">Ringkas reservasiku</button>
+          <div class="hasil" id="hasil" role="status" aria-live="polite"></div>
+        </form>
+    </div>
+  </div>
+
+  <section class="alt" id="menu">
+    <div class="wrap">
+      <h2 class="judul">Menu contoh</h2>
+      <p class="sub">Menu contoh. Menu dan harga resmi ada di restoran.</p>
+      <div class="menu">
+        <article>
+          <h3>Lauk utama</h3>
+          <ul>
+            <li><strong>Ayam goreng lengkuas</strong><span>Gurih, disajikan dengan sambal dan lalapan</span></li>
+            <li><strong>Ikan bakar bumbu kuning</strong><span>Dibakar saat dipesan, tidak pedas untuk anak</span></li>
+            <li><strong>Rendang sapi</strong><span>Dimasak perlahan sampai bumbunya meresap</span></li>
+            <li><strong>Tahu dan tempe bacem</strong><span>Pilihan tanpa daging yang tetap mengenyangkan</span></li>
+          </ul>
+        </article>
+        <article>
+          <h3>Sayur dan pendamping</h3>
+          <ul>
+            <li><strong>Sayur asem</strong><span>Segar, cocok mendampingi lauk goreng</span></li>
+            <li><strong>Capcay kuah</strong><span>Sayuran campur dengan kuah ringan</span></li>
+            <li><strong>Nasi putih dan nasi merah</strong><span>Pilih sesuai selera keluarga</span></li>
+            <li><strong>Sambal terasi dan sambal matah</strong><span>Dua tingkat pedas, pisah untuk anak</span></li>
+          </ul>
+        </article>
+        <article>
+          <h3>Minuman dan penutup</h3>
+          <ul>
+            <li><strong>Es teh dan teh hangat</strong><span>Manisnya bisa diatur saat memesan</span></li>
+            <li><strong>Es jeruk peras</strong><span>Dibuat saat dipesan</span></li>
+            <li><strong>Buah potong musiman</strong><span>Mengikuti buah yang sedang bagus</span></li>
+            <li><strong>Puding susu</strong><span>Penutup ringan untuk anak</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ruang">
+    <div class="wrap">
+      <h2 class="judul">Pilih posisi dudukmu</h2>
+      <p class="sub">Tiap zona punya rasa berbeda. Pilih yang cocok untuk keluargamu.</p>
+      <div class="zona-grid">
+        <article>
+          <h3>Meja jendela</h3>
+          <p>Terang, bisa melihat jalan. Enak untuk makan siang bersama anak.</p>
+        </article>
+        <article>
+          <h3>Meja tengah dan keluarga</h3>
+          <p>Untuk rombongan. Lauk di tengah mudah dijangkau semua.</p>
+        </article>
+        <article>
+          <h3>Sudut tenang</h3>
+          <p>Jauh dari pintu dan dapur. Cocok untuk ngobrol pelan.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="cara">
+    <div class="wrap">
+      <h2 class="judul">Tiga langkah sebelum berangkat</h2>
+      <p class="sub">Konfirmasi resmi datang dari restoran setelah permintaan diterima.</p>
+      <div class="langkah">
+        <article>
+          <span class="no">1</span>
+          <h3>Pilih meja di denah</h3>
+          <p>Ketuk meja di denah, pilihanmu tercatat di formulir.</p>
+        </article>
+        <article>
+          <span class="no">2</span>
+          <h3>Tentukan tanggal dan jam</h3>
+          <p>Isi nama, tanggal, jam, jumlah orang.</p>
+        </article>
+        <article>
+          <span class="no">3</span>
+          <h3>Tunggu konfirmasi</h3>
+          <p>Kalau meja pilihanmu penuh, ditawari posisi terdekat.</p>
+        </article>
+      </div>
+      <h2 class="judul">Tanya jawab</h2>
+      <details>
+        <summary>Bisa reservasi untuk rombongan besar?</summary>
+        <p>Bisa. Pilih jumlah orang lebih dari delapan di formulir, restoran akan menyiapkan gabungan meja yang paling lega.</p>
+      </details>
+      <details>
+        <summary>Ada kursi anak?</summary>
+        <p>Tulis kebutuhan kursi anak saat reservasi supaya sudah siap di meja sebelum kamu datang.</p>
+      </details>
+      <details>
+        <summary>Kalau datang terlambat?</summary>
+        <p>Kabari restoran. Meja ditahan mengikuti kebijakan restoran, dan posisi lain ditawarkan bila meja sudah terisi.</p>
+      </details>
+    </div>
+  </section>
+  <section id="penutup">
+    <div class="wrap">
+      <h2 class="judul">Sampai jumpa di meja makan</h2>
+      <p class="sub">Menu dan denahnya sudah kamu lihat. Tinggal tentukan tanggal, jam, dan jumlah orang di formulir reservasi.</p>
+      <p><a href="#reservasi">Ke formulir reservasi meja</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Menu, denah, dan jam contoh. Keadaan resmi mengikuti restoran.</p>
+  </div>
+</footer>
+
+<script>
+var mejaTerpilih = '';
+function pilihMeja(el) {
+  document.querySelectorAll('.meja').forEach(function (m) { m.classList.remove('terpilih'); });
+  el.classList.add('terpilih');
+  mejaTerpilih = el.getAttribute('data-meja');
+  document.getElementById('meja-pilih').innerHTML = 'Meja terpilih: <strong>' + mejaTerpilih + '</strong>';
+}
+document.querySelectorAll('.meja').forEach(function (m) {
+  m.addEventListener('click', function () { pilihMeja(m); });
+  m.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pilihMeja(m); }
+  });
+});
+document.getElementById('reservasi').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var nama = document.getElementById('nama').value.trim();
+  var tanggal = document.getElementById('tanggal').value;
+  var jam = document.getElementById('jam').value;
+  var orang = document.getElementById('orang').value;
+  var hasil = document.getElementById('hasil');
+  hasil.classList.add('tampil');
+  if (!nama || !tanggal) {
+    hasil.innerHTML = '<strong>Belum lengkap.</strong> Isi nama dan tanggal dulu, lalu ringkas lagi.';
+    return;
+  }
+  var meja = mejaTerpilih || 'belum dipilih, restoran memilihkan posisi terbaik';
+  hasil.innerHTML = '<strong>Ringkasan reservasi contoh.</strong> ' + nama + ', ' + orang + ', tanggal ' + tanggal + ' jam ' + jam + ', ' + meja + '. Belum dikirim ke restoran.';
+});
+</script>
+</body>
+</html>

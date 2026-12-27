@@ -30,11 +30,12 @@ Thread: tiga rute contoh dan catatannya
 Turn: #unduh | aksi | pengunjung mengunduh | axis: ragu -> mulai
 Bookend: penutup membawa kembali memilih rute
 Spine:
-- H1: Lari di rute yang dikenal komunitas. | beat: pain | section: #hero
-- Dulu rute ditanya satu satu | beat: old-way | section: #cara-lama | joins the previous by: but
-- Sekarang rute terkumpul di satu peta | beat: turn | section: #cara-lama | joins the previous by: then
-- Catatan sesudah lari | beat: outcome | section: #catatan | joins the previous by: so
-- Close: Unduh, pilih rute, mulai lari. | beat: close | section: #unduh
+- H1: Lari di rute yang sudah dikenal komunitas. | beat: pain | section: #hero
+- Dulu rute enak hanya diketahui yang pernah lewat | beat: old-way | section: #dulu | joins the previous by: but
+- Dari titik kumpul sampai catatan pulang | beat: turn | section: #cara | joins the previous by: then
+- Catatan lari, bukan sekadar angka | beat: outcome | section: #catatan | joins the previous by: so
+- Satu kota, tiga suasana lari | beat: outcome | section: #suasana | joins the previous by: so
+- Close: Unduh, pilih rute, mulai dari titik kumpul. | beat: close | section: #unduh
 
 ## Voice card
 Register: 1 plain spoken, bahasa pelari
@@ -50,7 +51,7 @@ Never: eyebrow, klaim angka karangan, rating toko aplikasi
 Five seconds: aplikasi lari rute komunitas
 
 ## Draft
-H1: Lari di rute yang dikenal komunitas.
-Lead: Pilih rute komunitas, baca catatan pelari lain, lalu mulai dari titik kumpul.
+H1: Lari di rute yang sudah dikenal komunitas.
+Lead: Pilih rute, lihat garisnya di peta, baca catatan pelari lain.
 Button: Unduh RuteLari
 Signature: #rute | peta rute contoh | garis rute dan catatan berubah saat rute dipilih

@@ -30,11 +30,12 @@ Thread: daftar dokumen contoh dan pencariannya
 Turn: #demo | aksi | pengunjung mencoba demo | axis: ragu -> mencoba
 Bookend: penutup membawa kembali mencari dokumen pertama
 Spine:
-- H1: Arsip hukum kantor, mudah dicari. | beat: pain | section: #hero
-- Dulu berkas tersebar di laci dan folder | beat: old-way | section: #cara-lama | joins the previous by: but
-- Sekarang berkas terkumpul di satu daftar | beat: turn | section: #cara-lama | joins the previous by: then
-- Cari dari kata ingatan | beat: outcome | section: #cara | joins the previous by: so
-- Close: Coba demo, cari dokumen pertamamu. | beat: close | section: #demo
+- H1: Dokumen hukum kantor, ketemu lagi saat dicari. | beat: pain | section: #hero
+- Dulu berkas tersebar di laci dan folder pribadi | beat: old-way | section: #dulu | joins the previous by: but
+- Tersusun per urusan, bukan per orang yang menyimpan | beat: turn | section: #susun | joins the previous by: then
+- Menemukan dokumen dari kata ingatan | beat: outcome | section: #temukan | joins the previous by: so
+- Akses per peran, perubahan tercatat | beat: outcome | section: #akses | joins the previous by: so
+- Close: Coba demonya, cari dokumen pertamamu. | beat: close | section: #coba
 
 ## Voice card
 Register: 1 plain spoken, bahasa kantor kecil
@@ -50,7 +51,7 @@ Never: eyebrow, klaim angka karangan, logo klien karangan
 Five seconds: arsip dokumen hukum kantor kecil
 
 ## Draft
-H1: Arsip hukum kantor, mudah dicari.
-Lead: Simpan dokumen hukum kantor kecil dalam satu daftar, temukan lagi lewat pencarian.
+H1: Dokumen hukum kantor, ketemu lagi saat dicari.
+Lead: Satu daftar untuk kontrak, akta, surat, dan berita acara kantor.
 Button: Coba demo contoh
 Signature: #demo | pencarian arsip contoh | daftar menyaring langsung saat mengetik

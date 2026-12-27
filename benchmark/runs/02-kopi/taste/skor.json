@@ -1,11 +1,11 @@
 {
   "brief": "02-kopi",
   "peserta": "taste",
-  "verdict": "ship",
+  "verdict": "fix",
   "skor": {
-    "hook": 9,
+    "hook": 8,
     "hierarki": 8,
-    "signature": 8,
+    "signature": 7,
     "copy": 9,
     "craft": 8,
     "responsif": 7

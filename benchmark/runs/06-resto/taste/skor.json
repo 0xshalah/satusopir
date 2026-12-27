@@ -1,13 +1,13 @@
 {
   "brief": "06-resto",
   "peserta": "taste",
-  "verdict": "fix",
+  "verdict": "ship",
   "skor": {
-    "hook": 7,
-    "hierarki": 7,
+    "hook": 8,
+    "hierarki": 8,
     "signature": 9,
     "copy": 8,
     "craft": 8,
-    "responsif": 6
+    "responsif": 8
   }
 }

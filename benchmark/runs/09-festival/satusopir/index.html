@@ -1,65 +1,341 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Senja di Lapangan, festival musik kampus contoh. Lineup, jadwal panggung, dan beli tiket.">
+<meta name="description" content="Senja di Lapangan, festival musik kampus contoh. Lineup, jadwal panggung, dan form beli tiket.">
 <title>Senja di Lapangan, festival musik kampus</title>
-<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css"></head>
+<style>
+/* Hallmark · theme: custom · posture: committed · hero: poster · nav: wordmark dan tautan · footer: wordmark dan catatan contoh */
+:root{
+  --bg:#101408; --bg-2:#1a210e; --ink:#f4f1e3; --muted:#c9cdb4;
+  --poster:#c8f169; --poster-ink:#16200a; --accent:#ff5a1f; --accent-dark:#b23a08;
+  --pink:#ffb3c2; --card:#f4f1e3; --card-ink:#1c2410; --line:#3a4526;
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-display:"Archivo Black","Arial Black","Segoe UI",system-ui,Arial,sans-serif; --card-muted:#4a5438;
+  --radius:18px; --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--poster);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 8px}
+.wordmark{font-weight:900;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none}
+.wordmark span{color:var(--poster)}
+.navlinks{display:flex;gap:24px;align-items:center;font-weight:600}
+.navlinks a{text-decoration:none}
+.navlinks a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){.navlinks a:not(.btn){display:none}}
+.btn{display:inline-block;background:var(--accent-dark);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:12px 20px;font:inherit;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;grid-template-areas:"copy poster" "form poster";gap:28px 44px;padding:24px 0 64px;align-items:start}
+.hero-copy{grid-area:copy;padding-top:16px}
+h1{text-wrap:balance;font-family:var(--font-display);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:1;font-size:clamp(3.2rem,8.5vw,6.4rem);margin:0 0 20px}
+.lead{font-size:1.18rem;color:var(--muted);max-width:34rem;margin:0 0 14px}
+.lead strong{color:var(--ink)}
+.fakta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding:0;list-style:none}
+.fakta li{border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.92rem;color:var(--muted)}
+.fakta li b{color:var(--poster)}
+.poster{grid-area:poster;position:relative;background:var(--poster);color:var(--poster-ink);border:3px solid var(--poster-ink);border-radius:6px;padding:30px 30px 24px;transform:rotate(-1.6deg);box-shadow:14px 14px 0 var(--accent);margin-top:14px}
+.poster::before,.poster::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:var(--bg);border:3px solid var(--poster-ink);top:16px}
+.poster::before{left:16px}.poster::after{right:16px}
+.poster .kepala{text-align:center;padding-left:40px;padding-right:40px;border-bottom:3px solid var(--poster-ink);padding-bottom:14px;margin-bottom:18px}
+.poster .kepala p{margin:0;font-weight:800}
+.poster .kepala .judul{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.02}
+.lineup{list-style:none;margin:0;padding:0;text-align:center}
+.lineup li{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.12;padding:7px 0;border-bottom:1.5px dashed var(--poster-ink)}
+.lineup li:last-child{border-bottom:0}
+.lineup .besar{font-size:clamp(2rem,5.4vw,3.1rem)}
+.lineup .sedang{font-size:clamp(1.45rem,3.8vw,2.1rem)}
+.lineup .kecil{font-size:clamp(1.1rem,3vw,1.45rem);font-weight:800}
+.lineup small{display:block;font-size:.85rem;font-weight:700;text-transform:none;letter-spacing:0}
+.poster .kaki{margin-top:16px;background:var(--poster-ink);color:var(--poster);border-radius:6px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:800}
+.stiker{position:absolute;right:-10px;top:-30px;width:96px;height:96px;z-index:2;border-radius:50%;background:var(--pink);color:var(--poster-ink);border:3px solid var(--poster-ink);display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.15;padding:12px;transform:rotate(10deg);font-size:.92rem}
+.form-card{grid-area:form;background:var(--card);color:var(--card-ink);border:3px solid var(--poster-ink);border-radius:var(--radius);padding:24px;box-shadow:10px 10px 0 var(--line)}
+.form-card h2{margin:0 0 4px;font-size:1.45rem;letter-spacing:-.02em}
+.form-card .sub{margin:0 0 18px;color:var(--card-muted)}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:800;margin-bottom:10px}
+.pilihan{display:flex;flex-wrap:wrap;gap:10px}
+.pilihan label{cursor:pointer}
+.pilihan input{position:absolute;opacity:0}
+.pilihan span{display:inline-block;border:2px solid var(--card-ink);border-radius:999px;padding:9px 18px;font-weight:800;background:var(--card)}
+.pilihan input:checked+span{background:var(--poster-ink);color:var(--poster)}
+.pilihan input:focus-visible+span{outline:3px solid var(--accent-dark);outline-offset:3px}
+.baris{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+label.field{display:block;font-weight:800}
+label.field input{display:block;width:100%;margin-top:8px;padding:12px 14px;border:2px solid var(--card-ink);border-radius:10px;font:inherit;background:var(--card);color:var(--card-ink)}
+.stepper{display:flex;align-items:center;gap:0;margin-top:8px}
+.stepper button{width:48px;height:50px;border:2px solid var(--card-ink);background:transparent;font:inherit;font-size:1.3rem;font-weight:900;cursor:pointer;color:var(--poster-ink)}
+.stepper button:first-child{border-radius:10px 0 0 10px}
+.stepper button:last-child{border-radius:0 10px 10px 0}
+.stepper output{flex:1;text-align:center;font-size:1.25rem;font-weight:900;border-top:2px solid var(--card-ink);border-bottom:2px solid var(--card-ink);height:50px;line-height:46px;background:var(--card)}
+.ringkasan{background:var(--bg-2);color:var(--ink);border-radius:10px;padding:14px 16px;margin:0 0 18px;font-weight:600}
+.ringkasan b{color:var(--poster)}
+.form-card .btn{width:100%;text-align:center;font-size:1.08rem;padding:14px 20px;border-color:var(--poster-ink);box-shadow:5px 5px 0 var(--poster-ink)}
+.catatan{font-size:.92rem;color:var(--card-muted);margin:14px 0 0}
+#status{font-weight:800;margin:14px 0 0}
+#status:empty{margin:0}
+section{padding:56px 0;border-top:2px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:8px}
+h2.sec{text-wrap:balance;font-size:clamp(2rem,5vw,3rem);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:0}
+.sec-sub{color:var(--muted);max-width:42rem;margin:10px 0 30px;font-size:1.05rem}
+.tab{display:flex;gap:10px;flex-wrap:wrap}
+.tab button{font:inherit;font-weight:800;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:9px 20px;cursor:pointer}
+.tab button[aria-selected="true"]{background:var(--poster);color:var(--poster-ink);border-color:var(--poster)}
+.panggung{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panggung article{background:var(--bg-2);border:2px solid var(--line);border-radius:var(--radius);padding:24px}
+.panggung h3{margin:0 0 16px;font-size:1.3rem}
+.jadwal{list-style:none;margin:0;padding:0}
+.jadwal li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1.5px dashed var(--line)}
+.jadwal li:last-child{border-bottom:0}
+.jadwal .nama{font-weight:800;font-size:1.08rem}
+.jadwal .sesi{color:var(--muted);text-align:right;white-space:nowrap}
+[hidden]{display:none!important}
+.langkah{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;margin:0;padding:0;counter-reset:langkah}
+.langkah li{background:var(--bg-2);border:2px solid var(--line);border-radius:var(--radius);padding:22px}
+.langkah li::before{counter-increment:langkah;content:counter(langkah);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--poster-ink);font-weight:900;font-size:1.2rem;margin-bottom:14px}
+.langkah h3{margin:0 0 8px;font-size:1.12rem}
+.langkah p{margin:0;color:var(--muted)}
+.siap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.cek{list-style:none;margin:0;padding:0}
+.cek li{padding:16px 0 16px 40px;position:relative;border-bottom:1.5px dashed var(--line)}
+.cek li::before{content:"";position:absolute;left:2px;top:20px;width:18px;height:18px;border:2.5px solid var(--poster);border-radius:5px}
+.cek b{display:block;font-size:1.08rem}
+.cek span{color:var(--muted)}
+details{border:2px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;background:var(--bg-2)}
+summary{font-weight:800;font-size:1.08rem;cursor:pointer}
+details p{color:var(--muted);margin:12px 0 0}
+footer{border-top:2px solid var(--line);padding:32px 0 44px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .wordmark{color:var(--ink)}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;grid-template-areas:"copy" "poster" "form";gap:34px;padding-top:14px}
+  .poster{transform:rotate(-1deg);margin:6px 4px 0}
+  .stiker{right:-4px}
+  .panggung,.siap{grid-template-columns:1fr}
+  .langkah{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .baris{grid-template-columns:1fr}
+  .langkah{grid-template-columns:1fr}
+  .poster{padding:24px 18px 18px}
+  .poster .kepala{padding-left:28px;padding-right:28px}
+  .stiker{width:84px;height:84px;font-size:.8rem;top:-26px}
+  .form-card{padding:20px}
+  h1{font-size:clamp(2.9rem,15vw,4rem)}
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
 <body>
 <div class="wrap">
-<nav><span class="wordmark">Senja di Lapangan</span>
-<span class="links"><a href="#lineup">Lineup</a><a href="#jadwal">Jadwal</a><a class="btn" href="#beli">Beli tiket</a></span></nav>
+<nav aria-label="Navigasi utama">
+  <a class="wordmark" href="#">Senja <span>di</span> Lapangan</a>
+  <div class="navlinks">
+    <a href="#jadwal">Jadwal panggung</a>
+    <a href="#cara">Cara beli</a>
+    <a href="#siap">Info pengunjung</a>
+    <a class="btn" href="#beli">Beli tiket</a>
+  </div>
+</nav>
 <main>
-<header class="hero">
-<div>
-<h1>Band kampus,<br>satu sore penuh.</h1>
-<p class="lead">Festival musik kampus contoh, dari pembuka sore sampai penutup malam.</p>
-<a class="btn" href="#beli">Beli tiket</a>
-</div>
-<div class="tiket" id="lineup" data-signature aria-label="Lineup contoh pada tiket">
-<h2>Lineup</h2>
-<p class="kecil">Semua nama penampil contoh, bukan band nyata.</p>
-<ul>
-<li><span>Sore di Kantin</span><span>Pembuka sore</span></li>
-<li><span>Teras Belakang</span><span>Menjelang senja</span></li>
-<li><span>Kala Pulang</span><span>Sesudah senja</span></li>
-<li><span>Ruang Gema</span><span>Penutup malam</span></li>
-</ul>
-</div>
-</header>
-<section id="jadwal">
-<h2>Jadwal panggung</h2>
-<p class="catatan">Urutan tampil contoh. Tanggal, jam resmi, dan harga tiket diumumkan panitia, jadi halaman ini tidak mengarang angka.</p>
-<div class="jadwal">
-<div><h3>Panggung utama</h3><ul>
-<li><span>Sore di Kantin</span><span>Pembuka</span></li>
-<li><span>Teras Belakang</span><span>Menjelang senja</span></li>
-<li><span>Kala Pulang</span><span>Sesudah senja</span></li>
-<li><span>Ruang Gema</span><span>Penutup</span></li>
-</ul></div>
-<div><h3>Panggung akustik</h3><ul>
-<li><span>Dua Kursi Plastik</span><span>Sore</span></li>
-<li><span>Catatan Kuliah</span><span>Menjelang senja</span></li>
-<li><span>Lampu Koridor</span><span>Malam</span></li>
-<li><span>Semua penampil</span><span>Penutup bersama</span></li>
-</ul></div>
-</div>
+<section class="hero" id="hero" style="border-top:0">
+  <div class="hero-copy">
+    <h1>Senja di Lapangan</h1>
+    <p class="lead">Festival musik kampus, <strong>dua panggung</strong>, sore sampai malam. Pilih hari dan tiketmu di sini.</p>
+    <ul class="fakta">
+      <li><b>Dua hari</b> pertunjukan contoh</li>
+      <li><b>Dua panggung</b> utama dan akustik</li>
+      <li>Harga diumumkan panitia</li>
+    </ul>
+  </div>
+
+  <div class="poster" id="lineup" data-signature aria-label="Poster lineup contoh">
+    <div class="stiker">Lineup contoh</div>
+    <div class="kepala">
+      <p>Festival musik kampus</p>
+      <p class="judul">Senja di Lapangan</p>
+      <p>Nama penampil contoh, bukan band nyata</p>
+    </div>
+    <ul class="lineup">
+      <li class="besar">Ruang Gema<small>Penutup malam, panggung utama</small></li>
+      <li class="sedang">Kala Pulang<small>Sesudah senja, panggung utama</small></li>
+      <li class="sedang">Teras Belakang<small>Menjelang senja, panggung utama</small></li>
+      <li class="kecil">Sore di Kantin &middot; Dua Kursi Plastik</li>
+      <li class="kecil">Catatan Kuliah &middot; Lampu Koridor</li>
+    </ul>
+    <div class="kaki"><span>Hari pertama dan kedua</span><span>Jadwal di bawah</span></div>
+  </div>
+
+  <form class="form-card" id="beli">
+    <h2>Beli tiket</h2>
+    <p class="sub">Pilih hari dan jumlah, lalu lanjut. Harga resmi dari panitia, tidak dikarang di sini.</p>
+    <fieldset>
+      <legend>Pilihan hari</legend>
+      <div class="pilihan" id="pilihan-hari">
+        <label><input type="radio" name="hari" value="Hari pertama" checked><span>Hari pertama</span></label>
+        <label><input type="radio" name="hari" value="Hari kedua"><span>Hari kedua</span></label>
+        <label><input type="radio" name="hari" value="Dua hari"><span>Dua hari</span></label>
+      </div>
+    </fieldset>
+    <div class="baris">
+      <div>
+        <span class="field" id="label-jumlah"><strong>Jumlah tiket</strong></span>
+        <div class="stepper" role="group" aria-labelledby="label-jumlah">
+          <button type="button" id="kurang" aria-label="Kurangi jumlah tiket">&minus;</button>
+          <output id="jumlah" aria-live="polite">2</output>
+          <button type="button" id="tambah" aria-label="Tambah jumlah tiket">+</button>
+        </div>
+      </div>
+      <label class="field">Nama pembeli
+        <input name="nama" autocomplete="name" placeholder="Nama kamu" required>
+      </label>
+    </div>
+    <p class="ringkasan" id="ringkasan" aria-live="polite"></p>
+    <button class="btn" type="submit">Lanjut beli tiket</button>
+    <p class="catatan">Formulir contoh, data tidak dikirim ke mana pun. Pada acara nyata, langkah berikutnya adalah pembayaran lewat kanal resmi panitia.</p>
+    <p id="status" role="status"></p>
+  </form>
 </section>
-<section id="beli">
-<h2>Beli tiket</h2>
-<p class="catatan">Formulir contoh. Harga belum diumumkan dan data tidak dikirim ke mana pun.</p>
-<form id="form-tiket">
-<label>Nama lengkap<input name="nama" autocomplete="name" required></label>
-<label>Email<input type="email" name="email" autocomplete="email" required></label>
-<label>Pilihan tiket<select name="pilihan"><option>Tiket reguler, harga menyusul</option><option>Tiket mahasiswa, harga menyusul</option></select></label>
-<button class="btn" type="submit">Lanjut beli tiket</button>
-<p id="status" role="status"></p>
-</form>
+
+<section id="jadwal">
+  <div class="sec-head">
+    <h2 class="sec">Jadwal panggung</h2>
+    <div class="tab" role="tablist" aria-label="Pilih hari jadwal">
+      <button type="button" role="tab" aria-selected="true" data-hari="satu">Hari pertama</button>
+      <button type="button" role="tab" aria-selected="false" data-hari="dua">Hari kedua</button>
+    </div>
+  </div>
+  <p class="sec-sub">Urutan tampil contoh berdasarkan sesi, bukan jam. Jam, tanggal, dan lokasi resmi dari panitia.</p>
+  <div class="panggung" data-panel="satu">
+    <article>
+      <h3>Panggung <span>utama</span></h3>
+      <ul class="jadwal">
+        <li><span class="nama">Sore di Kantin</span><span class="sesi">Pembuka sore</span></li>
+        <li><span class="nama">Teras Belakang</span><span class="sesi">Menjelang senja</span></li>
+        <li><span class="nama">Kala Pulang</span><span class="sesi">Sesudah senja</span></li>
+        <li><span class="nama">Ruang Gema</span><span class="sesi">Penutup malam</span></li>
+      </ul>
+    </article>
+    <article>
+      <h3>Panggung <span>akustik</span></h3>
+      <ul class="jadwal">
+        <li><span class="nama">Dua Kursi Plastik</span><span class="sesi">Sore</span></li>
+        <li><span class="nama">Catatan Kuliah</span><span class="sesi">Menjelang senja</span></li>
+        <li><span class="nama">Lampu Koridor</span><span class="sesi">Malam</span></li>
+        <li><span class="nama">Semua penampil</span><span class="sesi">Penutup bersama</span></li>
+      </ul>
+    </article>
+  </div>
+  <div class="panggung" data-panel="dua" hidden>
+    <article>
+      <h3>Panggung <span>utama</span></h3>
+      <ul class="jadwal">
+        <li><span class="nama">Teras Belakang</span><span class="sesi">Pembuka sore</span></li>
+        <li><span class="nama">Sore di Kantin</span><span class="sesi">Menjelang senja</span></li>
+        <li><span class="nama">Ruang Gema</span><span class="sesi">Sesudah senja</span></li>
+        <li><span class="nama">Kala Pulang</span><span class="sesi">Penutup malam</span></li>
+      </ul>
+    </article>
+    <article>
+      <h3>Panggung <span>akustik</span></h3>
+      <ul class="jadwal">
+        <li><span class="nama">Lampu Koridor</span><span class="sesi">Sore</span></li>
+        <li><span class="nama">Dua Kursi Plastik</span><span class="sesi">Menjelang senja</span></li>
+        <li><span class="nama">Catatan Kuliah</span><span class="sesi">Malam</span></li>
+        <li><span class="nama">Semua penampil</span><span class="sesi">Penutup bersama</span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="cara">
+  <h2 class="sec">Cara beli dan masuk</h2>
+  <p class="sec-sub">Empat langkah dari memilih hari sampai di depan panggung.</p>
+  <ol class="langkah">
+    <li><h3>Pilih hari</h3><p>Hari pertama, kedua, atau dua hari sekalian.</p></li>
+    <li><h3>Tentukan jumlah</h3><p>Atur jumlah tiket di form atas. Harga per tiket tampil di kanal resmi sebelum kamu membayar.</p></li>
+    <li><h3>Bayar lewat kanal resmi</h3><p>Hanya lewat tautan atau loket panitia, bukan perantara tidak dikenal.</p></li>
+    <li><h3>Tunjukkan bukti</h3><p>Simpan bukti pembelian dan tunjukkan saat masuk. Datang lebih awal supaya tidak mengantre saat pembuka mulai.</p></li>
+  </ol>
+</section>
+
+<section id="siap">
+  <h2 class="sec">Info pengunjung</h2>
+  <p class="sec-sub">Yang perlu dicek sebelum berangkat.</p>
+  <div class="siap">
+    <ul class="cek">
+      <li><b>Cek pengumuman terakhir</b><span>Tanggal, jam, dan lokasi resmi dari panitia, bukan poster contoh ini.</span></li>
+      <li><b>Bawa bukti pembelian</b><span>Simpan tangkapan layar dan email konfirmasi, untuk berjaga bila sinyal di lokasi lemah.</span></li>
+      <li><b>Sepakati titik kumpul</b><span>Sinyal bisa padat. Tentukan titik bertemu sebelum masuk.</span></li>
+      <li><b>Jaga barang bawaan</b><span>Bawa seperlunya, gunakan tas yang menempel di badan, dan ikuti arahan petugas di lokasi.</span></li>
+    </ul>
+    <div>
+      <details>
+        <summary>Berapa harga tiketnya?</summary>
+        <p>Belum diumumkan, jadi tidak ditulis. Harga resmi tampil di kanal pembayaran panitia.</p>
+      </details>
+      <details>
+        <summary>Apakah nama penampil ini nyata?</summary>
+        <p>Tidak, semuanya contoh tata letak. Lineup resmi dari panitia.</p>
+      </details>
+      <details>
+        <summary>Bisa beli tiket untuk dua hari?</summary>
+        <p>Bisa, pilih opsi dua hari pada form beli tiket. Ketersediaan dan ketentuan tiket dua hari mengikuti pengumuman panitia.</p>
+      </details>
+      <details>
+        <summary>Bagaimana kalau jadwal berubah?</summary>
+        <p>Ikuti kanal resmi panitia untuk perubahan dan ketentuan pengembalian dana.</p>
+      </details>
+    </div>
+  </div>
+</section>
+<section id="tutup">
+  <h2 class="sec">Sudah pilih harimu?</h2>
+  <p class="sec-sub">Kembali ke form di atas, tentukan jumlah tiket, dan lanjut ke pembayaran resmi panitia.</p>
+  <a class="btn" href="#beli">Beli tiket</a>
 </section>
 </main>
-<footer><p>Senja di Lapangan, halaman contoh untuk benchmark SatuSopir. Penampil dan jadwal contoh.</p></footer>
+<footer>
+  <span class="wordmark">Senja <span>di</span> Lapangan</span>
+  <span>Halaman contoh benchmark SatuSopir. Penampil, jadwal, dan nama acara contoh.</span>
+</footer>
 </div>
 <script>
-document.getElementById("form-tiket").addEventListener("submit",function(e){e.preventDefault();
-document.getElementById("status").textContent="Contoh alur selesai. Pada acara nyata, langkah berikutnya adalah pembayaran resmi panitia.";});
+(function(){
+  var jumlah=2, out=document.getElementById('jumlah'),
+      ringkasan=document.getElementById('ringkasan'),
+      status=document.getElementById('status');
+  function hari(){return document.querySelector('input[name="hari"]:checked').value;}
+  function gambar(){
+    out.textContent=jumlah;
+    document.getElementById('kurang').disabled=jumlah<=1;
+    document.getElementById('tambah').disabled=jumlah>=10;
+    ringkasan.innerHTML='Pilihanmu: <b>'+jumlah+' tiket</b> untuk <b>'+hari().toLowerCase()+'</b>. Total harga tampil di kanal resmi panitia sebelum pembayaran.';
+  }
+  document.getElementById('kurang').addEventListener('click',function(){if(jumlah>1){jumlah--;gambar();}});
+  document.getElementById('tambah').addEventListener('click',function(){if(jumlah<10){jumlah++;gambar();}});
+  document.getElementById('pilihan-hari').addEventListener('change',gambar);
+  document.getElementById('beli').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nama=this.elements.nama.value.trim();
+    status.textContent='Pilihan tersimpan di halaman ini'+(nama?', '+nama:'')+': '+jumlah+' tiket, '+hari().toLowerCase()+'. Pada acara nyata kamu diarahkan ke pembayaran resmi panitia.';
+  });
+  var tabs=document.querySelectorAll('[data-hari]');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      tabs.forEach(function(t){t.setAttribute('aria-selected',t===tab?'true':'false');});
+      document.querySelectorAll('[data-panel]').forEach(function(p){
+        p.hidden=p.getAttribute('data-panel')!==tab.getAttribute('data-hari');
+      });
+    });
+  });
+  gambar();
+})();
 </script>
-</body></html>
+</body>
+</html>

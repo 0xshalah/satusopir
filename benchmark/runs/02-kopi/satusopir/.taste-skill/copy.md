@@ -11,7 +11,8 @@ People: tidak ada
 Odd true details: biji tidak menumpuk di rak, disangrai sesudah dipesan
 Offer: pesan biji kopi untuk jadwal sangrai berikutnya
 Products: biji kopi sangrai, jadwal sangrai
-Assumed: nama Kopi Muara dan jadwal contoh, diberi label contoh di footer
+Assumed: nama Kopi Muara dan jadwal contoh, diberi label contoh di halaman
+Client must supply: alamat email penerima form pesanan yang nyata (endpoint form), sekarang memakai halo@kopimuara.example
 
 Asks:
 - pesan biji -> #pesan : send
@@ -30,11 +31,11 @@ Thread: jadwal sangrai Selasa, Kamis, Sabtu
 Turn: #pesan | aksi | pengunjung memesan biji | axis: menunggu -> memesan
 Bookend: penutup membawa kembali sangrai berikutnya
 Spine:
-- H1: Biji segar dari sangrai Batam. | beat: pain | section: #hero
+- H1: Biji disangrai di Batam | beat: pain | section: #hero
 - Jadwal sangrai minggu ini | beat: old-way | section: #jadwal | joins the previous by: but
-- Kenapa menyangrai sendiri | beat: turn | section: #kenapa | joins the previous by: then
-- Tanggal sangrai tertulis | beat: outcome | section: #kenapa | joins the previous by: so
-- Close: Pesan untuk sangrai berikutnya | beat: close | section: #pesan
+- Disangrai sesudah pesanan masuk | beat: turn | section: #kenapa | joins the previous by: then
+- Tanggal sangrai ikut terbaca | beat: outcome | section: #biji | joins the previous by: so
+- Close: Pesan untuk sangrai berikutnya | beat: close | section: #sangrai-berikutnya
 
 ## Voice card
 Register: 1 plain spoken, bahasa pemilik kedai
@@ -50,7 +51,10 @@ Never: eyebrow, klaim angka karangan, gradasi ungu
 Five seconds: kedai kopi sangrai sendiri di Batam
 
 ## Draft
-H1: Biji segar dari sangrai Batam.
+H1: Biji disangrai di Batam
 Lead: Kedai kopi yang menyangrai bijinya sendiri mengikuti jadwal.
-Button: Pesan biji sangrai
-Signature: #jadwal | jadwal sangrai terbaca sekali lihat | baris hari dengan penutupan pesanan
+Button: Pesan lewat email, form pesan langsung di hero
+Signature: biji kopi SVG raksasa di hero | papan jadwal sangrai di bawahnya | tanpa foto stok
+
+## Client must supply
+- alamat email penerima form pesanan yang nyata (endpoint form), sekarang halo@kopimuara.example

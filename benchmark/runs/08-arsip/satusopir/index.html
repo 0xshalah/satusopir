@@ -1,41 +1,363 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Arsip dokumen hukum untuk kantor kecil dengan pencarian."><title>BerkasRapi, arsip dokumen hukum</title>
-<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css"></head>
-<body><header class="wrap"><nav><a class="wordmark" href="#">BerkasRapi</a>
-<div class="navlinks"><a href="#demo">Demo</a><a href="#cara">Cara kerja</a><a class="btn" href="#demo">Coba demo</a></div></nav></header>
+<meta name="description" content="BerkasRapi, arsip dokumen hukum untuk kantor kecil dengan pencarian yang menyaring daftar.">
+<title>BerkasRapi, arsip dokumen hukum kantor kecil</title>
+<style>
+/* Hallmark · shape: workbench · genre: modern-minimal · theme: arsip kertas tinta merah bata · posture: committed · hero: pencarian dokumen yang menyaring daftar · nav: wordmark dan tautan teks · footer: satu baris contoh · signature: daftar dokumen besar dengan pencarian dominan · sopir taste-skill, SatuSopir run kedua */
+:root{
+  --paper:#eaeef0; --card:#fffdf6; --ink:#232a3d; --muted:#525b70;
+  --navy:#232a3d; --accent:#8c2f39; --accent-soft:#f3ded9; --gold:#a86f14; --gold-soft:#f6e8c8;
+  --line:#d9d0ba; --folder:#e8dcc0;
+  --font-display:Georgia,"Times New Roman",serif;
+  --font-body:"Segoe UI",system-ui,-apple-system,sans-serif;
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;flex-wrap:wrap}
+.wordmark{font-family:var(--font-display);font-size:1.45rem;font-weight:700;text-decoration:none}
+.wordmark span{color:var(--accent)}
+.navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.navlinks a{text-decoration:none;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  padding:12px 24px;border:2px solid var(--navy);border-radius:999px;background:var(--accent);
+  color:var(--card);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;
+  transition:transform .18s ease,background-color .18s ease}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn:active{transform:translateY(0)}
+.btn:hover{background:var(--navy);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.small{min-height:44px;padding:8px 16px}
+.hero{padding:44px 0 56px}
+.hero-grid{display:grid;grid-template-columns:minmax(290px,.8fr) minmax(0,1.2fr);gap:32px 44px;align-items:start}
+.hero-copy{padding-top:16px}
+h1,h2{text-wrap:balance;font-family:var(--font-display);line-height:1.08;margin:0 0 16px;font-weight:700}
+h1{font-size:clamp(2.3rem,5.2vw,3.9rem)}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+h3{margin:0 0 8px;font-size:1.2rem}
+p{margin:0 0 16px}
+.lead{font-size:1.14rem;color:var(--muted);max-width:34rem}
+.muted{color:var(--muted)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 12px}
+.panel{background:var(--card);border:2px solid var(--navy);border-radius:28px;padding:24px;
+  box-shadow:10px 10px 0 var(--folder)}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.panel-title{font-family:var(--font-display);font-size:1.35rem;font-weight:700;margin:0}
+.tag{flex:none;background:var(--gold-soft);border:1px solid var(--gold);color:var(--ink);
+  border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:700}
+label{font-weight:700;display:block;margin-bottom:8px}
+.search{display:flex;align-items:center;gap:10px;border:2px solid var(--navy);border-radius:16px;
+  background:var(--paper);padding:6px 8px 6px 16px}
+.search svg{flex:none}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);
+  font:inherit;font-size:1.05rem;padding:10px 0}
+.search input:focus{outline:none}
+.search:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.clear-btn{flex:none;min-height:40px;border:1px solid var(--line);border-radius:999px;
+  background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:7px 14px;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.chip{min-height:42px;border:2px solid var(--line);border-radius:999px;background:var(--card);
+  color:var(--ink);font:inherit;font-weight:600;padding:8px 16px;cursor:pointer;
+  transition:border-color .18s ease,background-color .18s ease}
+.chip:hover{border-color:var(--accent)}
+.chip.active{border-color:var(--accent);background:var(--accent-soft)}
+.count{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600;margin:10px 0}
+.docs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.doc{display:flex;align-items:center;gap:14px;width:100%;text-align:left;min-height:62px;
+  padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);
+  color:var(--ink);font:inherit;cursor:pointer;
+  transition:border-color .18s ease,background-color .18s ease}
+.doc:hover{border-color:var(--accent)}
+.doc.selected{border-color:var(--accent);background:var(--accent-soft)}
+.doc small{display:block;color:var(--muted);margin-top:1px}
+.doc-ic{flex:none;width:34px;height:42px;border:2px solid var(--navy);border-radius:4px 10px 4px 4px;
+  background:var(--card);position:relative}
+.doc-ic::before{content:"";position:absolute;left:6px;right:6px;top:10px;height:3px;background:var(--gold);
+  box-shadow:0 8px 0 var(--line),0 16px 0 var(--line)}
+.status{font-variant-numeric:tabular-nums;flex:none;margin-left:auto;font-size:.85rem;font-weight:700;border-radius:999px;padding:3px 11px;
+  background:var(--card);border:1px solid var(--line)}
+.status.wait{background:var(--gold-soft);border-color:var(--gold)}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
+.detail{margin-top:16px;border-top:2px dashed var(--line);padding-top:16px}
+.detail dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 0}
+.detail dt{color:var(--muted);font-size:.9rem;font-weight:600}
+.detail dd{margin:2px 0 0;font-weight:700}
+section.block{padding:52px 0;border-top:1px solid var(--line)}
+.section-head{max-width:44rem;margin-bottom:28px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start}
+.tree{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.tree ul{list-style:none;margin:0;padding-left:22px}
+.tree>ul{padding-left:0}
+.tree li{margin:9px 0}
+.folder{display:inline-block;background:var(--folder);border:1px solid var(--gold);
+  border-radius:4px 12px 8px 8px;padding:5px 14px;font-weight:700}
+.tree .file{color:var(--muted)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.checks li{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--accent);
+  border-radius:14px;padding:16px 18px}
+.checks p{margin:0;color:var(--muted)}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.role{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.role .badge{width:52px;height:16px;border-radius:4px 12px 8px 8px;background:var(--folder);border:1px solid var(--gold);margin-bottom:14px}
+.log{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.log ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+.cta{background:var(--navy);color:var(--card);border-radius:30px;padding:44px;
+  display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.cta p{color:var(--folder);max-width:36rem}
+footer{padding:30px 0 42px;color:var(--muted)}
+.hero-grid>*,.cols>*,.steps>*,.cards>*,.roles>*{min-width:0}
+@media (max-width:880px){
+  .hero{padding-top:20px}
+  .navlinks a{display:none}
+  h1{font-size:2rem}
+  .lead{font-size:1.05rem}
+  .hero-actions{margin:16px 0 8px}
+  .btn{padding:10px 16px}
+  .hero-copy p:not(.lead){display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .cols,.roles{grid-template-columns:1fr}
+  .panel{box-shadow:6px 6px 0 var(--folder);padding:18px}
+  .cta{padding:30px 24px}
+}
+@media (max-width:520px){
+  .detail dl{grid-template-columns:1fr}
+  .status{display:none}
+  h1{font-size:2.15rem}
+  .navlinks{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.chip,.doc{transition:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="wordmark" href="#">Berkas<span>Rapi</span></a>
+  <div class="navlinks">
+    <a href="#susun">Cara menyusun</a><a href="#akses">Akses</a>
+    <button class="btn small" type="button" data-demo>Coba demo</button>
+  </div>
+</nav></div></header>
+
 <main>
-<section class="wrap hero" id="hero"><div class="grid">
-<div><h1>Arsip hukum kantor, mudah dicari.</h1>
-<p class="lead">Simpan dokumen hukum kantor kecil dalam satu daftar, temukan lagi lewat pencarian.</p>
-<p><a class="btn" href="#demo">Coba demo contoh</a> <a class="btn ghost" href="#cara">Lihat cara kerja</a></p>
-<p class="muted">Daftar dokumen di halaman ini contoh atau simulasi.</p></div>
-<div class="panel" id="demo">
-<label for="cari"><strong>Cari dokumen contoh</strong></label>
-<div class="search" style="margin-top:10px"><input id="cari" type="search" placeholder="Coba ketik kontrak atau akta" autocomplete="off"></div>
-<div class="chips"><button type="button" class="chip" data-filter="kontrak">Kontrak</button>
-<button type="button" class="chip" data-filter="akta">Akta</button>
-<button type="button" class="chip" data-filter="">Semua</button></div>
-<p class="muted" id="hasil" aria-live="polite">6 dokumen contoh ditampilkan</p>
-<ul class="docs"><li class="doc" data-text="perjanjian sewa kantor kontrak"><span class="doc-ic" aria-hidden="true"></span><span><strong>Perjanjian sewa kantor</strong><small>Kontrak · Contoh dokumen</small></span><span class="tag">Tersimpan</span></li><li class="doc" data-text="akta pendirian perusahaan akta"><span class="doc-ic" aria-hidden="true"></span><span><strong>Akta pendirian perusahaan</strong><small>Akta · Contoh dokumen</small></span><span class="tag">Tersimpan</span></li><li class="doc" data-text="surat kuasa contoh surat kuasa"><span class="doc-ic" aria-hidden="true"></span><span><strong>Surat kuasa contoh</strong><small>Surat kuasa · Contoh dokumen</small></span><span class="tag">Tersimpan</span></li><li class="doc" data-text="perjanjian kerja sama contoh kontrak"><span class="doc-ic" aria-hidden="true"></span><span><strong>Perjanjian kerja sama contoh</strong><small>Kontrak · Contoh dokumen</small></span><span class="tag">Tersimpan</span></li><li class="doc" data-text="berita acara serah terima berita acara"><span class="doc-ic" aria-hidden="true"></span><span><strong>Berita acara serah terima</strong><small>Berita acara · Contoh dokumen</small></span><span class="tag">Tersimpan</span></li><li class="doc" data-text="izin usaha contoh perizinan"><span class="doc-ic" aria-hidden="true"></span><span><strong>Izin usaha contoh</strong><small>Perizinan · Contoh dokumen</small></span><span class="tag">Tersimpan</span></li></ul><p class="empty" hidden>Tidak ada dokumen contoh yang cocok. Coba kata lain.</p></div>
-</div></section>
-<div id="cara"><section class="wrap" id="cara-lama"><h2>Dulu berkas tersebar di laci dan folder</h2>
-<p class="lead">Kontrak di satu tempat, akta di tempat lain. Sekarang semuanya satu daftar yang bisa dicari.</p></section>
-<section class="wrap"><div class="cols">
-<div><h2>Sekarang berkas terkumpul di satu daftar</h2><p>Nama dan jenis dokumen terlihat tanpa membuka berkas satu per satu.</p></div>
-<div><h2>Cari dari kata ingatan</h2><p>Ketik kontrak atau akta, hasil contoh langsung tersaring.</p></div>
-<div><h2>Untuk kantor kecil</h2><p>Arsip hukum yang ringkas untuk tim yang mengerjakan banyak hal.</p></div></div></section></div>
-<section class="wrap"><div class="cta"><h2>Coba demo, cari dokumen pertamamu.</h2>
-<p class="lead">Lihat bagaimana pencarian menyaring daftar arsip contoh.</p>
-<p><a class="btn" href="#demo">Coba demo</a></p></div></section>
+<section class="wrap hero" id="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+        <h1>Dokumen hukum kantor, ketemu lagi saat dicari.</h1>
+      <p class="lead">Satu daftar untuk kontrak, akta, surat, dan berita acara kantor.</p>
+      <p>Ketik kata yang kamu ingat di panel demo, daftar dokumen contohnya menyaring sendiri.</p>
+      <div class="hero-actions">
+        <button class="btn" type="button" data-demo>Coba demo pencarian</button>
+        <a class="btn ghost" href="#susun">Lihat cara menyusun</a>
+      </div>
+      <p class="muted">Daftar dokumen di samping contoh untuk menunjukkan pencarian. Bukan berkas klien nyata.</p>
+    </div>
+
+    <div class="panel" id="demo">
+      <div class="panel-head"><p class="panel-title">Arsip dokumen contoh</p><span class="tag">Demo contoh</span></div>
+      <label for="cari">Cari dari nama atau jenis dokumen</label>
+      <div class="search">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"></circle><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg>
+        <input id="cari" type="search" placeholder="Coba ketik kontrak, akta, atau sewa" autocomplete="off">
+        <button class="clear-btn" type="button" id="bersihkan">Bersihkan</button>
+      </div>
+      <div class="chips" role="group" aria-label="Saring menurut jenis dokumen">
+        <button type="button" class="chip active" data-jenis="" aria-pressed="true">Semua jenis</button>
+        <button type="button" class="chip" data-jenis="kontrak" aria-pressed="false">Kontrak</button>
+        <button type="button" class="chip" data-jenis="akta" aria-pressed="false">Akta</button>
+        <button type="button" class="chip" data-jenis="surat" aria-pressed="false">Surat</button>
+        <button type="button" class="chip" data-jenis="perizinan" aria-pressed="false">Perizinan</button>
+      </div>
+      <p class="count" id="hasil" aria-live="polite"></p>
+      <ul class="docs" id="daftar"></ul>
+      <div class="empty" id="kosong" hidden>
+        <p><strong>Tidak ada dokumen contoh yang cocok.</strong></p>
+        <p>Coba kata yang lebih pendek, atau bersihkan saringannya.</p>
+        <button class="btn ghost small" type="button" id="resetKosong">Tampilkan semua lagi</button>
+      </div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block" id="dulu">
+  <div class="section-head">
+    <h2>Dulu berkas tersebar di laci dan folder pribadi</h2>
+    <p class="lead">Kontrak di satu tempat, akta di tempat lain. Saat dokumen dibutuhkan, yang dicari siapa yang terakhir menyimpannya.</p>
+    <p>Sekarang semuanya satu daftar yang bisa dicari dari kata ingatan.</p>
+  </div>
+</section>
+
+<section class="wrap block" id="susun">
+  <div class="section-head">
+    <h2>Tersusun per urusan, bukan per orang yang menyimpan</h2>
+    <p class="lead">Setiap dokumen masuk folder urusannya, dengan nama dan status yang seragam.</p>
+  </div>
+  <div class="cols">
+    <div class="tree" aria-label="Contoh susunan folder arsip">
+      <ul>
+        <li><span class="folder">Urusan sewa kantor, contoh</span>
+          <ul>
+            <li class="file">Perjanjian sewa kantor, kontrak</li>
+            <li class="file">Berita acara serah terima ruangan</li>
+          </ul>
+        </li>
+        <li><span class="folder">Pendirian perusahaan, contoh</span>
+          <ul>
+            <li class="file">Akta pendirian perusahaan</li>
+            <li class="file">Izin usaha contoh</li>
+          </ul>
+        </li>
+        <li><span class="folder">Kerja sama mitra, contoh</span>
+          <ul>
+            <li class="file">Perjanjian kerja sama contoh</li>
+            <li class="file">Surat kuasa contoh</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <ul class="checks">
+      <li><h3>Nama yang bisa ditebak</h3><p>Nama dokumen mengikuti pola yang sama, jadi kata yang diingat orang kantor biasanya langsung cocok dengan hasil pencarian.</p></li>
+      <li><h3>Status terlihat dari daftar</h3><p>Menunggu tanda tangan, aktif, atau selesai. Tidak perlu membuka berkas satu per satu untuk tahu mana yang belum beres.</p></li>
+      <li><h3>Satu daftar untuk semua jenis</h3><p>Kontrak, akta, surat, dan perizinan dicari dari tempat yang sama, lalu disaring menurut jenis bila perlu.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap block" id="temukan">
+  <div class="section-head">
+    <h2>Menemukan dokumen dari kata ingatan</h2>
+    <p class="lead">Yang diingat biasanya jenis dokumen atau urusannya, bukan nama berkas persisnya.</p>
+  </div>
+  <ul class="checks">
+    <li><h3>Ketik sebagian kata</h3><p>Ketik sewa, akta, atau kuasa. Daftar menyaring saat kamu mengetik, tanpa tombol cari tambahan.</p></li>
+    <li><h3>Gabungkan dengan saringan jenis</h3><p>Pilih chip Kontrak lalu ketik kerja sama, hasilnya hanya kontrak yang cocok dengan kata itu.</p></li>
+    <li><h3>Periksa sebelum membuka</h3><p>Tekan satu dokumen di daftar demo untuk melihat jenis, status, dan folder contohnya di panel rincian.</p></li>
+  </ul>
+</section>
+
+<section class="wrap block" id="akses">
+  <div class="section-head">
+    <h2>Akses per peran, perubahan tercatat</h2>
+    <p class="lead">Arsip hukum tidak dibuka semua orang dengan cara yang sama. Peran menentukan siapa bisa mengubah, siapa hanya melihat.</p>
+  </div>
+  <div class="roles">
+    <article class="role"><div class="badge" aria-hidden="true"></div><h3>Admin kantor</h3>
+      <p>Mengatur folder, peran anggota, dan dokumen mana yang boleh dilihat tiap orang.</p></article>
+    <article class="role"><div class="badge" aria-hidden="true"></div><h3>Staf perkara</h3>
+      <p>Menambah dokumen ke urusan yang ditangani dan memperbarui statusnya, misalnya sesudah tanda tangan.</p></article>
+    <article class="role"><div class="badge" aria-hidden="true"></div><h3>Lihat saja</h3>
+      <p>Mencari dan membaca dokumen yang dibagikan kepadanya, tanpa mengubah isi arsip.</p></article>
+  </div>
+  <div class="log">
+    <h3>Contoh catatan perubahan</h3>
+    <ul>
+      <li>Status Perjanjian sewa kantor berubah menjadi aktif, contoh catatan.</li>
+      <li>Surat kuasa contoh ditambahkan ke folder Kerja sama mitra, contoh catatan.</li>
+      <li>Izin usaha contoh dipindahkan ke folder Pendirian perusahaan, contoh catatan.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap block" id="coba">
+  <div class="cta">
+    <div>
+      <h2>Coba demonya, cari dokumen pertamamu.</h2>
+      <p>Ketik satu kata yang kamu ingat dan lihat daftar contoh menyaring.</p>
+    </div>
+    <button class="btn" type="button" data-demo>Coba demo</button>
+  </div>
+</section>
 </main>
-<footer><div class="wrap">BerkasRapi. Halaman contoh benchmark. Nama dokumen adalah simulasi, bukan berkas klien nyata.</div></footer><script>
-const q=document.getElementById("cari");
-if(q){q.addEventListener("input",()=>{let shown=0;const v=q.value.trim().toLowerCase();
-document.querySelectorAll(".doc").forEach(d=>{const ok=!v||d.dataset.text.includes(v);d.hidden=!ok;if(ok)shown++});
-const e=document.querySelector(".empty");if(e)e.hidden=shown>0;
-const c=document.getElementById("hasil");if(c)c.textContent=shown+" dokumen contoh ditampilkan";});}
-document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{
-if(q){q.value=b.dataset.filter;q.dispatchEvent(new Event("input"));}q&&q.focus();}));
-</script></body></html>
+
+<footer><div class="wrap">BerkasRapi. Halaman contoh: nama dokumen, folder, dan catatan adalah simulasi, bukan berkas klien nyata.</div></footer>
+
+<script>
+const dokumen=[
+ {nama:"Perjanjian sewa kantor",jenis:"Kontrak",status:"Aktif",folder:"Urusan sewa kantor, contoh",wait:false},
+ {nama:"Akta pendirian perusahaan",jenis:"Akta",status:"Tersimpan",folder:"Pendirian perusahaan, contoh",wait:false},
+ {nama:"Surat kuasa contoh",jenis:"Surat",status:"Menunggu tanda tangan",folder:"Kerja sama mitra, contoh",wait:true},
+ {nama:"Perjanjian kerja sama contoh",jenis:"Kontrak",status:"Aktif",folder:"Kerja sama mitra, contoh",wait:false},
+ {nama:"Berita acara serah terima",jenis:"Berita acara",status:"Selesai",folder:"Urusan sewa kantor, contoh",wait:false},
+ {nama:"Izin usaha contoh",jenis:"Perizinan",status:"Tersimpan",folder:"Pendirian perusahaan, contoh",wait:false},
+ {nama:"Surat pernyataan contoh",jenis:"Surat",status:"Menunggu tanda tangan",folder:"Pendirian perusahaan, contoh",wait:true}
+];
+const daftar=document.getElementById("daftar"),cari=document.getElementById("cari"),
+hasil=document.getElementById("hasil"),kosong=document.getElementById("kosong"),
+detail=document.getElementById("detail");
+let jenisAktif="",terpilih=null;
+
+function tampilDetail(d){
+  terpilih=d;
+  detail.innerHTML="<h3>Rincian dokumen contoh</h3><dl>"+
+    "<div><dt>Nama</dt><dd></dd></div>"+
+    "<div><dt>Jenis dan status</dt><dd></dd></div>"+
+    "<div><dt>Folder</dt><dd></dd></div></dl>";
+  const dd=detail.querySelectorAll("dd");
+  dd[0].textContent=d.nama;
+  dd[1].textContent=d.jenis+", "+d.status.toLowerCase();
+  dd[2].textContent=d.folder;
+}
+function render(){
+  const kata=cari.value.trim().toLowerCase();
+  const cocok=dokumen.filter(d=>{
+    const teks=(d.nama+" "+d.jenis+" "+d.status+" "+d.folder).toLowerCase();
+    return (!kata||teks.includes(kata))&&(!jenisAktif||d.jenis.toLowerCase()===jenisAktif);
+  });
+  daftar.innerHTML="";
+  cocok.forEach(d=>{
+    const li=document.createElement("li");
+    const btn=document.createElement("button");
+    btn.type="button";btn.className="doc"+(d===terpilih?" selected":"");
+    btn.setAttribute("aria-pressed",d===terpilih);
+    const ic=document.createElement("span");ic.className="doc-ic";ic.setAttribute("aria-hidden","true");
+    const tengah=document.createElement("span");
+    const strong=document.createElement("strong");strong.textContent=d.nama;
+    const small=document.createElement("small");small.textContent=d.jenis+" · contoh dokumen";
+    tengah.append(strong,small);
+    const st=document.createElement("span");
+    st.className="status"+(d.wait?" wait":"");st.textContent=d.status;
+    btn.append(ic,tengah,st);
+    btn.addEventListener("click",()=>{tampilDetail(d);render();});
+    li.append(btn);daftar.append(li);
+  });
+  kosong.hidden=cocok.length>0;
+  hasil.textContent=cocok.length+" dari "+dokumen.length+" dokumen contoh ditampilkan";
+}
+cari.addEventListener("input",render);
+document.querySelectorAll("[data-jenis]").forEach(chip=>chip.addEventListener("click",()=>{
+  jenisAktif=chip.dataset.jenis;
+  document.querySelectorAll("[data-jenis]").forEach(c=>{
+    const aktif=c===chip;c.classList.toggle("active",aktif);c.setAttribute("aria-pressed",aktif);
+  });
+  render();
+}));
+function reset(){
+  cari.value="";jenisAktif="";
+  document.querySelectorAll("[data-jenis]").forEach(c=>{
+    const aktif=c.dataset.jenis==="";c.classList.toggle("active",aktif);c.setAttribute("aria-pressed",aktif);
+  });
+  render();cari.focus();
+}
+document.getElementById("bersihkan").addEventListener("click",reset);
+document.getElementById("resetKosong").addEventListener("click",reset);
+document.querySelectorAll("[data-demo]").forEach(b=>b.addEventListener("click",()=>{
+  document.getElementById("demo").scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(()=>cari.focus({preventScroll:true}),350);
+}));
+tampilDetail(dokumen[0]);
+render();
+</script>
+</body>
+</html>

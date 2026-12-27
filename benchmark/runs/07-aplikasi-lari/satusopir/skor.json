@@ -4,10 +4,10 @@
   "verdict": "ship",
   "skor": {
     "hook": 8,
-    "hierarki": 8,
-    "signature": 6,
-    "copy": 8,
-    "craft": 8,
+    "hierarki": 9,
+    "signature": 9,
+    "copy": 9,
+    "craft": 9,
     "responsif": 8
   }
 }

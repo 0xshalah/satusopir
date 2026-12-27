@@ -5,50 +5,53 @@ What it is: Portofolio contoh desainer produk dengan tiga studi kasus contoh.
 Category: portofolio desainer produk
 For whom: tim dengan alur kerja rumit. Not for: yang mencari logo dan testimoni.
 Instead today: formulir panjang dan layar penuh angka.
-True difference: titik bingung pengguna ditandai lalu dihapus, dibuktikan tiga studi kasus contoh.
+True difference: titik berhenti pengguna ditandai lalu dihapus, dibuktikan tiga studi kasus contoh yang bisa dipilih di hero.
 Numbers: tiga studi kasus, dari brief. Tidak ada angka hasil.
 People: Rani Prameswari, nama contoh.
-Odd true details: tanda alat kerja pena kursor, dari undian arah imprint.
-Offer: hubungi untuk proyek, alamat contoh.
+Odd true details: studi kasus tampil sebagai struk raksasa berstempel status, stempelnya berganti mengikuti pilihan.
+Offer: hubungi untuk proyek lewat formulir contoh.
 Products: studi kasus kasir, klinik, gudang, semuanya contoh.
-Assumed: nama, proyek, dan alamat kontak contoh, diberi label contoh di halaman.
+Assumed: nama, proyek, dan isi formulir contoh, diberi label contoh di halaman.
 
 Asks:
 - Hubungi untuk proyek -> #kontak : show
 
 ## Story
-Shape: work-path, tiga studi kasus menunjukkan jalan kerja yang sama.
-Thread: titik bingung pengguna yang ditandai kursor.
-Turn: #studi-kasus | studi kasus | keraguan pengguna berubah jadi alur yang jelas | axis: alur rumit → layar tenang
+Shape: catalogue-argued, tiga studi kasus contoh ditampilkan sebagai pemilih, satu dibuka besar, sisanya menyusul.
+Thread: stempel status pada struk studi kasus contoh.
+Turn: #kasus | studi kasus kasir contoh | keputusan di balik layar dibuka | axis: alur rumit (Assumed) → layar tenang (Assumed)
 Bookend: penutup mengembalikan tawaran hubungi dari pembuka.
 Spine:
-- H1: Saya menandai titik bingung pengguna, lalu menghapusnya. | beat: central-view | section: #studi-kasus
-- Kasir yang tetap jalan saat sinyal hilang | beat: first-step | section: #studi-kasus | joins the previous by: then
-- Janji temu tanpa formulir panjang | beat: next-step | section: #studi-kasus | joins the previous by: then
-- Pengecualian lebih dulu, angka menyusul | beat: result | section: #studi-kasus | joins the previous by: then
-- Cara kerja | beat: price | section: #cara-kerja | joins the previous by: so
-- Close: Punya proyek yang alurnya rumit? | beat: close | section: #kontak
+- H1: Alur rumit saya buat terasa tenang. | beat: range | section: #hero
+- Satu kasus dibuka sampai keputusannya terlihat | beat: example | section: #kasus | joins the previous by: then
+- Dua kasus lain, titik bingungnya berbeda | beat: remainder | section: #kasus-lain | joins the previous by: then
+- Mulai dari masalahnya, bukan dari layarnya | beat: buying | section: #mulai | joins the previous by: so
+- Close: Ceritakan alur yang membuat pengguna berhenti | beat: close | section: #kontak
 
 ## Voice card
 Register: plainspoken, bahasa sehari hari untuk alur kerja.
-Hero form: tanda alat kerja di samping tawaran.
+Hero form: pemilih studi kasus dan struk raksasa berstempel.
 Admission: semua nama dan proyek contoh, bukan klien nyata.
 Enemy: formulir panjang dan layar penuh angka.
 Customer words: alurnya rumit, pengguna berhenti di tengah.
 Pairs: tenang, bukan kosong; jelas, bukan kaku.
 Person: Anda untuk yang didapat pembaca, saya untuk pekerjaan.
 Humour: tidak ada, halaman contoh yang serius.
-House words: studi kasus contoh, alur, titik bingung.
+House words: studi kasus contoh, alur, titik berhenti, stempel status.
 Never: angka karangan, testimoni karangan, logo karangan.
-Five seconds: desainer produk contoh dengan tiga studi kasus, bisa dihubungi untuk proyek.
+Five seconds: desainer produk contoh, tiga studi kasus bisa dipilih, bisa dihubungi untuk proyek.
 
 ## Draft
-H1: Saya menandai titik bingung pengguna, lalu menghapusnya.
-Lead: Desainer produk untuk alur kerja yang rumit.
+H1: Alur rumit saya buat terasa tenang.
+Lead: Desainer produk untuk alur rumit, pilih satu studi kasus contoh.
 Button: Hubungi untuk proyek
-H2: Kasir yang tetap jalan saat sinyal hilang
-Body: Pencatatan dipisahkan dari pengiriman data.
-H2: Punya proyek yang alurnya rumit?
+H2: Satu kasus dibuka sampai keputusannya terlihat
+Body: Kasus kasir contoh dibuka sampai keputusan di balik layarnya terlihat.
+H2: Dua kasus lain, titik bingungnya berbeda
+Body: Klinik dan gudang contoh, pola sama, titik berhentinya berbeda.
+H2: Mulai dari masalahnya, bukan dari layarnya
+Body: Urutan kerja dan soal biaya dibicarakan sesudah ruang lingkup jelas.
+H2: Ceritakan alur yang membuat pengguna berhenti
 Button: Hubungi untuk proyek
 Footer: Semua isi halaman ini contoh.
 

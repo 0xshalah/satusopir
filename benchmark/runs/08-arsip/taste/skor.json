@@ -1,12 +1,12 @@
 {
   "brief": "08-arsip",
   "peserta": "taste",
-  "verdict": "ship",
+  "verdict": "fix",
   "skor": {
-    "hook": 8,
-    "hierarki": 9,
+    "hook": 7,
+    "hierarki": 8,
     "signature": 6,
-    "copy": 9,
+    "copy": 8,
     "craft": 8,
     "responsif": 8
   }

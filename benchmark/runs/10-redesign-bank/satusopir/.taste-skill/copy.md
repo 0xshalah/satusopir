@@ -29,14 +29,15 @@ Asks:
 
 ## Story
 Shape: claim-proofs
-Thread: panel ringkasan produk contoh di hero
+Thread: buku tabungan contoh di hero dan form langkah awal
 Turn: #buka | aksi | pengunjung mengirim permintaan buka rekening | axis: membaca ketentuan -> membuka
 Bookend: penutup membawa kembali label contoh dan ketentuan resmi bank
 Spine:
-- H1: Tabungan Warga, jelas sejak halaman pertama. | beat: pain | section: #hero
-- Ringkasan produk menunjukkan fakta dasar di hero | beat: proof | section: #hero | joins the previous by: so
-- Manfaat, syarat, dan langkah mudah dipindai | beat: proof | section: #manfaat | joins the previous by: then
-- Close: Mulai buka rekening, ketentuan resmi dijelaskan petugas. | beat: close | section: #buka
+- H1: Tabungan Warga, jelas sejak halaman pertama. | beat: claim | section: #hero
+- Manfaatnya | beat: mechanism | section: #manfaat | joins the previous by: then
+- Syarat dan langkahnya | beat: proof | section: #langkah-buka | joins the previous by: so
+- Bunga dan biaya, tanyakan ini | beat: objection | section: #ketentuan | joins the previous by: but
+- Close: Siap mulai menabung? | beat: ask | section: #tutup
 
 ## Voice card
 Register: 1 plain spoken, bahasa bank daerah yang jernih
@@ -55,4 +56,4 @@ Five seconds: tabungan perorangan, ringkasan produk, buka rekening
 H1: Tabungan Warga, jelas sejak halaman pertama.
 Lead: Isi lama dipertahankan, manfaat, syarat, dan langkahnya kini mudah dipindai.
 Button: Buka rekening
-Signature: #hero | panel ringkasan produk contoh | fakta produk terbaca sebelum formulir
+Signature: #hero | buku tabungan contoh dominan | catatan setoran terbaca sebelum formulir

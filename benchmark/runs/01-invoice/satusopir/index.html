@@ -1,34 +1,367 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="InvoiceKu membantu usaha kecil melihat siapa sudah bayar dan siapa perlu diingatkan.">
-<title>InvoiceKu, tahu siapa sudah bayar</title>
-<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css"></head>
+<meta name="description" content="Aplikasi invoice untuk usaha kecil. Lihat siapa sudah bayar, siapa menunggu, dan siapa perlu diingatkan.">
+<title>InvoiceKu, siapa sudah bayar terlihat jelas</title>
+<style>
+/* Hallmark · shape: workbench · genre: modern-minimal · theme: kertas mint tinta hijau · posture: committed · hero: form daftar dan daftar invoice besar · nav: wordmark dan tautan teks · footer: satu baris contoh · signature: daftar invoice status bayar yang bisa disaring · sopir hallmark, SatuSopir run kedua */
+:root{
+  --color-paper:oklch(95% 0.025 165);
+  --color-surface:oklch(98% 0.012 165);
+  --color-ink:oklch(24% 0.045 165);
+  --color-muted:oklch(42% 0.04 165);
+  --color-line:oklch(82% 0.035 165);
+  --color-accent:oklch(46% 0.13 160);
+  --color-accent-ink:oklch(97% 0.015 160);
+  --color-amber:oklch(72% 0.14 75);
+  --color-amber-ink:oklch(28% 0.06 65);
+  --color-red:oklch(52% 0.17 28);
+  --color-red-ink:oklch(97% 0.015 30);
+  --color-green-soft:oklch(90% 0.055 160);
+  --color-amber-soft:oklch(92% 0.06 80);
+  --color-red-soft:oklch(92% 0.045 30);
+  --font-display:"Avenir Next","Trebuchet MS",Verdana,sans-serif;
+  --font-body:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-outlier:ui-monospace,"SF Mono",Consolas,monospace;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;
+  --space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--space-20:80px;
+  --color-shadow:oklch(24% 0.045 165 / 0.28);
+  --color-ledger-line:oklch(45% 0.04 165);
+  --color-ledger-muted:oklch(82% 0.03 165);
+  --color-lunas-ink:oklch(32% 0.09 160);
+  --color-ledger-panel:oklch(32% 0.05 165);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+::selection{background:var(--color-amber);color:var(--color-amber-ink)}
+html{scrollbar-color:var(--color-accent) var(--color-paper)}
+input,select,textarea{caret-color:var(--color-accent)}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--color-paper);color:var(--color-ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.55;
+  font-synthesis:none;
+}
+h1,h2,h3{text-wrap:balance;font-family:var(--font-display);overflow-wrap:break-word;min-width:0;line-height:1.08;letter-spacing:-0.02em}
+h1{font-size:clamp(40px,6vw,72px);margin:0 0 var(--space-5);font-weight:800}
+h2{font-size:clamp(30px,4vw,46px);margin:0 0 var(--space-4);font-weight:800}
+h3{font-size:21px;margin:0 0 var(--space-2)}
+p{margin:0 0 var(--space-4)}
+a{color:var(--color-accent)}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px;border-radius:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:active,.btn:active{transform:translateY(1px)}
+button:disabled,input:disabled,select:disabled{
+  background:var(--color-line);color:var(--color-muted);cursor:not-allowed;
+}
+.wrap{width:min(1240px,100%);margin:0 auto;padding:0 var(--space-5)}
+.nav{
+  display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);
+  padding:var(--space-5) 0;
+}
+.wordmark{font-family:var(--font-display);font-weight:800;font-size:24px;letter-spacing:-0.02em}
+.wordmark span{color:var(--color-accent)}
+.nav nav{display:flex;gap:var(--space-5);align-items:center;flex-wrap:wrap}
+.nav nav a{color:var(--color-ink);text-decoration:none;font-weight:600}
+.nav nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  gap:var(--space-10);align-items:start;
+  padding:var(--space-8) 0 var(--space-16);
+}
+.lead{font-size:clamp(19px,2.4vw,24px);color:var(--color-muted);max-width:34ch;margin-bottom:var(--space-8)}
+.form-daftar{
+  background:var(--color-surface);border:1px solid var(--color-line);
+  border-radius:var(--radius);padding:var(--space-6);
+}
+.form-daftar h2{font-size:26px;margin-bottom:var(--space-2)}
+.form-daftar p{color:var(--color-muted)}
+.field{display:block;margin-bottom:var(--space-4);font-weight:650}
+.field span{display:block;margin-bottom:var(--space-2)}
+.field input,.field select{
+  width:100%;padding:var(--space-3) var(--space-4);
+  border:1px solid var(--color-muted);border-radius:12px;
+  background:var(--color-surface);color:var(--color-ink);
+}
+.btn{
+  white-space:nowrap;
+  display:inline-block;border:1px solid var(--color-accent);border-radius:999px;
+  background:var(--color-accent);color:var(--color-accent-ink);
+  padding:var(--space-3) var(--space-6);font-weight:750;text-decoration:none;
+  transition:background-color 160ms ease-out,color 160ms ease-out,transform 160ms ease-out;
+}
+.btn:hover{background:var(--color-ink);color:var(--color-accent-ink)}
+.btn-ghost{background:transparent;color:var(--color-accent)}
+.btn-ghost:hover{background:var(--color-green-soft);color:var(--color-ink)}
+.hasil{
+  margin-top:var(--space-4);padding:var(--space-4);
+  background:var(--color-green-soft);border-radius:12px;
+}
+.hasil p{color:var(--color-ink);margin-bottom:var(--space-2)}
+[hidden]{display:none !important}
+/* Signature: daftar invoice besar yang hidup */
+.ledger{
+  background:var(--color-ink);color:var(--color-accent-ink);
+  border-radius:24px;padding:var(--space-6);
+  box-shadow:0 24px 48px var(--color-shadow);
+}
+.ledger-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-4);
+  flex-wrap:wrap;margin-bottom:var(--space-4);
+}
+.ledger-head h2{font-size:clamp(26px,3.4vw,36px);margin:0;color:var(--color-accent-ink)}
+.contoh-tag{
+  font-family:var(--font-outlier);font-size:13px;
+  border:1px solid var(--color-line);border-radius:999px;padding:var(--space-1) var(--space-3);
+}
+.saring{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-5)}
+.saring button{
+  border:1px solid var(--color-line);background:transparent;color:var(--color-accent-ink);
+  border-radius:999px;padding:var(--space-2) var(--space-4);font-weight:650;
+  transition:background-color 160ms ease-out,color 160ms ease-out;
+}
+.saring button:hover{background:var(--color-accent)}
+.saring button[aria-pressed="true"]{background:transparent;color:var(--color-amber);border-color:var(--color-amber);box-shadow:inset 0 0 0 1px var(--color-amber)}
+.baris{
+  display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);
+  padding:var(--space-5) 0;border-top:1px solid var(--color-ledger-line);
+}
+.baris .nama{font-family:var(--font-display);font-size:clamp(22px,3vw,30px);font-weight:750;line-height:1.15}
+.baris .ket{display:block;color:var(--color-ledger-muted);font-size:15px;margin-top:var(--space-1)}
+.status{
+  font-family:var(--font-outlier);font-size:14px;font-weight:700;white-space:nowrap;
+  border-radius:999px;padding:var(--space-2) var(--space-4);
+}
+.status-lunas{background:var(--color-green-soft);color:var(--color-lunas-ink)}
+.status-menunggu{background:var(--color-amber-soft);color:var(--color-amber-ink)}
+.status-telat{background:var(--color-red);color:var(--color-red-ink)}
+.ledger-aksi{
+  display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap;
+  margin-top:var(--space-4);padding:var(--space-4);
+  background:var(--color-ledger-panel);border-radius:12px;color:var(--color-accent-ink);
+}
+.ledger-aksi p{margin:0}
+.ledger-aksi button{
+  border:1px solid var(--color-amber);background:transparent;color:var(--color-amber);
+  border-radius:999px;padding:var(--space-2) var(--space-5);font-weight:700;white-space:nowrap;
+  transition:background-color 160ms ease-out,color 160ms ease-out;
+}
+.ledger-aksi button:hover{background:var(--color-amber);color:var(--color-amber-ink)}
+section.blok{padding:var(--space-16) 0;border-top:1px solid var(--color-line)}
+.blok .isi{max-width:62ch;color:var(--color-muted);font-size:19px}
+.dua-kolom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-10);align-items:start}
+.banding{list-style:none;margin:0;padding:0}
+.banding li{
+  padding:var(--space-4) 0;border-top:1px solid var(--color-line);
+  display:flex;justify-content:space-between;gap:var(--space-4);align-items:baseline;
+}
+.banding .cara{font-weight:700;color:var(--color-ink)}
+.banding .rasa{color:var(--color-muted);text-align:right}
+.legenda{display:grid;gap:var(--space-4)}
+.legenda .item{
+  display:flex;gap:var(--space-4);align-items:flex-start;
+  background:var(--color-surface);border:1px solid var(--color-line);
+  border-radius:var(--radius);padding:var(--space-5);
+}
+.legenda p{color:var(--color-muted);margin:0}
+.contoh-pesan{
+  background:var(--color-surface);border:1px solid var(--color-line);
+  border-radius:var(--radius);padding:var(--space-6);font-size:20px;line-height:1.5;
+}
+.contoh-pesan .label{
+  font-family:var(--font-outlier);font-size:13px;color:var(--color-muted);
+  display:block;margin-bottom:var(--space-3);
+}
+.contoh-pesan blockquote{margin:0}
+.penutup{text-align:left}
+.penutup p{max-width:52ch;color:var(--color-muted);font-size:19px}
+footer{padding:var(--space-8) 0 var(--space-12);border-top:1px solid var(--color-line);color:var(--color-muted)}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:var(--space-6);padding-top:var(--space-4)}
+  .hero-kiri{display:contents}
+  .hero h1{order:1}.hero .lead{order:2;margin-bottom:0}
+  .ledger{order:3}.form-daftar{order:4}
+  .dua-kolom{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
+  .lead{margin-bottom:var(--space-6)}
+}
+@media (max-width:420px){
+  .wrap{padding:0 var(--space-4)}
+  .nav nav a:not(.nav-cta){display:none}
+  .baris{flex-direction:column;align-items:flex-start;gap:var(--space-2)}
+  .ledger{padding:var(--space-5)}
+  .form-daftar{padding:var(--space-5)}
+  .banding li{flex-direction:column;gap:var(--space-1)}
+  .banding .rasa{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
+</style>
+</head>
 <body>
-<header class="nav"><span class="wordmark">InvoiceKu</span><a class="btn btn-kecil" href="#daftar">Daftar</a></header>
+<div class="wrap">
+<header class="nav">
+  <span class="wordmark">Invoice<span>Ku</span></span>
+  <nav aria-label="Utama">
+    <a href="#status">Status bayar</a>
+    <a href="#pengingat">Pengingat</a>
+    <a class="nav-cta" href="#daftar">Daftar</a>
+  </nav>
+</header>
 <main>
 <section class="hero" id="hero">
-<div>
-<h1>Tahu siapa sudah bayar.</h1>
-<p class="lead">Kirim invoice, lihat status bayar, kirim pengingat sopan satu ketukan.</p>
-<a class="btn" href="#daftar">Mulai catat invoice</a>
-</div>
-<div class="daftar-invoice" data-signature aria-label="Contoh daftar invoice">
-<div class="baris"><span>Warung Sari, katering</span><strong class="lunas">Lunas</strong></div>
-<div class="baris"><span>Bengkel Jaya, servis armada</span><strong class="menunggu">Menunggu</strong></div>
-<div class="baris"><span>Kopi Pagi, biji sangrai</span><strong class="telat">Telat 3 hari</strong></div>
-<div class="baris aksi"><span>Pengingat untuk Kopi Pagi siap dikirim</span><button type="button">Kirim pengingat</button></div>
-</div>
+  <div class="hero-kiri">
+    <h1>Siapa sudah bayar, terlihat jelas</h1>
+    <p class="lead">Aplikasi invoice usaha kecil: siapa sudah bayar, terlihat dari satu daftar.</p>
+    <form class="form-daftar" id="daftar" action="mailto:halo@invoiceku.example" method="post" enctype="text/plain">
+      <h2>Daftar untuk usaha kamu</h2>
+      <p>Isi form ini, ringkasannya muncul di sini, lalu draf email pendaftaran siap kamu kirim.</p>
+      <label class="field"><span>Nama usaha</span>
+        <input type="text" name="usaha" required autocomplete="organization" placeholder="Nama usaha kamu">
+      </label>
+      <label class="field"><span>Email usaha</span>
+        <input type="email" name="email" required autocomplete="email" placeholder="nama@usaha.id">
+      </label>
+      <label class="field"><span>Jenis usaha</span>
+        <select name="jenis">
+          <option>Jasa dan servis</option>
+          <option>Kuliner dan katering</option>
+          <option>Toko dan dagang</option>
+          <option>Lainnya</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">Daftar lewat email</button>
+      <div class="hasil" id="hasil-daftar" hidden aria-live="polite">
+        <p id="ringkasan-daftar"></p>
+        <a class="btn btn-ghost" id="tautan-email" href="mailto:halo@invoiceku.example">Buka draf email pendaftaran</a>
+      </div>
+    </form>
+  </div>
+  <div class="ledger" data-signature aria-label="Contoh daftar invoice dengan status bayar">
+    <div class="ledger-head">
+      <h2>Papan pembayaran</h2>
+      <span class="contoh-tag">contoh fiktif</span>
+    </div>
+    <div class="saring" role="group" aria-label="Saring status bayar">
+      <button type="button" data-saring="semua" aria-pressed="true">Semua</button>
+      <button type="button" data-saring="lunas" aria-pressed="false">Lunas</button>
+      <button type="button" data-saring="menunggu" aria-pressed="false">Menunggu</button>
+      <button type="button" data-saring="telat" aria-pressed="false">Telat</button>
+    </div>
+    <div class="baris" data-status="lunas">
+      <span><span class="nama">Warung Sari</span><span class="ket">katering, invoice contoh</span></span>
+      <strong class="status status-lunas">Lunas</strong>
+    </div>
+    <div class="baris" data-status="menunggu">
+      <span><span class="nama">Bengkel Jaya</span><span class="ket">servis armada, invoice contoh</span></span>
+      <strong class="status status-menunggu">Menunggu</strong>
+    </div>
+    <div class="baris" data-status="telat">
+      <span><span class="nama">Kopi Pagi</span><span class="ket">biji sangrai, invoice contoh</span></span>
+      <strong class="status status-telat">Telat</strong>
+    </div>
+    <div class="baris" data-status="lunas">
+      <span><span class="nama">Studio Rupa</span><span class="ket">desain kemasan, invoice contoh</span></span>
+      <strong class="status status-lunas">Lunas</strong>
+    </div>
+    <div class="ledger-aksi">
+      <p id="teks-pengingat">Kopi Pagi berstatus telat pada contoh ini.</p>
+      <button type="button" id="tombol-pengingat">Siapkan pengingat</button>
+    </div>
+  </div>
 </section>
-<section class="fitur" id="fitur">
-<h2>Dibuat untuk pemilik usaha yang mengerjakan semuanya sendiri</h2>
-<p>Status pembayaran terbaca dalam hitungan detik. Pengingat memakai bahasa yang sopan, bukan menagih dengan kasar. Catatan tersimpan rapi untuk laporan akhir bulan.</p>
+
+<section class="blok" id="cara-lama">
+  <div class="dua-kolom">
+    <div>
+      <h2>Chat lama bikin status kabur</h2>
+      <p class="isi">Invoice terkirim lewat chat, bukti bayar terselip di percakapan lain, lalu pemilik mengecek satu satu siapa yang sudah bayar. Daftar status menggantikan tebakan itu.</p>
+    </div>
+    <ul class="banding">
+      <li><span class="cara">Mengecek chat</span><span class="rasa">status tersebar di banyak percakapan</span></li>
+      <li><span class="cara">Catatan terpisah</span><span class="rasa">mudah lupa diperbarui sesudah pembayaran masuk</span></li>
+      <li><span class="cara">Daftar invoice</span><span class="rasa">lunas, menunggu, dan telat terbaca dalam satu layar</span></li>
+    </ul>
+  </div>
 </section>
-<section id="daftar" class="daftar">
-<h2>Mulai dari invoice berikutnya</h2>
-<p>Buat akun, masukkan pelanggan pertama, kirim invoice pertama hari ini juga.</p>
-<form action="mailto:halo@invoiceku.example" method="post" enctype="text/plain"><label>Email usaha <input type="email" name="email" required></label> <button class="btn" type="submit">Email undangan saya</button></form>
+
+<section class="blok" id="status">
+  <div class="dua-kolom">
+    <div>
+      <h2>Satu daftar, tiga status</h2>
+      <p class="isi">Setiap invoice membawa statusnya sendiri. Pemilik usaha kecil tidak perlu membuka catatan lain untuk menjawab pertanyaan paling sering: siapa sudah bayar.</p>
+    </div>
+    <div class="legenda">
+      <div class="item"><strong class="status status-lunas">Lunas</strong><p>Pembayaran sudah tercatat, invoice selesai dan tidak perlu dikejar lagi.</p></div>
+      <div class="item"><strong class="status status-menunggu">Menunggu</strong><p>Invoice sudah terkirim dan pembayaran belum tercatat masuk.</p></div>
+      <div class="item"><strong class="status status-telat">Telat</strong><p>Jatuh tempo lewat dan pembayaran belum tercatat, jadi pengingat disiapkan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blok" id="pengingat">
+  <div class="dua-kolom">
+    <div>
+      <h2>Pengingat sopan untuk yang telat</h2>
+      <p class="isi">Yang telat tidak perlu ditagih dengan nada keras. Pengingat menyebut invoice dan memberi jalan untuk membalas, supaya hubungan usaha tetap enak.</p>
+    </div>
+    <div class="contoh-pesan">
+      <span class="label">contoh kalimat pengingat</span>
+      <blockquote>Halo, invoice untuk pesanan kemarin masih berstatus menunggu. Kalau sudah dibayar, kabari kami ya, supaya statusnya kami perbarui jadi lunas.</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="blok penutup" id="mulai">
+  <h2>Mulai dari invoice berikutnya</h2>
+  <p>Daftar lewat form di bagian atas, lalu catat invoice berikutnya dan lihat status bayarnya dari daftar yang sama.</p>
+  <a class="btn btn-ghost" href="#daftar">Kembali ke form daftar</a>
 </section>
 </main>
-<footer><p>InvoiceKu, contoh halaman benchmark SatuSopir. Nama dan daftar di atas contoh, bukan pelanggan nyata.</p></footer>
-</body></html>
+<footer>
+  <p>InvoiceKu adalah nama contoh untuk benchmark SatuSopir. Daftar invoice di halaman ini fiktif dan dilabeli contoh, bukan pelanggan nyata.</p>
+</footer>
+</div>
+<script>
+(function(){
+  var tombolSaring=document.querySelectorAll("[data-saring]");
+  var baris=document.querySelectorAll(".baris[data-status]");
+  tombolSaring.forEach(function(t){
+    t.addEventListener("click",function(){
+      tombolSaring.forEach(function(x){x.setAttribute("aria-pressed","false");});
+      t.setAttribute("aria-pressed","true");
+      var pilihan=t.getAttribute("data-saring");
+      baris.forEach(function(b){
+        b.hidden=!(pilihan==="semua"||b.getAttribute("data-status")===pilihan);
+      });
+    });
+  });
+  var tombolPengingat=document.getElementById("tombol-pengingat");
+  var teksPengingat=document.getElementById("teks-pengingat");
+  tombolPengingat.addEventListener("click",function(){
+    teksPengingat.textContent="Pengingat contoh untuk Kopi Pagi siap dibaca sebelum dikirim.";
+    tombolPengingat.textContent="Pengingat siap";
+  });
+  var form=document.getElementById("daftar");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var usaha=form.usaha.value.trim();
+    var email=form.email.value.trim();
+    var jenis=form.jenis.value;
+    var hasil=document.getElementById("hasil-daftar");
+    document.getElementById("ringkasan-daftar").textContent=
+      "Ringkasan pendaftaran contoh: "+usaha+", "+jenis+", email "+email+".";
+    var badan=encodeURIComponent("Halo, saya mau daftar.\nNama usaha: "+usaha+"\nJenis usaha: "+jenis+"\nEmail: "+email);
+    document.getElementById("tautan-email").href=
+      "mailto:halo@invoiceku.example?subject="+encodeURIComponent("Pendaftaran "+usaha)+"&body="+badan;
+    hasil.hidden=false;
+  });
+})();
+</script>
+</body>
+</html>

@@ -24,10 +24,11 @@ Thread: meja keluarga
 Turn: #menu | menu | dari suasana menjadi pilihan hidangan
 Bookend: reservasi menutup janji hero
 Spine:
-- H1 hero | beat: janji | section: #daftar
-- Menu contoh | beat: bukti | section: #menu
-- Ruangan | beat: suasana | section: #ruangan
-- Close reservasi meja | beat: aksi | section: #reservasi
+- H1: Makan bareng keluarga, mejanya sudah menunggu | beat: claim | section: #atas
+- Menu contoh | beat: mechanism | section: #menu | joins the previous by: which means
+- Pilih posisi dudukmu | beat: proof | section: #ruang | joins the previous by: then
+- Tiga langkah sebelum berangkat | beat: objection | section: #cara | joins the previous by: but
+- Close: Sampai jumpa di meja makan | beat: ask | section: #penutup
 
 ## Voice card
 Register: bahasa rumahan yang hangat
@@ -45,3 +46,9 @@ Five seconds: restoran keluarga, reservasi meja di halaman ini
 ## Client must supply
 - [NEED: endpoint reservasi sungguhan]
 - [NEED: menu final dan foto ruangan asli]
+
+## Draft
+h2: Menu contoh
+h2: Pilih posisi dudukmu
+h2: Tiga langkah sebelum berangkat
+h2: Sampai jumpa di meja makan

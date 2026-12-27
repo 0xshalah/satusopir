@@ -1,0 +1,472 @@
+{
+  "run": 1,
+  "tanggal": "2026-12-28",
+  "rata_rata": {
+    "impeccable": 8.05,
+    "taste": 7.78,
+    "satusopir": 7.68,
+    "hallmark": 7.58
+  },
+  "skor": {
+    "01-invoice": {
+      "hallmark": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 9,
+          "hierarki": 9,
+          "signature": 7,
+          "copy": 8,
+          "craft": 9,
+          "responsif": 9
+        }
+      },
+      "impeccable": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 9,
+          "hierarki": 9,
+          "signature": 9,
+          "copy": 8,
+          "craft": 9,
+          "responsif": 8
+        }
+      },
+      "satusopir": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 9,
+          "hierarki": 8,
+          "signature": 6,
+          "copy": 7,
+          "craft": 7,
+          "responsif": 6
+        }
+      },
+      "taste": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 8,
+          "hierarki": 9,
+          "signature": 8,
+          "copy": 9,
+          "craft": 8,
+          "responsif": 9
+        }
+      }
+    },
+    "02-kopi": {
+      "hallmark": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 8,
+          "hierarki": 8,
+          "signature": 6,
+          "copy": 8,
+          "craft": 8,
+          "responsif": 7
+        }
+      },
+      "impeccable": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 9,
+          "hierarki": 9,
+          "signature": 9,
+          "copy": 8,
+          "craft": 9,
+          "responsif": 8
+        }
+      },
+      "satusopir": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 8,
+          "hierarki": 7,
+          "signature": 7,
+          "copy": 7,
+          "craft": 7,
+          "responsif": 7
+        }
+      },
+      "taste": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 9,
+          "hierarki": 8,
+          "signature": 8,
+          "copy": 9,
+          "craft": 8,
+          "responsif": 7
+        }
+      }
+    },
+    "03-portofolio": {
+      "hallmark": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 8,
+          "hierarki": 9,
+          "signature": 7,
+          "copy": 8,
+          "craft": 8,
+          "responsif": 9
+        }
+      },
+      "impeccable": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 8,
+          "hierarki": 8,
+          "signature": 7,
+          "copy": 8,
+          "craft": 8,
+          "responsif": 8
+        }
+      },
+      "satusopir": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 9,
+          "hierarki": 8,
+          "signature": 9,
+          "copy": 8,
+          "craft": 6,
+          "responsif": 8
+        }
+      },
+      "taste": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 7,
+          "hierarki": 8,
+          "signature": 5,
+          "copy": 9,
+          "craft": 8,
+          "responsif": 8
+        }
+      }
+    },
+    "04-dashboard": {
+      "hallmark": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 7,
+          "hierarki": 8,
+          "signature": 7,
+          "copy": 8,
+          "craft": 8,
+          "responsif": 5
+        }
+      },
+      "impeccable": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 9,
+          "hierarki": 9,
+          "signature": 6,
+          "copy": 8,
+          "craft": 9,
+          "responsif": 7
+        }
+      },
+      "satusopir": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 7,
+          "hierarki": 8,
+          "signature": 8,
+          "copy": 8,
+          "craft": 6,
+          "responsif": 7
+        }
+      },
+      "taste": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 9,
+          "hierarki": 9,
+          "signature": 7,
+          "copy": 9,
+          "craft": 9,
+          "responsif": 8
+        }
+      }
+    },
+    "05-kelas": {
+      "hallmark": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 8,
+          "hierarki": 8,
+          "signature": 7,
+          "copy": 8,
+          "craft": 7,
+          "responsif": 8
+        }
+      },
+      "impeccable": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 8,
+          "hierarki": 8,
+          "signature": 7,
+          "copy": 9,
+          "craft": 8,
+          "responsif": 7
+        }
+      },
+      "satusopir": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 8,
+          "hierarki": 9,
+          "signature": 6,
+          "copy": 9,
+          "craft": 8,
+          "responsif": 9
+        }
+      },
+      "taste": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 8,
+          "hierarki": 7,
+          "signature": 9,
+          "copy": 8,
+          "craft": 7,
+          "responsif": 6
+        }
+      }
+    },
+    "06-resto": {
+      "hallmark": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 7,
+          "hierarki": 7,
+          "signature": 6,
+          "copy": 7,
+          "craft": 7,
+          "responsif": 8
+        }
+      },
+      "impeccable": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 8,
+          "hierarki": 7,
+          "signature": 6,
+          "copy": 8,
+          "craft": 7,
+          "responsif": 8
+        }
+      },
+      "satusopir": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 7,
+          "hierarki": 9,
+          "signature": 6,
+          "copy": 8,
+          "craft": 8,
+          "responsif": 9
+        }
+      },
+      "taste": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 7,
+          "hierarki": 7,
+          "signature": 9,
+          "copy": 8,
+          "craft": 8,
+          "responsif": 6
+        }
+      }
+    },
+    "07-aplikasi-lari": {
+      "hallmark": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 7,
+          "hierarki": 7,
+          "signature": 6,
+          "copy": 7,
+          "craft": 5,
+          "responsif": 6
+        }
+      },
+      "impeccable": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 9,
+          "hierarki": 8,
+          "signature": 8,
+          "copy": 7,
+          "craft": 8,
+          "responsif": 8
+        }
+      },
+      "satusopir": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 8,
+          "hierarki": 8,
+          "signature": 6,
+          "copy": 8,
+          "craft": 8,
+          "responsif": 8
+        }
+      },
+      "taste": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 8,
+          "hierarki": 8,
+          "signature": 6,
+          "copy": 9,
+          "craft": 8,
+          "responsif": 8
+        }
+      }
+    },
+    "08-arsip": {
+      "hallmark": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 8,
+          "hierarki": 8,
+          "signature": 8,
+          "copy": 7,
+          "craft": 8,
+          "responsif": 8
+        }
+      },
+      "impeccable": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 9,
+          "hierarki": 8,
+          "signature": 9,
+          "copy": 7,
+          "craft": 8,
+          "responsif": 8
+        }
+      },
+      "satusopir": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 8,
+          "hierarki": 9,
+          "signature": 5,
+          "copy": 8,
+          "craft": 8,
+          "responsif": 8
+        }
+      },
+      "taste": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 8,
+          "hierarki": 9,
+          "signature": 6,
+          "copy": 9,
+          "craft": 8,
+          "responsif": 8
+        }
+      }
+    },
+    "09-festival": {
+      "hallmark": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 9,
+          "hierarki": 8,
+          "signature": 8,
+          "copy": 7,
+          "craft": 7,
+          "responsif": 8
+        }
+      },
+      "impeccable": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 9,
+          "hierarki": 9,
+          "signature": 9,
+          "copy": 7,
+          "craft": 8,
+          "responsif": 9
+        }
+      },
+      "satusopir": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 8,
+          "hierarki": 9,
+          "signature": 8,
+          "copy": 7,
+          "craft": 8,
+          "responsif": 8
+        }
+      },
+      "taste": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 7,
+          "hierarki": 8,
+          "signature": 6,
+          "copy": 9,
+          "craft": 7,
+          "responsif": 8
+        }
+      }
+    },
+    "10-redesign-bank": {
+      "hallmark": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 8,
+          "hierarki": 9,
+          "signature": 7,
+          "copy": 8,
+          "craft": 7,
+          "responsif": 8
+        }
+      },
+      "impeccable": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 7,
+          "hierarki": 8,
+          "signature": 8,
+          "copy": 8,
+          "craft": 6,
+          "responsif": 8
+        }
+      },
+      "satusopir": {
+        "verdict": "ship",
+        "skor": {
+          "hook": 8,
+          "hierarki": 9,
+          "signature": 7,
+          "copy": 8,
+          "craft": 8,
+          "responsif": 7
+        }
+      },
+      "taste": {
+        "verdict": "fix",
+        "skor": {
+          "hook": 7,
+          "hierarki": 7,
+          "signature": 5,
+          "copy": 9,
+          "craft": 6,
+          "responsif": 7
+        }
+      }
+    }
+  }
+}

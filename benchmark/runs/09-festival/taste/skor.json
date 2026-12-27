@@ -3,11 +3,11 @@
   "peserta": "taste",
   "verdict": "fix",
   "skor": {
-    "hook": 7,
-    "hierarki": 8,
-    "signature": 6,
-    "copy": 9,
-    "craft": 7,
+    "hook": 6,
+    "hierarki": 7,
+    "signature": 4,
+    "copy": 7,
+    "craft": 6,
     "responsif": 8
   }
 }

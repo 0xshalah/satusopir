@@ -1,22 +1,31 @@
 # Design
 
 Sistem visual proyek ini. Hanya konduktor SatuSopir yang menulis file ini.
-Sopir terpilih: hallmark, karena permukaan landing. Auditor boleh
+Sopir terpilih: Hallmark, karena permukaan landing. Auditor boleh
 mengusulkan, tidak boleh mengganti.
 
-## Arah
+## Arah run kedua
 
-Poster editorial di kertas senja. Serif display Georgia, tinta cokelat
-gelap, satu aksen bata. Signature: tiket sobek berisi lineup di hero,
-karena material brief adalah lineup dan jadwal panggung. Satu ide per
-layar, tanpa eyebrow, tanpa gradasi, tanpa angka karangan. Tanggal, jam,
-dan harga tidak ditulis karena belum diberikan panitia.
+Poster festival di lapangan gelap. Latar hijau hitam, poster lineup
+lime miring dengan bayangan keras oranye sebagai signature dominan di
+hero, stiker label contoh, dan form beli tiket berfungsi langsung di
+hero: pilihan hari, stepper jumlah tiket dengan status disabled di
+batas, ringkasan pilihan hidup, lalu status sesudah submit. Section
+berikutnya jadwal panggung dua hari dengan tab, cara beli dan masuk,
+info pengunjung dengan FAQ, dan penutup ajakan beli. Semua nama
+penampil, nama acara, dan urutan tampil berlabel contoh. Tanggal, jam,
+lokasi, dan harga tidak ditulis karena brief tidak memberikannya.
 
 ## Token
 
-Semua warna dan font lewat tokens.css. style.css tidak memuat literal
-warna atau font di luar token.
+Satu file mandiri. Semua warna dan font lewat variabel :root tertanam
+di index.html, tanpa aset eksternal.
 
-## Waiver
+## Audit dan waiver
 
-Audit gabungan dan screenshot sudah dijalankan koordinator dan fixer benchmark 2026-12-28, dua putaran perbaikan. Sisa 1 FAIL copy beats claim-proofs dan REFLEX cream background, dicatat apa adanya, gerbang 0 FAIL belum lulus.
+Audit gabungan tiga pemeriksa run kedua: 0 FAIL. Sisa WARN dijawab di
+sini. Tombol stepper jumlah tiket adalah kontrol form, bukan dua CTA
+utama bersaing, jadi temuan dua tombol terisi di hero di-waive.
+Bayangan keras tanpa blur adalah bahasa poster cetak yang disengaja
+pada poster dan tombol, jadi temuan hard offset shadow di-waive.
+Tidak ada FAIL yang menuntut fakta di luar brief pada hasil akhir.

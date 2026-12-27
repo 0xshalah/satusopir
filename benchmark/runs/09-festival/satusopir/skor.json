@@ -3,11 +3,11 @@
   "peserta": "satusopir",
   "verdict": "ship",
   "skor": {
-    "hook": 8,
+    "hook": 9,
     "hierarki": 9,
-    "signature": 8,
-    "copy": 7,
-    "craft": 8,
+    "signature": 9,
+    "copy": 8,
+    "craft": 9,
     "responsif": 8
   }
 }

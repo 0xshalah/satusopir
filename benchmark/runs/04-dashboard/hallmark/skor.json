@@ -5,9 +5,9 @@
   "skor": {
     "hook": 7,
     "hierarki": 8,
-    "signature": 7,
+    "signature": 6,
     "copy": 8,
-    "craft": 8,
-    "responsif": 5
+    "craft": 7,
+    "responsif": 4
   }
 }

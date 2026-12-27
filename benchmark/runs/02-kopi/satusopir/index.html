@@ -1,53 +1,355 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Kopi Muara menyangrai biji kopinya sendiri di Batam. Lihat jadwal sangrai dan pesan bijinya.">
-<title>Kopi Muara, sangrai sendiri di Batam</title>
-<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css"></head>
-<body><div class="wrap">
-<nav><span class="wordmark">Kopi Muara</span><a class="btn btn-kecil" href="#pesan">Pesan biji</a></nav>
+<meta name="description" content="Kedai kopi di Batam yang menyangrai bijinya sendiri. Lihat jadwal sangrai dan pesan biji kopi untuk sangrai berikutnya.">
+<title>Kopi Muara, biji disangrai di Batam</title>
+<style>
+/* Hallmark · shape: jadwal-sangrai · genre: editorial · theme: espresso bara · posture: drenched · hero: form pesan dan biji kopi raksasa · nav: wordmark dan tautan teks · footer: satu baris contoh · signature: biji kopi SVG dominan di atas papan jadwal sangrai · sopir hallmark, SatuSopir run kedua */
+:root{
+  --color-paper:oklch(21% 0.035 55);
+  --color-surface:oklch(27% 0.04 55);
+  --color-panel:oklch(32% 0.045 52);
+  --color-ink:oklch(94% 0.025 75);
+  --color-muted:oklch(80% 0.035 70);
+  --color-line:oklch(42% 0.045 55);
+  --color-accent:oklch(72% 0.15 62);
+  --color-accent-ink:oklch(24% 0.05 55);
+  --color-bean:oklch(38% 0.07 48);
+  --color-bean-dark:oklch(26% 0.05 48);
+  --color-bean-light:oklch(58% 0.09 58);
+  --color-cream:oklch(90% 0.04 78);
+  --font-display:Georgia,"Times New Roman",serif;
+  --font-body:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-outlier:ui-monospace,"SF Mono",Consolas,monospace;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;
+  --space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--space-20:80px;
+  --color-label-muted:oklch(38% 0.05 55);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+::selection{background:var(--color-accent);color:var(--color-accent-ink)}
+html{scrollbar-color:var(--color-accent) var(--color-paper)}
+input,select,textarea{caret-color:var(--color-accent)}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--color-paper);color:var(--color-ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.55;
+  font-synthesis:none;
+}
+h1,h2,h3{text-wrap:balance;font-family:var(--font-display);overflow-wrap:break-word;min-width:0;line-height:1.05;font-weight:700}
+h1{font-size:clamp(44px,6.4vw,80px);margin:0 0 var(--space-5)}
+h2{font-size:clamp(32px,4.4vw,52px);margin:0 0 var(--space-4)}
+h3{font-size:22px;margin:0 0 var(--space-2)}
+p{margin:0 0 var(--space-4)}
+a{color:var(--color-accent)}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px;border-radius:4px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:active,.btn:active{transform:translateY(1px)}
+button:disabled,input:disabled,select:disabled,textarea:disabled{
+  background:var(--color-line);color:var(--color-muted);cursor:not-allowed;
+}
+.wrap{width:min(1240px,100%);margin:0 auto;padding:0 var(--space-5)}
+.nav{
+  display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);
+  padding:var(--space-5) 0;
+}
+.wordmark{font-family:var(--font-display);font-weight:700;font-size:26px}
+.wordmark span{color:var(--color-accent)}
+.nav nav{display:flex;gap:var(--space-5);align-items:center;flex-wrap:wrap}
+.nav nav a{color:var(--color-ink);text-decoration:none;font-weight:600}
+.nav nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  gap:var(--space-10);align-items:start;
+  padding:var(--space-8) 0 var(--space-16);
+}
+.lead{font-size:clamp(19px,2.4vw,24px);color:var(--color-muted);max-width:34ch;margin-bottom:var(--space-8)}
+.form-pesan{
+  background:var(--color-surface);color:var(--color-ink);
+  border:1px solid var(--color-line);border-radius:var(--radius);padding:var(--space-6);
+}
+.form-pesan h2{font-size:28px;margin-bottom:var(--space-2)}
+.form-pesan p{color:var(--color-muted)}
+.field{display:block;margin-bottom:var(--space-4);font-weight:650}
+.field span{display:block;margin-bottom:var(--space-2)}
+.field input,.field select,.field textarea{
+  width:100%;padding:var(--space-3) var(--space-4);
+  border:1px solid var(--color-muted);border-radius:12px;
+  background:var(--color-paper);color:var(--color-ink);
+}
+fieldset{border:0;margin:0 0 var(--space-4);padding:0}
+legend{font-weight:650;margin-bottom:var(--space-2);padding:0}
+.pilihan{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.pilihan label{
+  border:1px solid var(--color-muted);border-radius:999px;
+  padding:var(--space-2) var(--space-4);cursor:pointer;font-weight:600;
+  transition:background-color 160ms ease-out,color 160ms ease-out;
+}
+.pilihan label:has(input:checked){background:var(--color-accent);color:var(--color-accent-ink);border-color:var(--color-accent)}
+.pilihan input{accent-color:var(--color-accent-ink);margin-right:var(--space-2)}
+.btn{
+  white-space:nowrap;
+  display:inline-block;border:1px solid var(--color-accent);border-radius:999px;
+  background:var(--color-accent);color:var(--color-accent-ink);
+  padding:var(--space-3) var(--space-6);font-weight:750;text-decoration:none;
+  transition:background-color 160ms ease-out,color 160ms ease-out,transform 160ms ease-out;
+}
+.btn:hover{background:var(--color-cream);color:var(--color-accent-ink)}
+.btn-ghost{background:transparent;color:var(--color-accent)}
+.btn-ghost:hover{background:var(--color-panel);color:var(--color-ink)}
+.hasil{
+  margin-top:var(--space-4);padding:var(--space-4);
+  background:var(--color-panel);color:var(--color-ink);border-radius:12px;
+}
+.hasil p{color:var(--color-ink);margin-bottom:var(--space-3)}
+[hidden]{display:none !important}
+/* Signature: biji kopi raksasa buatan SVG di atas papan jadwal */
+.panggung{
+  background:var(--color-panel);color:var(--color-ink);
+  border:1px solid var(--color-line);border-radius:24px;
+  padding:var(--space-6);overflow:clip;
+}
+.biji-besar{display:block;width:100%;height:auto;max-height:520px}
+.biji-isi{fill:var(--color-bean)}
+.biji-gelap{fill:var(--color-bean-dark)}
+.biji-terang{fill:var(--color-bean-light)}
+.biji-garis{fill:none;stroke:var(--color-cream);stroke-linecap:round}
+.biji-lingkaran{fill:none;stroke:var(--color-line)}
+.panggung-ket{
+  display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-4);flex-wrap:wrap;
+  margin-top:var(--space-4);
+}
+.panggung-ket p{font-family:var(--font-display);font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0;max-width:28ch}
+.contoh-tag{
+  font-family:var(--font-outlier);font-size:13px;color:var(--color-muted);
+  border:1px solid var(--color-line);border-radius:999px;padding:var(--space-1) var(--space-3);
+  white-space:nowrap;
+}
+.jadwal-mini{margin-top:var(--space-5);border-top:1px solid var(--color-line)}
+.jadwal-mini .baris{
+  display:flex;justify-content:space-between;gap:var(--space-4);align-items:baseline;
+  padding:var(--space-3) 0;border-bottom:1px solid var(--color-line);
+}
+.hari{font-family:var(--font-display);font-size:22px;font-weight:700}
+.barisan{color:var(--color-muted);text-align:right}
+section.blok{padding:var(--space-16) 0;border-top:1px solid var(--color-line)}
+.blok .isi{max-width:60ch;color:var(--color-muted);font-size:19px}
+.dua-kolom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--space-10);align-items:start}
+.jadwal{border-top:1px solid var(--color-line)}
+.jadwal .baris{
+  display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:var(--space-5);
+  padding:var(--space-5) 0;border-bottom:1px solid var(--color-line);align-items:baseline;
+}
+.jadwal .hari{font-size:clamp(26px,3.4vw,38px)}
+.jadwal .detail{color:var(--color-muted)}
+.jadwal .detail strong{color:var(--color-ink);display:block;font-size:19px}
+.langkah{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-4)}
+.langkah li{
+  background:var(--color-surface);color:var(--color-ink);
+  border:1px solid var(--color-line);border-radius:var(--radius);padding:var(--space-5);
+}
+.langkah p{color:var(--color-muted);margin:0}
+.label-kemasan{
+  background:var(--color-cream);color:var(--color-accent-ink);
+  border-radius:var(--radius);padding:var(--space-6);
+  transform:rotate(-1deg);
+}
+.label-kemasan .kecil{font-family:var(--font-outlier);font-size:13px;margin-bottom:var(--space-3)}
+.label-kemasan .besar{font-family:var(--font-display);font-size:clamp(30px,4vw,44px);line-height:1.1;margin-bottom:var(--space-3)}
+.label-kemasan p{color:var(--color-label-muted);margin:0}
+.penutup p{max-width:52ch;color:var(--color-muted);font-size:19px}
+footer{padding:var(--space-8) 0 var(--space-12);border-top:1px solid var(--color-line);color:var(--color-muted)}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:var(--space-6);padding-top:var(--space-4)}
+  .hero-kiri{display:contents}
+  .hero h1{order:1}.hero .lead{order:2;margin-bottom:0}
+  .panggung{order:3}.form-pesan{order:4}
+  .dua-kolom{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
+  .biji-besar{max-height:360px}
+}
+@media (max-width:420px){
+  .wrap{padding:0 var(--space-4)}
+  .nav nav a:not(.nav-cta){display:none}
+  .panggung{padding:var(--space-5)}
+  .form-pesan{padding:var(--space-5)}
+  .jadwal .baris{grid-template-columns:minmax(0,1fr);gap:var(--space-1)}
+  .jadwal-mini .baris{flex-direction:column;gap:var(--space-1)}
+  .barisan{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important;animation:none !important}
+  .label-kemasan{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <span class="wordmark">Kopi <span>Muara</span></span>
+  <nav aria-label="Utama">
+    <a href="#jadwal">Jadwal sangrai</a>
+    <a href="#biji">Biji kami</a>
+    <a class="nav-cta" href="#pesan">Pesan biji</a>
+  </nav>
+</header>
 <main>
 <section class="hero" id="hero">
-<div>
-<h1>Biji segar dari sangrai Batam.</h1>
-<p class="lead">Kedai kopi yang menyangrai bijinya sendiri mengikuti jadwal.</p>
-<a class="btn" href="#pesan">Pesan biji sangrai</a>
-</div>
-<div class="panggung" data-signature role="img" aria-label="Ilustrasi biji kopi sangrai besar">
-<svg viewBox="0 0 100 140" aria-hidden="true">
-<ellipse cx="50" cy="70" rx="44" ry="64" fill="none" stroke="oklch(88% 0.05 70)" stroke-width="4"/>
-<path d="M50 10 C 28 48, 72 92, 50 130" fill="none" stroke="oklch(88% 0.05 70)" stroke-width="4"/>
-</svg>
-<p>Disangrai di kedai, bukan diambil dari stok lama</p>
-</div>
+  <div class="hero-kiri">
+    <h1>Biji disangrai di Batam</h1>
+    <p class="lead">Kedai kopi Batam yang menyangrai bijinya sendiri mengikuti jadwal sangrai.</p>
+    <form class="form-pesan" id="pesan" action="mailto:halo@kopimuara.example" method="post" enctype="text/plain">
+      <h2>Pesan biji kopi</h2>
+      <p>Pilih bentuk biji dan hari sangrainya. Ringkasan pesanan muncul di sini, lalu draf email pesanan siap kamu kirim.</p>
+      <label class="field"><span>Nama</span>
+        <input type="text" name="nama" required autocomplete="name" placeholder="Nama kamu">
+      </label>
+      <label class="field"><span>Email</span>
+        <input type="email" name="email" required autocomplete="email" placeholder="nama@email.id">
+      </label>
+      <label class="field"><span>Bentuk biji</span>
+        <select name="bentuk">
+          <option>Biji utuh</option>
+          <option>Digiling untuk seduh manual</option>
+          <option>Digiling untuk espresso</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>Hari sangrai contoh</legend>
+        <div class="pilihan">
+          <label><input type="radio" name="hari" value="Selasa" checked>Selasa</label>
+          <label><input type="radio" name="hari" value="Kamis">Kamis</label>
+          <label><input type="radio" name="hari" value="Sabtu">Sabtu</label>
+        </div>
+      </fieldset>
+      <label class="field"><span>Catatan untuk kedai</span>
+        <textarea name="catatan" rows="3" placeholder="Tulis kebutuhan seduhmu di sini"></textarea>
+      </label>
+      <button class="btn" type="submit">Pesan lewat email</button>
+      <div class="hasil" id="hasil-pesan" hidden aria-live="polite">
+        <p id="ringkasan-pesan"></p>
+        <a class="btn btn-ghost" id="tautan-email" href="mailto:halo@kopimuara.example">Buka draf email pesanan</a>
+      </div>
+    </form>
+  </div>
+  <div class="panggung" data-signature>
+    <svg class="biji-besar" viewBox="0 0 640 520" role="img" aria-label="Ilustrasi biji kopi sangrai besar buatan SVG">
+      <circle class="biji-lingkaran" cx="320" cy="260" r="238" stroke-width="2"></circle>
+      <circle class="biji-lingkaran" cx="320" cy="260" r="196" stroke-width="2"></circle>
+      <g transform="rotate(18 320 260)">
+        <ellipse class="biji-isi" cx="320" cy="260" rx="168" ry="238"></ellipse>
+        <ellipse class="biji-terang" cx="262" cy="168" rx="58" ry="104" opacity="0.55"></ellipse>
+        <path class="biji-garis" d="M320 34 C 226 150, 414 370, 320 486" stroke-width="20"></path>
+        <path class="biji-garis" d="M320 34 C 226 150, 414 370, 320 486" stroke-width="6" opacity="0.65"></path>
+      </g>
+      <g transform="rotate(-24 108 424)">
+        <ellipse class="biji-gelap" cx="108" cy="424" rx="52" ry="76"></ellipse>
+        <path class="biji-garis" d="M108 352 C 82 400, 134 448, 108 496" stroke-width="8"></path>
+      </g>
+      <g transform="rotate(28 540 108)">
+        <ellipse class="biji-gelap" cx="540" cy="108" rx="46" ry="68"></ellipse>
+        <path class="biji-garis" d="M540 44 C 516 86, 564 130, 540 172" stroke-width="7"></path>
+      </g>
+    </svg>
+    <div class="panggung-ket">
+      <p>Disangrai di kedai, mengikuti jadwal.</p>
+      <span class="contoh-tag">ilustrasi, bukan foto</span>
+    </div>
+    <div class="jadwal-mini" aria-label="Ringkasan contoh jadwal sangrai">
+      <div class="baris"><span class="hari">Selasa</span><span class="barisan">sangrai untuk seduh manual</span></div>
+      <div class="baris"><span class="hari">Kamis</span><span class="barisan">sangrai untuk espresso</span></div>
+      <div class="baris"><span class="hari">Sabtu</span><span class="barisan">sangrai pilihan kedai</span></div>
+    </div>
+  </div>
 </section>
-<section id="jadwal">
-<h2>Jadwal sangrai minggu ini</h2>
-<p class="kolom">Biji disangrai mengikuti jadwal supaya tidak lama menunggu di rak. Pesan sebelum penutupan, bijimu ikut disangrai pada hari itu.</p>
-<div class="jadwal" aria-label="Contoh jadwal sangrai">
-<div class="baris"><span class="hari">Selasa</span><span>Biji untuk seduh manual<small>Pesanan ditutup Senin malam</small></span></div>
-<div class="baris"><span class="hari">Kamis</span><span>Biji untuk espresso<small>Pesanan ditutup Rabu malam</small></span></div>
-<div class="baris"><span class="hari">Sabtu</span><span>Biji pilihan minggu ini<small>Pesanan ditutup Jumat malam</small></span></div>
-</div>
+
+<section class="blok" id="jadwal">
+  <div class="dua-kolom">
+    <div>
+      <h2>Jadwal sangrai minggu ini</h2>
+      <p class="isi">Biji disangrai mengikuti jadwal supaya tidak lama menunggu di rak. Pesanan masuk sebelum hari sangrai, lalu bijinya disangrai pada hari itu.</p>
+      <p class="isi">Jadwal di samping ini contoh untuk halaman benchmark, bukan jadwal kedai nyata.</p>
+    </div>
+    <div class="jadwal" aria-label="Contoh jadwal sangrai">
+      <div class="baris">
+        <span class="hari">Selasa</span>
+        <span class="detail"><strong>Biji untuk seduh manual</strong>Pesanan ditutup malam sebelumnya.</span>
+      </div>
+      <div class="baris">
+        <span class="hari">Kamis</span>
+        <span class="detail"><strong>Biji untuk espresso</strong>Pesanan ditutup malam sebelumnya.</span>
+      </div>
+      <div class="baris">
+        <span class="hari">Sabtu</span>
+        <span class="detail"><strong>Biji pilihan kedai</strong>Pesanan ditutup malam sebelumnya.</span>
+      </div>
+    </div>
+  </div>
 </section>
-<section id="kenapa">
-<h2>Kenapa menyangrai sendiri</h2>
-<p class="kolom">Karena kami ingin tahu persis kapan biji itu turun dari mesin sangrai. Tanggal sangrainya tertulis di kemasan, jadi kamu tahu kapan sebaiknya mulai menyeduh.</p>
+
+<section class="blok" id="kenapa">
+  <div class="dua-kolom">
+    <div>
+      <h2>Disangrai sesudah pesanan masuk</h2>
+      <p class="isi">Kedai menyangrai bijinya sendiri di Batam. Sangrai dulu. Urutannya sederhana: pesanan masuk, biji masuk jadwal sangrai, lalu biji disiapkan sesuai bentuk yang dipilih.</p>
+    </div>
+    <ol class="langkah">
+      <li><h3>Pilih bentuk biji</h3><p>Biji utuh, digiling untuk seduh manual, atau digiling untuk espresso.</p></li>
+      <li><h3>Pilih hari sangrai</h3><p>Hari sangrai dipilih dari jadwal, jadi tanggal sangrainya jelas sejak awal.</p></li>
+      <li><h3>Biji disiapkan sesudah sangrai</h3><p>Biji yang baru disangrai disiapkan untuk pesananmu, bukan diambil dari tumpukan lama.</p></li>
+    </ol>
+  </div>
 </section>
-<section id="pesan">
-<h2>Pesan untuk sangrai berikutnya</h2>
-<p class="kolom">Tulis nama dan pilihan bijimu. Kami balas untuk memastikan jadwal serta cara ambil atau kirimnya.</p>
-<form action="mailto:halo@kopimuara.example" method="post" enctype="text/plain">
-<label>Nama<br><input type="text" name="nama" required autocomplete="name"></label>
-<label>Email<br><input type="email" name="email" required autocomplete="email"></label>
-<label>Pilihan biji<br><select name="biji">
-<option>Biji untuk seduh manual</option>
-<option>Biji untuk espresso</option>
-<option>Biji pilihan minggu ini</option>
-</select></label>
-<button class="btn" type="submit">Kirim pesanan</button>
-</form>
+
+<section class="blok" id="biji">
+  <div class="dua-kolom">
+    <div>
+      <h2>Tanggal sangrai ikut terbaca</h2>
+      <p class="isi">Kemasan biji membawa keterangan hari sangrainya. Pembeli tahu biji itu disangrai kapan, lalu bisa mengatur waktu seduhnya sendiri di rumah.</p>
+    </div>
+    <div class="label-kemasan" aria-label="Contoh label kemasan biji kopi">
+      <p class="kecil">contoh label kemasan</p>
+      <p class="besar">Biji utuh, sangrai Selasa</p>
+      <p>Disangrai di kedai di Batam. Bentuk biji dan hari sangrai mengikuti pesanan yang masuk.</p>
+    </div>
+  </div>
+</section>
+
+<section class="blok penutup" id="sangrai-berikutnya">
+  <h2>Pesan untuk sangrai berikutnya</h2>
+  <p>Isi form pesan di bagian atas, pilih bentuk biji dan hari sangrainya, lalu kirim draf email pesanannya.</p>
+  <a class="btn btn-ghost" href="#pesan">Kembali ke form pesan</a>
 </section>
 </main>
-<footer><p>Kopi Muara adalah nama contoh untuk benchmark SatuSopir. Jadwal sangrai di halaman ini contoh.</p></footer>
-</div></body></html>
+<footer>
+  <p>Kopi Muara adalah nama contoh untuk benchmark SatuSopir. Jadwal sangrai dan label kemasan di halaman ini contoh, bukan kedai nyata.</p>
+</footer>
+</div>
+<script>
+(function(){
+  var form=document.getElementById("pesan");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var nama=form.nama.value.trim();
+    var email=form.email.value.trim();
+    var bentuk=form.bentuk.value;
+    var hari=form.querySelector("input[name='hari']:checked").value;
+    var catatan=form.catatan.value.trim();
+    var hasil=document.getElementById("hasil-pesan");
+    document.getElementById("ringkasan-pesan").textContent=
+      "Ringkasan pesanan contoh: "+nama+" memesan "+bentuk.toLowerCase()+" untuk sangrai "+hari+".";
+    var badan=encodeURIComponent(
+      "Halo, saya mau pesan biji kopi.\nNama: "+nama+"\nBentuk biji: "+bentuk+
+      "\nEmail: "+email+"\nHari sangrai contoh: "+hari+(catatan?"\nCatatan: "+catatan:""));
+    document.getElementById("tautan-email").href=
+      "mailto:halo@kopimuara.example?subject="+encodeURIComponent("Pesanan biji kopi "+nama)+"&body="+badan;
+    hasil.hidden=false;
+  });
+})();
+</script>
+</body>
+</html>

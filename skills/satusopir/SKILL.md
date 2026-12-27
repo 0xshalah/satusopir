@@ -25,6 +25,18 @@ Impeccable. Bukti bentrok dan alasan desain ini ada di PRD.md repo.
    pengguna tidak muncul di halaman.
 5. Satu gerbang: `node scripts/audit.mjs <file>` harus 0 FAIL sebelum
    selesai. WARN dijawab atau di-waive dengan alasan di DESIGN.md.
+   FAIL yang menuntut fakta yang tidak ada di brief tidak diselesaikan
+   dengan mengarang, tapi di-waive beralasan di DESIGN.md.
+6. Hero wajib bisa dicoba. Bila brief punya aksi, form aksi atau
+   kontrol utama yang berfungsi langsung ada di hero, bukan hanya
+   tombol yang melompat ke section lain. Contoh: form daftar,
+   pemilih jadwal, pencarian, atau demo mini material brief.
+7. Signature berani. Satu elemen visual dominan dari material brief,
+   cukup besar dan khas sampai terlihat dan teringat di screenshot
+   lebar 390. Bukan kartu generik, bukan gradasi, bukan emoji.
+8. Halaman tidak boleh tipis. Minimal hero plus tiga section berisi
+   material brief, masing masing menjawab satu pertanyaan pengunjung
+   dengan bukti atau isi nyata dari brief, bukan pengulangan janji.
 
 ## Sopir default per permukaan
 
@@ -46,7 +58,11 @@ Pengguna boleh memilih sopir lain di awal. Sesudah dikunci, tidak.
    dicatat di DESIGN.md dan dikunci. Dua mesin lain dilarang mengundi.
 3. **Token.** Arah diterjemahkan ke tokens.css sebelum halaman ditulis.
 4. **Build.** Hero dulu, screenshot, baru section berikutnya. Satu ide
-   per layar, bukti visual di 5 detik pertama.
+   per layar, bukti visual di 5 detik pertama. Hero memuat form aksi
+   atau kontrol utama yang bisa dicoba dan signature dominan yang
+   terlihat di lebar 390. Lanjut minimal tiga section bermaterial
+   brief. Satu file mandiri, CSS dan token tertanam, supaya halaman
+   utuh di mana pun dibuka dan dinilai.
 5. **Audit gabungan.** `node scripts/audit.mjs` menjalankan sloplint
    Hallmark, copy-lint taste-skill, dan detect Impeccable, lalu
    menduplikasi temuan kembar jadi satu laporan. Perbaiki FAIL,

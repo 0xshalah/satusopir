@@ -1,13 +1,13 @@
 {
   "brief": "01-invoice",
   "peserta": "satusopir",
-  "verdict": "fix",
+  "verdict": "ship",
   "skor": {
     "hook": 9,
     "hierarki": 8,
-    "signature": 6,
-    "copy": 7,
-    "craft": 7,
-    "responsif": 6
+    "signature": 8,
+    "copy": 8,
+    "craft": 8,
+    "responsif": 8
   }
 }

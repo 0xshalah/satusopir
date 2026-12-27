@@ -1,13 +1,13 @@
 {
   "brief": "07-aplikasi-lari",
   "peserta": "impeccable",
-  "verdict": "ship",
+  "verdict": "fix",
   "skor": {
-    "hook": 9,
+    "hook": 8,
     "hierarki": 8,
-    "signature": 8,
+    "signature": 7,
     "copy": 7,
-    "craft": 8,
+    "craft": 7,
     "responsif": 8
   }
 }

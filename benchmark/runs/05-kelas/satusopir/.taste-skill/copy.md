@@ -24,10 +24,11 @@ Thread: kebiasaan aman peserta
 Turn: #silabus | silabus | dari waswas menjadi urutan langkah
 Bookend: daftar kelas menutup janji hero
 Spine:
-- H1 hero | beat: janji | section: #daftar
-- Silabus contoh | beat: bukti | section: #silabus
-- Contoh jadwal | beat: pilihan | section: #jadwal
-- Close daftar kelas | beat: aksi | section: #daftar
+- H1: Keamanan siber, mulai dari kebiasaanmu sendiri | beat: claim | section: #atas
+- Yang dibahas di tiap modul | beat: mechanism | section: #silabus | joins the previous by: which means
+- Cara kelas berjalan | beat: proof | section: #cara | joins the previous by: then
+- Tanya jawab | beat: objection | section: #tanya | joins the previous by: but
+- Close: Mulai dari jadwal yang cocok | beat: ask | section: #penutup
 
 ## Voice card
 Register: bahasa sehari hari yang tenang, cocok untuk pemula
@@ -45,3 +46,9 @@ Five seconds: kelas keamanan siber untuk pemula, daftar di halaman ini
 ## Client must supply
 - [NEED: endpoint pendaftaran sungguhan]
 - [NEED: jadwal dan silabus final]
+
+## Draft
+h2: Yang dibahas di tiap modul
+h2: Cara kelas berjalan
+h2: Tanya jawab
+h2: Mulai dari jadwal yang cocok
