@@ -124,6 +124,7 @@ const diwaive = (aturan) => waiverSah.has(aturan);
   } catch { /* folder belum ada */ }
   putaran.sort((a, b) => a.n - b.n);
   let reviewOk = false;
+  let reviewSementara = false;
   let reviewPesan = 'review-1.md tidak ada';
   if (nomorTerlarang !== null) {
     reviewPesan = `review-${nomorTerlarang}.md ada, hanya putaran 1 sampai 3 yang sah`;
@@ -147,16 +148,21 @@ const diwaive = (aturan) => waiverSah.has(aturan);
     const terakhir = hasilPutaran[hasilPutaran.length - 1];
     const skorSah = Object.values(terakhir.skor).every((v) => v !== null && v >= 1 && v <= 10);
     const skorMin = skorSah && Math.min(...Object.values(terakhir.skor)) >= 6;
-    const peranSah = terakhir.reviewer && terakhir.pembangun
-      && terakhir.reviewer.toLowerCase() !== terakhir.pembangun.toLowerCase();
+    const selfReview = /^self-review\b/i.test(terakhir.reviewer || '');
+    const kelemahan = [...terakhir.isi.matchAll(/^lemah:[ \t]*\S.*$/gim)].length;
+    const peranSah = terakhir.reviewer && terakhir.pembangun && (selfReview
+      ? kelemahan >= 3
+      : terakhir.reviewer.toLowerCase() !== terakhir.pembangun.toLowerCase());
     const semuaHash = hasilPutaran.every((p) => p.hash);
     const hashDiulang = hasilPutaran.slice(0, -1)
       .some((p) => p.verdict !== 'ship' && p.hash && p.hash === terakhir.hash);
     reviewOk = terakhir.verdict === 'ship' && skorSah && skorMin && semuaHash
       && terakhir.hash === hashKini && peranSah && !hashDiulang;
-    reviewPesan = `putaran ${terakhir.n} verdict=${terakhir.verdict} skor=${skorSah ? Math.min(...Object.values(terakhir.skor)) + '..' + Math.max(...Object.values(terakhir.skor)) : 'tidak sah'} hash=${terakhir.hash === hashKini ? 'cocok' : 'KEDALUWARSA'} peran=${peranSah ? 'berbeda' : 'SAMA ATAU KOSONG'}${hashDiulang ? ' hash sama dengan putaran bukan ship, ganti reviewer tanpa memperbaiki' : ''}`;
+    reviewSementara = reviewOk && selfReview;
+    reviewPesan = `putaran ${terakhir.n} verdict=${terakhir.verdict} skor=${skorSah ? Math.min(...Object.values(terakhir.skor)) + '..' + Math.max(...Object.values(terakhir.skor)) : 'tidak sah'} hash=${terakhir.hash === hashKini ? 'cocok' : 'KEDALUWARSA'} peran=${selfReview ? `self-review, ${kelemahan} kelemahan` : peranSah ? 'berbeda' : 'SAMA ATAU KOSONG'}${hashDiulang ? ' hash sama dengan putaran bukan ship, ganti reviewer tanpa memperbaiki' : ''}`;
   }
   cek('review', reviewOk || diwaive('review'), reviewPesan);
+  globalThis.__satuSementara = reviewSementara;
   const logGlobalPath = process.env.SATU_LOG || join(homedir(), '.satusopir', 'log.json');
   let logGlobal = [];
   try { logGlobal = JSON.parse(readFileSync(logGlobalPath, 'utf8')); } catch { /* belum ada */ }
@@ -177,5 +183,13 @@ if (waiver.length) {
   console.log('Waiver tercatat:');
   for (const w of waiver) console.log(`  ${w.aturan} [${w.kelas || 'FAIL'}]: ${w.alasan} (oleh ${w.oleh || '?'})`);
 }
-console.log(gagal ? `GERBANG GAGAL: ${gagal} artefak kurang. Belum selesai.` : 'GERBANG LOLOS: selesai.');
-process.exit(gagal ? 1 : 0);
+if (gagal) {
+  console.log(`GERBANG GAGAL: ${gagal} artefak kurang. Belum selesai.`);
+  process.exit(1);
+}
+if (globalThis.__satuSementara) {
+  console.log('GERBANG LOLOS SEMENTARA: self-review, belum ship penuh. Reviewer terpisah menaikkan status selama hash sama.');
+  process.exit(3);
+}
+console.log('GERBANG LOLOS: selesai.');
+process.exit(0);

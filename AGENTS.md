@@ -68,6 +68,16 @@ wajib berbeda, itu pengakuan yang mencegah kelalaian, bukan bukti
 kemerdekaan. Subagent model sama titik butanya mirip, untuk halaman
 penting seperti submission hackathon tetap sarankan mata manusia.
 
+## Mode satu agent
+
+Tidak ada subagent dan tidak ada agent lain: self-review terstruktur
+boleh, hanya membuka paket review dan screenshot, dilarang membuka
+kode dan riwayat pembangunan selama menilai. Baris reviewer diisi
+self-review, wajib tiga baris lemah: berisi kelemahan halaman.
+Hasilnya LOLOS SEMENTARA kode keluar 3, bukan ship penuh. Reviewer
+terpisah menaikkan status selama hash halaman sama. Mode ini bukan
+jalan pintas bila subagent sebenarnya tersedia.
+
 ## Aturan yang tidak bisa ditawar
 
 - Warna dan font lewat token. Token tertanam di `:root` satu file sah.
@@ -87,7 +97,7 @@ penting seperti submission hackathon tetap sarankan mata manusia.
 
 ## Kode keluar
 
-- 0: lolos. 1: ada FAIL atau artefak kurang, baca baris GAGAL-nya.
+- 0: lolos penuh. 3: lolos sementara self-review. 1: ada FAIL atau artefak kurang, baca baris GAGAL-nya.
   2: cara pakai salah.
 
 ## Kalau macet

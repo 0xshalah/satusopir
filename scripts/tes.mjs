@@ -130,5 +130,20 @@ jahat('review-lima', (dir) => {
   const paket = readFileSync(join(dir, '.satusopir/review-packet.md'), 'utf8');
   lapor('paket-fakta-multibaris', r.status === 0 && paket.includes('KATAFAKTA'));
 }
+{
+  const buatSelf = (kelemahan) => {
+    const dir = mkdtempSync(join(tmpdir(), 'satu-self-'));
+    cpSync(join(root, 'fixtures/hijau'), dir, { recursive: true });
+    const p = join(dir, '.satusopir/review-1.md');
+    let isi = readFileSync(p, 'utf8').replace(/reviewer:.*/, 'reviewer: self-review agent pembangun-fixture');
+    for (let i = 0; i < kelemahan; i++) isi += `lemah: kelemahan nomor ${i + 1}\n`;
+    writeFileSync(p, isi);
+    return jalan(process.execPath, [join(root, 'scripts/selesai.mjs'), '--dir', dir], { SATU_LOG: log });
+  };
+  const sementara = buatSelf(3);
+  lapor('self-review-sementara', sementara.status === 3 && sementara.stdout.includes('LOLOS SEMENTARA'));
+  const tanpaLemah = buatSelf(0);
+  lapor('self-review-tanpa-kelemahan-ditolak', tanpaLemah.status === 1);
+}
 console.log(gagal ? `TES GAGAL: ${gagal}` : 'TES LOLOS semua');
 process.exit(gagal ? 1 : 0);
