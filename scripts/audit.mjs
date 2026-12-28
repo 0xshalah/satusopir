@@ -132,7 +132,22 @@ if (process.env.SATU_PREFLIGHT && existsSync(process.env.SATU_PREFLIGHT)) {
     }
   }
 }
-// 7. Impeccable detect. Wajib jalan: audit gagal keras kalau pemeriksa
+// 7. SEO meta checker ter-vendor (MIT, serkangkk/seo-meta-checker
+// 1d3688e): title, meta description, Open Graph, canonical. WARN saja,
+// halaman internal tidak wajib SEO.
+{
+  for (const f of files.filter((x) => x.endsWith('.html'))) {
+    const { out } = jalan(process.env.SATU_PYTHON || 'python3',
+      [join(root, 'vendor/seo/seo_checker.py'), resolve(f), '--json']);
+    try {
+      const d = JSON.parse(out);
+      for (const c of d.checks) {
+        if (c.status === 'FAIL') catat('seo', 'WARN', `seo-${c.name}`, c.detail);
+      }
+    } catch { /* dilewati */ }
+  }
+}
+// 8. Impeccable detect. Wajib jalan: audit gagal keras kalau pemeriksa
 // ketiga tidak ada, bukan diam diam turun jadi dua pemeriksa.
 const imp = process.env.SATU_IMPECCABLE;
 let impeccableJalan = false;

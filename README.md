@@ -1,6 +1,6 @@
 # SatuSopir
 
-Satu sopir, dua pemeriksa, satu gerbang.
+Satu sopir, tujuh pemeriksa, satu gerbang.
 
 Tiga skill anti AI slop paling populer di GitHub, Hallmark, taste-skill,
 dan Impeccable, bentrok kalau dipakai barengan sebagai builder: tiga
