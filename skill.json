@@ -1,6 +1,6 @@
 {
   "nama": "satusopir",
-  "versi": "0.10.0",
+  "versi": "0.11.0",
   "deskripsi": "Satu sopir, dua pemeriksa, satu gerbang. Konduktor Hallmark, taste-skill, dan Impeccable untuk UI anti AI slop.",
   "pintu_masuk_agent": "AGENTS.md",
   "skill": "skills/satusopir/SKILL.md",
@@ -11,7 +11,8 @@
     "review": "node scripts/review.mjs --dir <proyek>",
     "log": "node scripts/log.mjs tambah --proyek <nama> --sopir <sopir> --surface <surface> --tema <tema> --bentuk <bentuk> --signature <signature>",
     "selesai": "node scripts/selesai.mjs --dir <proyek>",
-    "tes": "node scripts/tes.mjs"
+    "tes": "node scripts/tes.mjs",
+    "diff": "python3 scripts/diff.py <sebelum.png> <sesudah.png> [--ambang 1.0]"
   },
   "env": {
     "SATU_IMPECCABLE": "wajib, path script impeccable dari checkout pbakaus/impeccable",

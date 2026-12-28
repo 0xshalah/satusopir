@@ -95,6 +95,10 @@ jalan pintas bila subagent sebenarnya tersedia.
 - Laporkan penyimpanganmu apa adanya ke pengguna. Gerbang merah yang
   jujur diterima, klaim lolos palsu tidak.
 
+Bandingkan screenshot sebelum dan sesudah perubahan dengan
+`python3 scripts/diff.py sebelum.png sesudah.png`. Beda di atas
+ambang persen berarti regresi visual yang harus dijelaskan.
+
 ## Kode keluar
 
 - 0: lolos penuh. 3: lolos sementara self-review. 1: ada FAIL atau artefak kurang, baca baris GAGAL-nya.
