@@ -1,6 +1,6 @@
 {
   "nama": "satusopir",
-  "versi": "0.9.0",
+  "versi": "0.10.0",
   "deskripsi": "Satu sopir, dua pemeriksa, satu gerbang. Konduktor Hallmark, taste-skill, dan Impeccable untuk UI anti AI slop.",
   "pintu_masuk_agent": "AGENTS.md",
   "skill": "skills/satusopir/SKILL.md",
@@ -16,7 +16,8 @@
   "env": {
     "SATU_IMPECCABLE": "wajib, path script impeccable dari checkout pbakaus/impeccable",
     "SATU_LOG": "opsional, path log global, bawaan ~/.satusopir/log.json",
-    "SATU_CHROME": "opsional, path Chrome untuk shoot.py"
+    "SATU_CHROME": "opsional, path Chrome untuk shoot.py",
+    "SATU_UNSLOP": "opsional, path dist/bin/unslop.js dari checkout avivgerz-hue/unslop"
   },
   "kode_keluar": {
     "0": "lolos",

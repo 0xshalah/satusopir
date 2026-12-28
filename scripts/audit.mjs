@@ -103,7 +103,22 @@ if (html.length) {
     }
   } catch { /* python tidak ada, pemeriksa ini dilewati */ }
 }
-// 5. Impeccable detect. Wajib jalan: audit gagal keras kalau pemeriksa
+// 5. unslop opsional lewat SATU_UNSLOP ke dist/bin/unslop.js checkout
+// avivgerz-hue/unslop (MIT): Design Craft Score, kelengkapan state
+// hover, active, disabled, dan copy kabur. ERROR jadi FAIL.
+let skorCraft = null;
+if (process.env.SATU_UNSLOP && existsSync(process.env.SATU_UNSLOP)) {
+  const folder = [...new Set(files.map((f) => dirname(resolve(f))))];
+  for (const dir of folder) {
+    const { out } = jalan(process.execPath, [process.env.SATU_UNSLOP, 'audit', dir]);
+    for (const m of out.matchAll(/^\S+:\d+:\d+\s+(ERROR|WARNING)\s+(\S+)\n\s+(.+)$/gm)) {
+      catat('unslop', m[1] === 'ERROR' ? 'FAIL' : 'WARN', m[2], m[3]);
+    }
+    const skor = out.match(/Design Craft Score:\s*(\d+)\/100/);
+    if (skor) skorCraft = Number(skor[1]);
+  }
+}
+// 6. Impeccable detect. Wajib jalan: audit gagal keras kalau pemeriksa
 // ketiga tidak ada, bukan diam diam turun jadi dua pemeriksa.
 const imp = process.env.SATU_IMPECCABLE;
 let impeccableJalan = false;
@@ -145,7 +160,7 @@ try {
 daftar = daftar.sort((a, b) => (SEV[b.severity] || 0) - (SEV[a.severity] || 0));
 const fail = daftar.filter((t) => t.severity === 'FAIL').length;
 if (jsonOut) {
-  console.log(JSON.stringify({ impeccable: impeccableJalan, fail, total: daftar.length, hash: hashBerkas(files), waktu: new Date().toISOString(), diwaive: diwaiveAudit.map((t) => t.kode), berkas: files.map((f) => f.split('/').pop()), temuan: daftar }, null, 2));
+  console.log(JSON.stringify({ impeccable: impeccableJalan, fail, total: daftar.length, hash: hashBerkas(files), waktu: new Date().toISOString(), diwaive: diwaiveAudit.map((t) => t.kode), skorCraft, berkas: files.map((f) => f.split('/').pop()), temuan: daftar }, null, 2));
 } else {
   console.log(`SatuSopir audit: ${daftar.length} temuan unik, ${fail} FAIL${impeccableJalan ? ', tiga pemeriksa' : ', dua pemeriksa (set SATU_IMPECCABLE untuk yang ketiga)'}`);
   for (const t of daftar) {
