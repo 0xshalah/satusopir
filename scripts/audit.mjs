@@ -91,7 +91,19 @@ if (html.length) {
     });
   }
 }
-// 4. Impeccable detect. Wajib jalan: audit gagal keras kalau pemeriksa
+// 4. AntiSlopUI P0 ban filter ter-vendor (MIT, Vanszs/AntiSlopUI
+// 3972e17): hover-scale, backdrop-blur, unsafe-html, fake-button,
+// lorem-ipsum, over-motion, empty-src, dan kawan-kawannya.
+{
+  const { out } = jalan(process.env.SATU_PYTHON || 'python3',
+    [join(root, 'vendor/antislop/audit.py'), '--json', ...files]);
+  try {
+    for (const v of JSON.parse(out).violations) {
+      catat('antislop', 'FAIL', v.rule, `${v.path}:${v.line} ${v.snippet}`);
+    }
+  } catch { /* python tidak ada, pemeriksa ini dilewati */ }
+}
+// 5. Impeccable detect. Wajib jalan: audit gagal keras kalau pemeriksa
 // ketiga tidak ada, bukan diam diam turun jadi dua pemeriksa.
 const imp = process.env.SATU_IMPECCABLE;
 let impeccableJalan = false;

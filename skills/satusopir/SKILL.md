@@ -1,7 +1,7 @@
 ---
 name: satusopir
 description: "Design, build, redesign, audit or polish a frontend with one locked driver and three checkers: Hallmark floor and themes, taste-skill direction and copy, Impeccable audit. Use for websites, landing pages, dashboards, portfolios and generic AI-looking UI."
-version: 0.8.0
+version: 0.9.0
 argument-hint: "[landing|dashboard|portfolio|product|redesign|audit] [target]"
 ---
 
@@ -91,6 +91,13 @@ Pengguna boleh memilih sopir lain di awal. Sesudah dikunci, tidak.
 Urutan menang: perintah pengguna, DESIGN.md terkunci, lantai
 aksesibilitas dan keamanan, arah sopir, saran auditor. Detail dan
 matriks bentrok ada di references/konflik.md.
+
+## Catatan v0.9
+
+- Pemeriksa keempat AntiSlopUI P0 ban filter ter-vendor: hover-scale,
+  backdrop-blur, unsafe-html, fake-button, lorem-ipsum, over-motion,
+  empty-src, text-transparent-gradient. Ditemukan lewat Agent Reach,
+  dijalankan ke fixture sebelum diadopsi.
 
 ## Catatan v0.8
 

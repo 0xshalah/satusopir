@@ -11,3 +11,5 @@ folder vendor/ adalah karya mereka, versi terpaku, lisensi dipertahankan.
   Tidak ter-vendor, dipakai dari checkout upstream lewat SATU_IMPECCABLE.
 
 Kode SatuSopir sendiri berlisensi MIT.
+
+- vendor/antislop/audit.py dari Vanszs/AntiSlopUI commit 3972e17, lisensi MIT, salinan di vendor/antislop/LICENSE.
