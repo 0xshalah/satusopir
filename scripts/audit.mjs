@@ -118,7 +118,21 @@ if (process.env.SATU_UNSLOP && existsSync(process.env.SATU_UNSLOP)) {
     if (skor) skorCraft = Number(skor[1]);
   }
 }
-// 6. Impeccable detect. Wajib jalan: audit gagal keras kalau pemeriksa
+// 6. unslop-preflight opsional lewat SATU_PREFLIGHT ke bin/cli.js
+// checkout imMamdouhaboammar/unslop-preflight (MIT): z-index ekstrem,
+// fixed di dalam transform, dir RTL. Semua jadi WARN karena ada
+// positif palsu terbukti di fixture hijau.
+if (process.env.SATU_PREFLIGHT && existsSync(process.env.SATU_PREFLIGHT)) {
+  const folder = [...new Set(files.map((f) => dirname(resolve(f))))];
+  for (const dir of folder) {
+    const { out } = jalan(process.execPath, [process.env.SATU_PREFLIGHT, 'scan', dir]);
+    const bersih = out.replace(/\x1b\[[0-9;]*m/g, '');
+    for (const m of bersih.matchAll(/\[(ERROR|WARNING)\]\s+([^:\n]+):?\s*(.*)/g)) {
+      catat('preflight', 'WARN', m[2].trim().slice(0, 40), m[3].slice(0, 100));
+    }
+  }
+}
+// 7. Impeccable detect. Wajib jalan: audit gagal keras kalau pemeriksa
 // ketiga tidak ada, bukan diam diam turun jadi dua pemeriksa.
 const imp = process.env.SATU_IMPECCABLE;
 let impeccableJalan = false;

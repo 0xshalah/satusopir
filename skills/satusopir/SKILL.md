@@ -1,7 +1,7 @@
 ---
 name: satusopir
 description: "Design, build, redesign, audit or polish a frontend with one locked driver and three checkers: Hallmark floor and themes, taste-skill direction and copy, Impeccable audit. Use for websites, landing pages, dashboards, portfolios and generic AI-looking UI."
-version: 0.11.0
+version: 0.12.0
 argument-hint: "[landing|dashboard|portfolio|product|redesign|audit] [target]"
 ---
 
@@ -91,6 +91,12 @@ Pengguna boleh memilih sopir lain di awal. Sesudah dikunci, tidak.
 Urutan menang: perintah pengguna, DESIGN.md terkunci, lantai
 aksesibilitas dan keamanan, arah sopir, saran auditor. Detail dan
 matriks bentrok ada di references/konflik.md.
+
+## Catatan v0.12
+
+- Pemeriksa keenam unslop-preflight opsional lewat SATU_PREFLIGHT,
+  semua temuan WARN karena positif palsu terbukti. Ditemukan lewat
+  Agent Reach pencarian banyak repo sekaligus.
 
 ## Catatan v0.11
 

@@ -14,3 +14,4 @@ Kode SatuSopir sendiri berlisensi MIT.
 
 - vendor/antislop/audit.py dari Vanszs/AntiSlopUI commit 3972e17, lisensi MIT, salinan di vendor/antislop/LICENSE.
 - unslop opsional lewat SATU_UNSLOP dari avivgerz-hue/unslop commit 1528b43, lisensi MIT, tidak ter-vendor.
+- unslop-preflight opsional lewat SATU_PREFLIGHT dari imMamdouhaboammar/unslop-preflight commit a1ad2bf, lisensi MIT, tidak ter-vendor.
